@@ -139,6 +139,160 @@
       "</div>";
   }
 
+  // -------------------------------------------------------------- statystyki
+
+  var MONTHS = ["sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis", "gru"];
+  var collatorPl = new Intl.Collator("pl", { sensitivity: "base" });
+
+  function placeName(point) {
+    // adres "Ulica 12" liczymy jako ulicę, żeby numery nie rozbijały statystyki
+    var name = point[3] || "";
+    if (point[2] === "adres" || point[2] === "adres_przyblizony") name = name.replace(/\s+\d+[a-zA-Z]?(\s*[\/-]\s*\d+[a-zA-Z]?)?$/, "");
+    return name;
+  }
+
+  function statValues(doc, key) {
+    if (key === "klub") return doc.kluby;
+    if (key === "msi") return doc.msi || [];
+    if (key === "kat") return doc.tem || [];
+    if (key === "radny") return doc.radni || [];
+    if (key === "miejsca") {
+      var seen = {};
+      return doc.pts.map(placeName).filter(function (n) { if (!n || seen[n]) return false; seen[n] = 1; return true; });
+    }
+    return [];
+  }
+
+  function isActive(key, value) {
+    if (key === "radny") return state.radny === value;
+    return CHIP_KEYS.indexOf(key) >= 0 && state[key].indexOf(value) >= 0;
+  }
+
+  function barChart(id, key, list, limit) {
+    var counts = {};
+    list.forEach(function (doc) { statValues(doc, key).forEach(function (v) { counts[v] = (counts[v] || 0) + 1; }); });
+    var entries = Object.keys(counts).map(function (k) { return [k, counts[k]]; });
+    entries.sort(function (a, b) { return b[1] - a[1] || collatorPl.compare(a[0], b[0]); });
+    if (limit) entries = entries.slice(0, limit);
+    var box = document.getElementById(id);
+    if (!entries.length) { box.innerHTML = '<p class="none">Brak danych dla wybranych filtrów.</p>'; return; }
+    var max = entries[0][1];
+    var total = list.length || 1;
+    box.innerHTML = entries.map(function (entry) {
+      var label = key === "klub" ? clubLabel(entry[0]) : entry[0];
+      var share = Math.round(100 * entry[1] / total);
+      var color = key === "klub" ? ' style="--bar:' + clubColor(entry[0]) + '"' : "";
+      var full = key === "klub" && CLUBS[entry[0]] ? CLUBS[entry[0]].nazwa : label;
+      return '<button type="button" class="bar-row" data-key="' + key + '" data-value="' + esc(entry[0]) + '"' +
+        (key !== "miejsca" ? ' aria-pressed="' + isActive(key, entry[0]) + '"' : "") +
+        ' aria-label="' + esc(full + ": " + entry[1] + " pism (" + share + "%)") + '"' +
+        ' data-tip="' + esc("<b>" + esc(full) + "</b><br>" + entry[1] + " pism · " + share + "% wybranych") + '">' +
+        '<span class="name">' + esc(label) + "</span>" +
+        '<span class="track"><span class="fill"' + color + ' data-w="' + (100 * entry[1] / max).toFixed(1) + '"></span></span>' +
+        '<span class="val">' + entry[1] + "</span></button>";
+    }).join("");
+    Array.prototype.forEach.call(box.querySelectorAll(".fill"), function (el) { el.style.width = el.getAttribute("data-w") + "%"; });
+  }
+
+  function timeChart(list) {
+    var box = document.getElementById("chart-time");
+    var axis = document.getElementById("chart-time-axis");
+    var months = docs.map(function (d) { return (d.data || "").slice(0, 7); }).filter(Boolean).sort();
+    if (!months.length) { box.innerHTML = ""; axis.innerHTML = ""; return; }
+    var first = months[0].split("-").map(Number), last = months[months.length - 1].split("-").map(Number);
+    var keys = [];
+    for (var y = first[0], m = first[1]; y < last[0] || (y === last[0] && m <= last[1]); m++) {
+      if (m > 12) { m = 1; y++; }
+      keys.push(y + "-" + (m < 10 ? "0" : "") + m);
+    }
+    var counts = {};
+    list.forEach(function (d) { var k = (d.data || "").slice(0, 7); if (k) counts[k] = (counts[k] || 0) + 1; });
+    var max = Math.max.apply(null, keys.map(function (k) { return counts[k] || 0; }).concat([1]));
+    var fmt = function (k) { var p = k.split("-"); return MONTHS[Number(p[1]) - 1] + " " + p[0]; };
+    box.innerHTML = keys.map(function (k) {
+      var n = counts[k] || 0;
+      return '<button type="button" class="col' + (n ? "" : " is-zero") + '" data-month="' + k + '"' +
+        ' aria-pressed="' + (state.od === k && state.do === k) + '"' +
+        ' aria-label="' + fmt(k) + ": " + n + ' pism" data-tip="' + esc("<b>" + fmt(k) + "</b><br>" + n + " pism") + '">' +
+        '<span data-h="' + (n ? Math.max(2, 100 * n / max) : 1) + '"></span></button>';
+    }).join("");
+    Array.prototype.forEach.call(box.querySelectorAll(".col span"), function (el) { el.style.height = el.getAttribute("data-h") + "%"; });
+    axis.innerHTML = "<span>" + fmt(keys[0]) + "</span><span>maks. " + max + " w miesiącu</span><span>" + fmt(keys[keys.length - 1]) + "</span>";
+  }
+
+  function renderStats(filtered) {
+    var answeredCount = filtered.filter(answered).length;
+    document.getElementById("stats-sum").textContent = "· " + filtered.length + " pism, " +
+      (filtered.length ? Math.round(100 * answeredCount / filtered.length) : 0) + "% z odpowiedzią";
+    if (!document.getElementById("stats").open) return;
+    timeChart(filtered);
+    barChart("chart-klub", "klub", filtered);
+    barChart("chart-msi", "msi", filtered);
+    var hasKat = docs.some(function (d) { return (d.tem || []).length; });
+    document.getElementById("chart-kat-box").hidden = !hasKat;
+    if (hasKat) barChart("chart-kat", "kat", filtered, 10);
+    barChart("chart-radny", "radny", filtered, 10);
+    barChart("chart-miejsca", "miejsca", filtered, 10);
+  }
+
+  function bindStats() {
+    var details = document.getElementById("stats");
+    var body = document.getElementById("stats-body");
+    var tip = document.getElementById("tip");
+    try { if (localStorage.getItem("mapa-stats") === "1") details.open = true; } catch (e) { /* brak dostępu */ }
+    details.addEventListener("toggle", function () {
+      try { localStorage.setItem("mapa-stats", details.open ? "1" : "0"); } catch (e) { /* brak dostępu */ }
+      if (details.open) render();
+    });
+    body.addEventListener("click", function (event) {
+      var col = event.target.closest(".col");
+      if (col) {
+        var month = col.getAttribute("data-month");
+        var same = state.od === month && state.do === month;
+        state.od = same ? "" : month; state.do = same ? "" : month;
+        document.getElementById("f-od").value = state.od;
+        document.getElementById("f-do").value = state.do;
+        render();
+        return;
+      }
+      var row = event.target.closest(".bar-row");
+      if (!row) return;
+      var key = row.getAttribute("data-key"), value = row.getAttribute("data-value");
+      if (key === "radny") {
+        state.radny = state.radny === value ? "" : value;
+        document.getElementById("f-radny").value = state.radny;
+      } else if (key === "miejsca") {
+        var q = document.getElementById("q");
+        q.value = q.value === value ? "" : value;
+        state.q = plain(q.value);
+      } else {
+        var i = state[key].indexOf(value);
+        if (i >= 0) state[key].splice(i, 1); else state[key].push(value);
+      }
+      listLimit = LIST_STEP;
+      render();
+    });
+    function show(x, y, html) {
+      var box = body.getBoundingClientRect();
+      tip.innerHTML = html;
+      tip.hidden = false;
+      tip.style.left = Math.max(8, Math.min(x - box.left + 12, box.width - tip.offsetWidth - 8)) + "px";
+      tip.style.top = (y - box.top - tip.offsetHeight - 10) + "px";
+    }
+    body.addEventListener("mousemove", function (event) {
+      var target = event.target.closest("[data-tip]");
+      if (target) show(event.clientX, event.clientY, target.getAttribute("data-tip")); else tip.hidden = true;
+    });
+    body.addEventListener("mouseleave", function () { tip.hidden = true; });
+    body.addEventListener("focusin", function (event) {
+      var target = event.target.closest("[data-tip]");
+      if (!target) return;
+      var r = target.getBoundingClientRect();
+      show(r.left + r.width / 2, r.top, target.getAttribute("data-tip"));
+    });
+    body.addEventListener("focusout", function () { tip.hidden = true; });
+  }
+
   // ----------------------------------------------------------------- filtry
 
   function matches(doc, skip) {
@@ -203,6 +357,7 @@
       msiLayers[name].setStyle({ weight: active ? 2.5 : 1, opacity: active ? 0.9 : 0.5, fillOpacity: active ? 0.06 : 0 });
     });
     syncChips();
+    renderStats(filtered);
 
     var withoutPlace = filtered.length - onMap.length;
     document.getElementById("count").textContent =
@@ -459,6 +614,7 @@
       fillRadni();
       var hash = readHash();
       bindControls();
+      bindStats();
       render();
       if (hash.doc) focusDoc(hash.doc, true);
     }).catch(function (error) {

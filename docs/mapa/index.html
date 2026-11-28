@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mapa interpelacji — Rada Dzielnicy Ursus 2024–2029</title>
 <meta name="description" content="Interpelacje, zapytania i wnioski radnych Dzielnicy Ursus (kadencja 2024–2029) na mapie: autor, klub, data, streszczenie pytania i odpowiedzi, link do BIP.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4C31 4 17 18 17 37c0 25 33 59 33 59s33-34 33-59C83 18 69 4 50 4z' fill='%23334155'/%3E%3Ccircle cx='50' cy='37' r='13' fill='white'/%3E%3C/svg%3E">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mapa interpelacji — Rada Dzielnicy Ursus">
+<meta property="og:description" content="Interpelacje i zapytania radnych Dzielnicy Ursus (kadencja 2024–2029) na mapie, z filtrami i statystykami.">
+<meta property="og:image" content="https://kadece.github.io/interpelacje-bizu/og-mapa.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
 <link rel="stylesheet" href="mapa.css">
@@ -100,6 +107,24 @@
         <label class="check"><input type="checkbox" id="f-bez"> pokaż na liście także pisma bez miejsca</label>
         <button type="button" class="link" id="clear">Wyczyść filtry</button>
       </section>
+
+      <details class="stats" id="stats">
+        <summary>Statystyki <span class="stats-sum" id="stats-sum"></span></summary>
+        <div class="stats-body" id="stats-body">
+          <p class="stats-note">Liczone dla pism pasujących do filtrów (także tych bez miejsca na mapie). Kliknij słupek, aby zawęzić filtr.</p>
+          <figure class="chart">
+            <figcaption>Pisma w czasie <span class="sub">· miesięcznie</span></figcaption>
+            <div class="cols" id="chart-time"></div>
+            <div class="cols-axis" id="chart-time-axis"></div>
+          </figure>
+          <figure class="chart"><figcaption>Klub</figcaption><div class="bars" id="chart-klub"></div></figure>
+          <figure class="chart"><figcaption>Obszar MSI</figcaption><div class="bars" id="chart-msi"></div></figure>
+          <figure class="chart" id="chart-kat-box"><figcaption>Kategoria <span class="sub">· 10 najczęstszych</span></figcaption><div class="bars" id="chart-kat"></div></figure>
+          <figure class="chart"><figcaption>Radny <span class="sub">· 10 najaktywniejszych</span></figcaption><div class="bars" id="chart-radny"></div></figure>
+          <figure class="chart"><figcaption>Najczęstsze miejsca</figcaption><div class="bars" id="chart-miejsca"></div></figure>
+          <div class="tip" id="tip" role="tooltip" hidden></div>
+        </div>
+      </details>
 
       <p class="count" id="count" aria-live="polite">Wczytywanie…</p>
       <ol class="list" id="list"></ol>

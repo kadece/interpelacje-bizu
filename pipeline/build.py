@@ -94,8 +94,11 @@ def build_club_site(documents: list, radni: list, env: Environment, club_members
                             stats=stats, root="../"), encoding="utf-8",
         )
 
-    for name in ("app.js", "style.css", "fonts.css", "logo-bizu.png"):
+    for name in ("app.js", "style.css", "fonts.css", "logo-bizu.png", "favicon.ico", "favicon.png",
+                 "apple-touch-icon.png", "og-interpelacje.jpg", "og-mapa.jpg"):
         source = config.STATIC_DIR / name
+        if not source.exists():   # obrazki wyróżniające są opcjonalne
+            continue
         (config.SITE_DIR / name).write_bytes(source.read_bytes())
 
 
