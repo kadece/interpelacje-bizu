@@ -7,7 +7,10 @@
   var docs = [];
   var byId = {};
   var CHIP_KEYS = ["klub", "msi", "kat", "typ", "status"];
-  function emptyState() { return { klub: [], msi: [], kat: [], typ: [], status: [], radny: "", od: "", do: "", q: "", bez: false }; }
+  function emptyState() { return { klub: [], msi: [], kat: [], typ: [], status: [], radny: "", od: "", do: "", q: "", bez: false, tylkoBez: false }; }
+  // Pisma bez wskazanego miejsca pokazujemy zbiorczo przy Urzędzie Dzielnicy (pl. Czerwca 1976 r. 1).
+  var URZAD = [52.200787, 20.893542];
+  var urzadMarker = null, noPlaceNow = [];
   var state = emptyState();
   var msiLayers = {};
   var map, cluster, markers = {};
@@ -360,10 +363,13 @@
     renderStats(filtered);
 
     var withoutPlace = filtered.length - onMap.length;
+    noPlaceNow = filtered.filter(function (d) { return !d.pts.length; });
+    updateUrzad();
     document.getElementById("count").textContent =
-      "Na mapie: " + onMap.length + " pism · bez miejsca: " + withoutPlace + " · wszystkich: " + docs.length;
+      "Na mapie: " + onMap.length + " pism · bez miejsca (przy urzędzie): " + withoutPlace + " · wszystkich: " + docs.length;
+    document.getElementById("only-bez").hidden = !state.tylkoBez;
 
-    var listed = state.bez ? filtered : onMap;
+    var listed = state.tylkoBez ? noPlaceNow : state.bez ? filtered : onMap;
     var list = document.getElementById("list");
     var html = listed.slice(0, listLimit).map(function (doc) {
       var tag = !doc.pts.length ? '<span class="tag nomap">bez miejsca</span>'
@@ -393,12 +399,60 @@
     });
   }
 
+  // ------------------------------------------------- pisma bez miejsca (urząd)
+
+  function urzadIcon(n) {
+    return L.divIcon({
+      className: "urzad",
+      html: '<div class="urzad-pin" title="Pisma bez wskazanego miejsca"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">' +
+        '<path d="M12 2 2 7v2h20V7L12 2Zm-7 9v7H3v3h18v-3h-2v-7h-3v7h-2.5v-7h-3v7H8v-7H5Z" fill="currentColor"/></svg>' +
+        '<span class="urzad-n">' + n + "</span></div>",
+      iconSize: [44, 44], iconAnchor: [22, 22], popupAnchor: [0, -20]
+    });
+  }
+
+  function urzadPopup() {
+    var n = noPlaceNow.length;
+    var latest = noPlaceNow.slice(0, 5).map(function (d) {
+      return '<li><a href="#" data-doc="' + esc(d.id) + '">' + esc(cap(d.typ)) + " nr " + esc(d.nr) + "</a> · " + esc(d.temat || "") + "</li>";
+    }).join("");
+    return '<div class="pop"><div class="pop-head"><strong>Urząd Dzielnicy Ursus</strong></div>' +
+      "<p><b>" + n + "</b> pism bez wskazanego miejsca (przy obecnych filtrach). Dotyczą całej dzielnicy albo nie da się ich przypisać do konkretnego punktu, dlatego zbieramy je tutaj.</p>" +
+      (latest ? '<ul class="pop-list">' + latest + "</ul>" : "") +
+      (n ? '<button type="button" class="link" data-action="only-bez">Pokaż wszystkie ' + n + " na liście</button>" : "") +
+      "</div>";
+  }
+
+  function updateUrzad() {
+    if (!urzadMarker) {
+      urzadMarker = L.marker(URZAD, { icon: urzadIcon(0), zIndexOffset: 1000, keyboard: true, title: "Pisma bez wskazanego miejsca" });
+      urzadMarker.bindPopup(urzadPopup, { maxWidth: popupWidth(), autoPanPadding: [12, 12] });
+      urzadMarker.on("popupopen", function (event) {
+        var el = event.popup.getElement();
+        if (el._bound) return;
+        el._bound = true;
+        el.addEventListener("click", function (e) {
+          var link = e.target.closest("[data-doc]");
+          if (link) { e.preventDefault(); focusDoc(link.getAttribute("data-doc")); return; }
+          if (e.target.closest('[data-action="only-bez"]')) { state.tylkoBez = true; listLimit = LIST_STEP; render(); }
+        });
+      });
+    }
+    urzadMarker.setIcon(urzadIcon(noPlaceNow.length));
+    if (noPlaceNow.length && !map.hasLayer(urzadMarker)) urzadMarker.addTo(map);
+    if (!noPlaceNow.length && map.hasLayer(urzadMarker)) map.removeLayer(urzadMarker);
+  }
+
   function focusDoc(id, fromHash) {
     var doc = byId[id];
     if (!doc) return;
     var layer = (markers[id] || [])[0];
     if (!layer) {
-      if (doc.url && !fromHash) window.open(doc.url, "_blank", "noopener");
+      // pismo bez miejsca: okienko przy urzędzie
+      L.popup({ maxWidth: popupWidth(), autoPanPadding: [12, 12], offset: [0, -16] }).setLatLng(URZAD)
+        .setContent(popupHtml(doc, -1).replace('<div class="pop">', '<div class="pop"><div class="pop-nomap">Pismo bez wskazanego miejsca — pokazane przy Urzędzie Dzielnicy</div>'))
+        .openOn(map);
+      if (!fromHash) map.setView(URZAD, Math.max(map.getZoom(), 15));
       return;
     }
     if (!cluster.hasLayer(layer)) {
@@ -423,6 +477,7 @@
     var q = document.getElementById("q").value.trim();
     if (q) parts.push("q=" + encodeURIComponent(q));
     if (state.bez) parts.push("bez=1");
+    if (state.tylkoBez) parts.push("tylkobez=1");
     var hash = parts.join("&");
     if (("#" + hash) !== window.location.hash && !(hash === "" && window.location.hash === "")) {
       window.history.replaceState(null, "", hash ? "#" + hash : window.location.pathname + window.location.search);
@@ -439,6 +494,7 @@
       else if (key === "radny" || key === "od" || key === "do") state[key] = value;
       else if (key === "q") { document.getElementById("q").value = value; state.q = plain(value); }
       else if (key === "bez") state.bez = value === "1";
+      else if (key === "tylkobez") state.tylkoBez = value === "1";
       else if (key === "doc") result.doc = value;
     });
     document.getElementById("f-radny").value = state.radny;
@@ -473,6 +529,7 @@
     document.getElementById("f-od").addEventListener("change", function (e) { state.od = e.target.value; render(); });
     document.getElementById("f-do").addEventListener("change", function (e) { state.do = e.target.value; render(); });
     document.getElementById("f-bez").addEventListener("change", function (e) { state.bez = e.target.checked; render(); });
+    document.getElementById("only-bez-off").addEventListener("click", function () { state.tylkoBez = false; render(); });
     document.getElementById("clear").addEventListener("click", function () {
       state = emptyState();
       document.getElementById("q").value = "";

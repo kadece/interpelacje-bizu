@@ -110,12 +110,13 @@
       </details>
 
       <p class="count" id="count" aria-live="polite">Wczytywanie…</p>
+      <p class="only-bez" id="only-bez" hidden>Lista: tylko pisma bez wskazanego miejsca (przy urzędzie). <button type="button" class="link" id="only-bez-off">Pokaż wszystkie</button></p>
       <ol class="list" id="list"></ol>
       <footer class="panel-foot">
         Serwis nieoficjalny. Dane z <a href="https://bip.warszawa.pl/web/ursus/interpelacje-zapytania-szukaj" rel="noopener" target="_blank">BIP m.st. Warszawy</a>, aktualizowane co miesiąc.
         Streszczenia generuje automatycznie model językowy, a położenie punktów jest wyznaczane automatycznie z treści pism.
         W obu przypadkach rozstrzyga dokument w BIP.
-        Pismo bez wskazanego miejsca nie trafia na mapę. Gdy podana jest sama ulica, punkt stoi w połowie jej długości.
+        Pisma bez wskazanego miejsca są zebrane w jednym znaczniku przy Urzędzie Dzielnicy. Gdy podana jest sama ulica, punkt stoi w połowie jej długości.
         Obszar MSI wynika z położenia punktu; pismo o samej ulicy należy do obszarów, przez które ta ulica biegnie.
         Kategorie przypisuje automatycznie model językowy na podstawie treści pisma.
       </footer>
@@ -132,6 +133,7 @@
       <span><b class="shape s-square"></b>zapytanie</span>
       <span><b class="shape s-diamond"></b>wniosek</span>
       <span><b class="shape s-circle approx"></b>orientacyjnie</span>
+      <span><b class="urzad-key"></b>bez miejsca (zbiorczo przy urzędzie)</span>
     </div>
   </main>
 </div>
