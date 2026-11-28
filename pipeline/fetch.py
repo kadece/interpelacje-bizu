@@ -89,6 +89,9 @@ def _fetch_pass(portlet: str, order: str, max_pages: int, club_id) -> list:
     page = 1
     while page <= max_pages:
         total, documents = parse_list_page(http.get_text(list_page_url(portlet, page, order=order, club_id=club_id)))
+        if page == 1:
+            print("BIP: wyszukiwarka (%s) podaje %s wynikow" % (
+                "wszystkie kluby" if club_id is None else "klub %s" % club_id, "?" if total is None else total))
         fresh = [document for document in documents if document["id"] not in seen]
         if not fresh:
             break
@@ -117,3 +120,14 @@ def probe_club_categories() -> list:
         if any(k in label.lower() for k in keywords) and (category_id, label) not in unique:
             unique.append((category_id, label))
     return unique
+
+
+def compare_filters() -> dict:
+    """Liczba wyników bez filtra klubu i z filtrem BiZU (kontrola, czy filtr 'wszystkie' działa)."""
+    portlet = discover_portlet()
+    result = {}
+    for label, club_id in (("wszystkie", None), ("BiZU", config.CLUB_BIZU_ID)):
+        total, documents = parse_list_page(http.get_text(list_page_url(portlet, 1, club_id=club_id)))
+        result[label] = {"razem": total, "na_stronie": len(documents),
+                         "pierwsze": [d["id"] for d in documents[:8]]}
+    return result

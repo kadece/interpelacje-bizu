@@ -160,9 +160,16 @@ def _main() -> None:
     parser.add_argument("--relocate", action="store_true", help="bez BIP: ponowna lokalizacja i przebudowa stron")
     parser.add_argument("--refresh-geo", action="store_true", help="pobierz na nowo granice/ulice/adresy z OSM")
     parser.add_argument("--probe-kluby", action="store_true", help="wypisz ID kategorii klubow z wyszukiwarki BIP")
+    parser.add_argument("--sprawdz-filtr", action="store_true", help="porownaj liczbe wynikow BIP: wszystkie kluby vs BiZU")
     args = parser.parse_args()
     config.load_secrets()
     today = dt.date.today().isoformat()
+
+    if args.sprawdz_filtr:
+        for label, info in fetch.compare_filters().items():
+            print("%-10s razem: %s, na stronie: %d, pierwsze: %s" % (
+                label, info["razem"], info["na_stronie"], ", ".join(info["pierwsze"])))
+        return
 
     if args.probe_kluby:
         for category_id, label in fetch.probe_club_categories():
