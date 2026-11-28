@@ -3,7 +3,7 @@ import json
 
 from jinja2 import Environment, FileSystemLoader
 
-from . import config, kluby
+from . import config, kluby, typografia
 
 
 _MONTHS = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca",
@@ -83,15 +83,15 @@ def build_club_site(documents: list, radni: list, env: Environment, club_members
 
     stats = _stats(documents, club_members)
     (config.SITE_DIR / "index.html").write_text(
-        env.get_template("index.html").render(radni=radni, stats=stats),
+        typografia.html(env.get_template("index.html").render(radni=radni, stats=stats)),
         encoding="utf-8",
     )
 
     template = env.get_template("document.html")
     for d, entry in zip(documents, index):
         (config.SITE_DIR / "dokument" / (d["id"] + ".html")).write_text(
-            template.render(document=d, autor=entry["radny"], data=_polish_date(entry["data"]),
-                            stats=stats, root="../"), encoding="utf-8",
+            typografia.html(template.render(document=d, autor=entry["radny"], data=_polish_date(entry["data"]),
+                                            stats=stats, root="../")), encoding="utf-8",
         )
 
     for name in ("app.js", "style.css", "fonts.css", "logo-bizu.png", "favicon.ico", "favicon.png",
@@ -176,8 +176,9 @@ def build_map(documents: list, clubs_cfg: dict, gaz_data, env: Environment) -> N
     with open(config.MAP_DIR / "msi.geojson", "w", encoding="utf-8") as handle:
         json.dump(msi_geojson(gaz_data), handle, ensure_ascii=False, separators=(",", ":"))
     (config.MAP_DIR / "index.html").write_text(
-        env.get_template("mapa.html").render(kluby=payload["kluby"], kolejnosc=payload["kolejnosc"],
-                                             msi=filters["msi"], kategorie=filters["kategorie"]),
+        typografia.html(env.get_template("mapa.html").render(
+            kluby=payload["kluby"], kolejnosc=payload["kolejnosc"],
+            msi=filters["msi"], kategorie=filters["kategorie"])),
         encoding="utf-8",
     )
     for name in ("mapa.js", "mapa.css"):

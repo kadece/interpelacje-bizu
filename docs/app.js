@@ -18,6 +18,17 @@ function esc(value) {
   });
 }
 
+// polska typografia: twarda spacja po jednoliterowych wyrazach i skrótach (sieroty)
+// oraz między dwoma ostatnimi wyrazami (wdowy) - to samo robi pipeline/typografia.py
+function typo(value, widow) {
+  var s = String(value == null ? "" : value)
+    .replace(/(^|[\s(„"])([aiouwzAIOUWZ]) (?=\S)/g, "$1$2 ")
+    .replace(/(^|[\s(„"])([aiouwzAIOUWZ]) (?=\S)/g, "$1$2 ")
+    .replace(/(^|\s)(nr|Nr|ul\.|al\.|Al\.|pl\.|os\.|ok\.|np\.|św\.|im\.|pkt) (?=\S)/g, "$1$2 ");
+  if (widow && s.split(/\s+/).length >= 4) s = s.replace(/(\S) (\S{1,14})\s*$/, "$1 $2");
+  return s;
+}
+
 function plain(text) {
   return String(text || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
 }
@@ -236,8 +247,8 @@ function renderTable(list) {
     return '<tr data-href="' + esc(doc.pismo_url) + '">' +
       '<td class="date">' + esc(doc.data || "") + "</td>" +
       '<td class="nr"><a href="' + esc(doc.pismo_url) + '">nr ' + esc(doc.numer) + '</a><span class="typ">' + esc(doc.typ || "") + "</span></td>" +
-      '<td class="wide">' + esc(doc.temat || "") +
-      (doc.podsumowanie ? '<div class="summary-line">' + esc(doc.podsumowanie) + "</div>" : "") +
+      '<td class="wide">' + esc(typo(doc.temat, true)) +
+      (doc.podsumowanie ? '<div class="summary-line">' + esc(typo(doc.podsumowanie, true)) + "</div>" : "") +
       (tags ? '<div class="tags">' + tags + "</div>" : "") + "</td>" +
       '<td class="mid">' + esc(doc.radny || "") + "</td>" +
       '<td class="st"><span class="badge ' + (answered ? "ok" : "no") + '">' + (answered ? "udzielono" : "brak") + "</span></td></tr>";

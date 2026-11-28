@@ -36,6 +36,15 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  // polska typografia (sieroty, skróty, wdowy) - jak pipeline/typografia.py
+  function typo(value, widow) {
+    var s = String(value == null ? "" : value)
+      .replace(/(^|[\s(„"])([aiouwzAIOUWZ]) (?=\S)/g, "$1$2 ")
+      .replace(/(^|[\s(„"])([aiouwzAIOUWZ]) (?=\S)/g, "$1$2 ")
+      .replace(/(^|\s)(nr|Nr|ul\.|al\.|Al\.|pl\.|os\.|ok\.|np\.|św\.|im\.|pkt) (?=\S)/g, "$1$2 ");
+    if (widow && s.split(/\s+/).length >= 4) s = s.replace(/(\S) (\S{1,14})\s*$/, "$1 $2");
+    return s;
+  }
   function plain(text) {
     return String(text || "").toLowerCase().replace(/ł/g, "l").normalize("NFD").replace(/[̀-ͯ]/g, "");
   }
@@ -118,7 +127,7 @@
       return '<span class="club-tag" style="--c:' + clubColor(code) + '" title="' + esc((CLUBS[code] || {}).nazwa) + '">' + esc(clubLabel(code)) + "</span>";
     }).join("");
     var answer;
-    if (doc.odp) answer = esc(doc.odp);
+    if (doc.odp) answer = esc(typo(doc.odp, true));
     else if (answered(doc)) answer = "udzielono — treść w BIP";
     else {
       var days = daysSince(doc.data);
@@ -132,9 +141,9 @@
     return '<div class="pop">' +
       '<div class="pop-head">' + clubs + "<strong>" + esc(cap(doc.typ)) + " nr " + esc(doc.nr) + "</strong>· " + esc(fmtDate(doc.data)) + "</div>" +
       '<div class="pop-who">' + esc((doc.radni || []).join(", ")) + "</div>" +
-      (doc.temat ? '<div class="pop-topic">W sprawie: ' + esc(doc.temat) + "</div>" : "") +
+      (doc.temat ? '<div class="pop-topic">W sprawie: ' + esc(typo(doc.temat, true)) + "</div>" : "") +
       (tags ? '<div class="pop-tags">' + tags + "</div>" : "") +
-      (doc.pyt ? "<p><b>Pytanie:</b> " + esc(doc.pyt) + "</p>" : "") +
+      (doc.pyt ? "<p><b>Pytanie:</b> " + esc(typo(doc.pyt, true)) + "</p>" : "") +
       "<p><b>Odpowiedź:</b> " + answer + "</p>" +
       place +
       (doc.url ? '<a class="pop-link" href="' + esc(doc.url) + '" target="_blank" rel="noopener">Dokument w BIP →</a>' : "") +
@@ -377,7 +386,7 @@
       return '<li class="item" tabindex="0" data-id="' + esc(doc.id) + '" style="--c:' + clubColor(doc.kluby[0]) + '">' +
         '<div class="item-top"><b>' + esc(doc.kluby.map(clubLabel).join("+")) + "</b>" +
         "<span>" + esc(doc.typ || "") + " nr " + esc(doc.nr) + " · " + esc(fmtDate(doc.data)) + "</span>" + tag + "</div>" +
-        '<p class="item-title">' + esc(doc.temat || doc.pyt || "") + "</p>" +
+        '<p class="item-title">' + esc(typo(doc.temat || doc.pyt || "", true)) + "</p>" +
         '<p class="item-who">' + esc((doc.radni || []).join(", ")) +
         (doc.pts.length ? " · " + esc(doc.pts[0][3]) : "") + ((doc.msi || []).length ? " · " + esc(doc.msi.join(", ")) : "") + "</p></li>";
     }).join("");
@@ -414,10 +423,10 @@
   function urzadPopup() {
     var n = noPlaceNow.length;
     var latest = noPlaceNow.slice(0, 5).map(function (d) {
-      return '<li><a href="#" data-doc="' + esc(d.id) + '">' + esc(cap(d.typ)) + " nr " + esc(d.nr) + "</a> · " + esc(d.temat || "") + "</li>";
+      return '<li><a href="#" data-doc="' + esc(d.id) + '">' + esc(cap(d.typ)) + " nr " + esc(d.nr) + "</a> · " + esc(typo(d.temat || "", true)) + "</li>";
     }).join("");
     return '<div class="pop"><div class="pop-head"><strong>Urząd Dzielnicy Ursus</strong></div>' +
-      "<p><b>" + n + "</b> pism bez wskazanego miejsca (przy obecnych filtrach). Dotyczą całej dzielnicy albo nie da się ich przypisać do konkretnego punktu, dlatego zbieramy je tutaj.</p>" +
+      "<p><b>" + n + "</b> pism bez wskazanego miejsca (przy obecnych filtrach). Dotyczą całej dzielnicy albo nie da się ich przypisać do konkretnego punktu, dlatego zbieramy je tutaj.</p>" +
       (latest ? '<ul class="pop-list">' + latest + "</ul>" : "") +
       (n ? '<button type="button" class="link" data-action="only-bez">Pokaż wszystkie ' + n + " na liście</button>" : "") +
       "</div>";
