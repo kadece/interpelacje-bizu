@@ -28,8 +28,9 @@ def main(target: str) -> None:
     config.MAP_DIR = out / "mapa"
     gaz = geo.Gazetteer(FAKE, {"pomijaj": [{"ulica": "Plac Czerwca 1976 r.", "numer": "1"}]})
     random.seed(4)
-    radni = {"BiZU": ["Daukszewicz Krzysztof", "Sowińska Karolina"], "KO": ["Tokarska Joanna", "Pastor Dariusz"],
-             "PiS": ["Grylak Dariusz", "Nejman Łukasz"], "SOwU": ["Chmielewski Adam", "Krzemień Wiesław"]}
+    # nazwiska celowo zmyślone - dane demo nie mogą udawać prawdziwych pism
+    radni = {"BiZU": ["Radna Przykładowa A", "Radny Przykładowy B"], "KO": ["Radna Przykładowa C", "Radny Przykładowy D"],
+             "PiS": ["Radny Przykładowy E", "Radna Przykładowa F"], "SOwU": ["Radny Przykładowy G", "Radna Przykładowa H"]}
     clubs_cfg = kluby.load_clubs()
     documents = []
     for number in range(1, 61):
@@ -46,7 +47,8 @@ def main(target: str) -> None:
             "podsumowanie_pismo": pyt, "podsumowanie_odpowiedz": odp or "",
             "url_bip": "https://bip.warszawa.pl/web/ursus/interpelacje-zapytania-szukaj", "updated": "2026-11-28",
         }
-        kluby.assign(document, clubs_cfg, kluby.load_radni())
+        document["klub"] = ", ".join([club] + (["SOwU" if club != "SOwU" else "KO"] if len(names) > 1 else []))
+        kluby.assign(document, clubs_cfg, [])
         geo.locate(document, gaz, use_llm=False)
         documents.append(document)
     build.build_site(documents, [], clubs_cfg, FAKE)
