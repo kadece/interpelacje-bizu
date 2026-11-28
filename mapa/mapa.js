@@ -9,6 +9,7 @@
   var state = { klub: [], typ: [], status: [], radny: "", od: "", do: "", q: "", bez: false };
   var map, cluster, markers = {};
   var LIST_STEP = 200;
+  function popupWidth() { return Math.max(220, Math.min(340, window.innerWidth - 70)); }
   var listLimit = LIST_STEP;
 
   var PREC = {
@@ -224,7 +225,7 @@
     }
     if (!cluster.hasLayer(layer)) {
       // pismo ukryte przez filtry - pokazujemy samo okienko
-      L.popup({ maxWidth: 340 }).setLatLng(layer.getLatLng()).setContent(popupHtml(doc, 0)).openOn(map);
+      L.popup({ maxWidth: popupWidth(), autoPanPadding: [12, 12] }).setLatLng(layer.getLatLng()).setContent(popupHtml(doc, 0)).openOn(map);
       map.setView(layer.getLatLng(), Math.max(map.getZoom(), 16));
       return;
     }
@@ -342,7 +343,7 @@
           title: cap(doc.typ) + " nr " + doc.nr + " — " + (doc.temat || ""),
           keyboard: true
         });
-        marker.bindPopup(function () { return popupHtml(doc, index); }, { maxWidth: 340 });
+        marker.bindPopup(function () { return popupHtml(doc, index); }, { maxWidth: popupWidth(), autoPanPadding: [12, 12] });
         marker.on("popupopen", function () {
           var item = document.querySelector('.item[data-id="' + doc.id + '"]');
           Array.prototype.forEach.call(document.querySelectorAll(".item.focus"), function (el) { el.classList.remove("focus"); });

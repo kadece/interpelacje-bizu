@@ -131,11 +131,12 @@ a { color: #1d4ed8; }
   .app { flex-direction: column; }
   .panel { width: 100%; flex: 0 0 auto; max-height: 58vh; border-right: 0; border-bottom: 1px solid var(--line); }
   .panel.collapsed { max-height: none; }
-  .panel.collapsed .panel-body, .panel.collapsed .panel-foot { display: none; }
+  .panel.collapsed .panel-body { display: none; }
   .panel-toggle {
     display: block; position: absolute; right: 14px; top: 14px; font: inherit; font-size: 0.8rem;
     border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 10px; cursor: pointer;
   }
   .map-wrap { flex: 1 1 auto; min-height: 42vh; }
-  .legend { left: 8px; right: 8px; bottom: 18px; }
+  .legend { left: 6px; right: 6px; bottom: 16px; padding: 4px 8px; gap: 2px 9px; font-size: 0.68rem; }
+  .pop { max-width: 250px; }
 }
