@@ -1,4 +1,4 @@
-# Ręczne korekty nadpisują automat (klasyfikację i podsumowania).
+# Ręczne korekty nadpisują automat (klasyfikację, podsumowania i lokalizację).
 # Klucz = id dokumentu, np. "interpelacja-634". Przykład:
 #
 # interpelacja-634:
@@ -7,3 +7,10 @@
 #
 # interpelacja-633:
 #   podsumowanie_pismo: "Krótki opis własny zamiast automatycznego."
+#
+# zapytanie-120:                 # punkt na mapie wskazany ręcznie
+#   lokalizacje:
+#     - {nazwa: "Skwer przy ul. X", lat: 52.1950, lon: 20.8900}
+#
+# wniosek-45:                    # świadomie bez mapy
+#   lokalizacje: []

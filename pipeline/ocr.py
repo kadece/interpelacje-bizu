@@ -13,6 +13,16 @@ def mistral_available() -> bool:
     return bool(os.environ.get("MISTRAL_API_KEY", "").strip())
 
 
+def _engine_order() -> list:
+    """OCR_PROVIDER: mistral (domyślnie, gdy jest klucz) | tesseract | none."""
+    forced = os.environ.get("OCR_PROVIDER", "").strip().lower()
+    if forced == "none":
+        return []
+    if forced == "tesseract":
+        return ["tesseract"]
+    return ["mistral", "tesseract"] if mistral_available() else ["tesseract"]
+
+
 def _ocr_mistral(pdf_url: str) -> str:
     import requests
 
@@ -72,7 +82,10 @@ def ocr_quality(text: str) -> float:
 
 def ocr_pdf(pdf_url: str) -> tuple:
     """Zwraca (tekst, silnik, jakosc). Najpierw Mistral, przy braku/awarii tesseract."""
-    if mistral_available():
+    order = _engine_order()
+    if not order:
+        return None, None, None
+    if order[0] == "mistral":
         try:
             text = _ocr_mistral(pdf_url)
             if text:

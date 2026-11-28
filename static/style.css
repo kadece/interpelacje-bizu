@@ -21,6 +21,7 @@ body {
 .brand { color: #fff; text-decoration: none; font-size: 1.7rem; font-weight: 400; }
 .brand b { font-weight: 800; }
 .brand-sub { margin: 6px 0 0; font-size: 0.92rem; opacity: 0.92; }
+.brand-link { color: #fff; }
 
 .stats { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin: 26px 0 10px; }
 .stat { display: flex; flex-direction: column; }

@@ -1,9 +1,9 @@
-"""Budowa statycznej strony w site/ (Jinja2 -> HTML + JSON)."""
+"""Budowa stron statycznych w docs/: wyszukiwarka klubu (index.html) i mapa całej rady (mapa/)."""
 import json
 
 from jinja2 import Environment, FileSystemLoader
 
-from . import config
+from . import config, kluby
 
 
 def _stats(documents: list) -> dict:
@@ -15,16 +15,19 @@ def _stats(documents: list) -> dict:
     return {"total": len(documents), "answered": answered, "by_radny": by_radny}
 
 
-def build_site(documents: list, radni: list) -> None:
-    env = Environment(
+def _env() -> Environment:
+    return Environment(
         loader=FileSystemLoader(str(config.TEMPLATES_DIR)),
         autoescape=True,
         trim_blocks=True,
         lstrip_blocks=True,
     )
+
+
+def build_club_site(documents: list, radni: list, env: Environment) -> None:
+    """Dotychczasowa strona z wyszukiwarką - tylko dokumenty jednego klubu."""
     (config.SITE_DIR / "dokument").mkdir(parents=True, exist_ok=True)
     (config.SITE_DIR / "data").mkdir(exist_ok=True)
-    (config.SITE_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
     index = []
     for d in documents:
@@ -59,4 +62,70 @@ def build_site(documents: list, radni: list) -> None:
     for name in ("app.js", "style.css"):
         source = config.STATIC_DIR / name
         (config.SITE_DIR / name).write_bytes(source.read_bytes())
+
+
+def map_record(d: dict) -> dict:
+    points = [[p["lat"], p["lon"], p.get("precyzja", ""), p.get("nazwa", "")]
+              for p in d.get("lokalizacje") or [] if p.get("lat") is not None]
+    record = {
+        "id": d["id"],
+        "typ": d.get("typ"),
+        "nr": d.get("numer"),
+        "data": kluby.iso_date(d.get("data")),
+        "radni": d.get("radni") or kluby.split_names(d.get("radny") or ""),
+        "kluby": d.get("kluby") or ["inne"],
+        "temat": d.get("temat"),
+        "pyt": d.get("podsumowanie_pismo"),
+        "odp": d.get("podsumowanie_odpowiedz") or None,
+        "status": d.get("status"),
+        "url": d.get("url_bip"),
+        "pts": points,
+    }
+    return {key: value for key, value in record.items() if value not in (None, [], "")} | {"pts": points}
+
+
+def boundary_geojson(gaz_data) -> dict:
+    if not gaz_data or not gaz_data.get("granica"):
+        return {"type": "FeatureCollection", "features": []}
+    return {"type": "FeatureCollection", "features": [{
+        "type": "Feature",
+        "properties": {"nazwa": "Dzielnica Ursus"},
+        "geometry": {"type": "Polygon" if len(gaz_data["granica"]) == 1 else "MultiPolygon",
+                     "coordinates": gaz_data["granica"] if len(gaz_data["granica"]) == 1
+                     else [[ring] for ring in gaz_data["granica"]]},
+    }]}
+
+
+def build_map(documents: list, clubs_cfg: dict, gaz_data, env: Environment) -> None:
+    config.MAP_DIR.mkdir(parents=True, exist_ok=True)
+    dates = sorted(kluby.iso_date(d.get("data")) for d in documents if kluby.iso_date(d.get("data")))
+    payload = {
+        "kluby": kluby.club_meta(clubs_cfg),
+        "kolejnosc": list((clubs_cfg.get("kluby") or {}).keys()) + ["inne"],
+        "stan": max((d.get("updated") or d.get("created") or "") for d in documents) if documents else None,
+        "od": dates[0] if dates else None,
+        "dokumenty": [map_record(d) for d in documents],
+    }
+    with open(config.MAP_DIR / "dane.json", "w", encoding="utf-8") as handle:
+        json.dump(payload, handle, ensure_ascii=False, separators=(",", ":"))
+    with open(config.MAP_DIR / "granica.geojson", "w", encoding="utf-8") as handle:
+        json.dump(boundary_geojson(gaz_data), handle, ensure_ascii=False, separators=(",", ":"))
+    (config.MAP_DIR / "index.html").write_text(
+        env.get_template("mapa.html").render(kluby=payload["kluby"], kolejnosc=payload["kolejnosc"]),
+        encoding="utf-8",
+    )
+    for name in ("mapa.js", "mapa.css"):
+        (config.MAP_DIR / name).write_bytes((config.STATIC_DIR / name).read_bytes())
+
+
+def build_site(documents: list, radni: list, clubs_cfg: dict = None, gaz_data=None) -> None:
+    clubs_cfg = clubs_cfg if clubs_cfg is not None else kluby.load_clubs()
+    env = _env()
+    config.SITE_DIR.mkdir(parents=True, exist_ok=True)
+    (config.SITE_DIR / ".nojekyll").write_text("", encoding="utf-8")
     (config.SITE_DIR / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")
+
+    site_club = clubs_cfg.get("klub_strony", "BiZU")
+    club_docs = [d for d in documents if site_club in (d.get("kluby") or [])]
+    build_club_site(club_docs, radni, env)
+    build_map(documents, clubs_cfg, gaz_data, env)

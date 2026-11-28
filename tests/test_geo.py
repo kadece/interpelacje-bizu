@@ -1,0 +1,125 @@
+from pipeline import geo
+
+
+def locate(gaz, temat, tresc=""):
+    document = {"id": "x", "temat": temat, "tresc": tresc}
+    geo.locate(document, gaz, use_llm=False)
+    return document
+
+
+def test_address_with_number(gaz):
+    doc = locate(gaz, "progu wyspowego na ulicy Henryka Brodatego, w pobliżu numeru 55")
+    assert doc["lokalizacja_status"] == "ok"
+    point = doc["lokalizacje"][0]
+    assert point["precyzja"] == "adres"
+    assert abs(point["lat"] - 52.1901) < 1e-4 and abs(point["lon"] - 20.893) < 1e-4
+
+
+def test_street_only_lands_in_the_middle_on_the_street(gaz):
+    doc = locate(gaz, "remontu chodnika na ul. Brodatego")
+    point = doc["lokalizacje"][0]
+    assert point["precyzja"] == "ulica"
+    # oś ulicy: lat 52.19; połowa długości odcinka 20.87-20.90 -> 20.885
+    assert abs(point["lat"] - 52.19) < 1e-5
+    assert abs(point["lon"] - 20.885) < 1e-4
+
+
+def test_inflected_street_name(gaz):
+    doc = locate(gaz, "oznakowania na ulicy Regulskiej")
+    assert doc["lokalizacje"][0]["nazwa"] == "Regulska"
+    assert abs(doc["lokalizacje"][0]["lat"] - 52.19) < 1e-4
+
+
+def test_intersection(gaz):
+    doc = locate(gaz, "przejścia dla pieszych na skrzyżowaniu ulic Brodatego i Regulskiej")
+    point = doc["lokalizacje"][0]
+    assert point["precyzja"] == "skrzyzowanie"
+    assert abs(point["lat"] - 52.19) < 1e-5 and abs(point["lon"] - 20.88) < 1e-5
+
+
+def test_unknown_number_falls_back_to_nearest_same_parity(gaz):
+    doc = locate(gaz, "zieleni przy ul. Regulskiej 12")
+    point = doc["lokalizacje"][0]
+    assert point["precyzja"] == "adres_przyblizony"
+
+
+def test_exception_street_outside_border_is_allowed_near_border(gaz):
+    doc = locate(gaz, "ekranów akustycznych przy ul. Połczyńskiej")
+    point = doc["lokalizacje"][0]
+    assert point["nazwa"] == "Połczyńska"
+    # połowa odcinka PRZY GRANICY Ursusa, a nie całej ulicy (która ciągnie się 20.70-21.00)
+    assert 20.86 < point["lon"] < 20.92
+
+
+def test_exception_matches_name_with_first_name(gaz):
+    doc = locate(gaz, "wiaduktu w ciągu ulicy Gierdziejewskiego")
+    assert doc["lokalizacja_status"] == "ok"
+
+
+def test_street_outside_ursus_is_rejected(gaz):
+    doc = locate(gaz, "dziur na ul. Ryżowej")
+    assert doc["lokalizacje"] == []
+    assert doc["lokalizacja_status"] == "nierozpoznane"
+    assert doc["lokalizacja_problemy"]
+
+
+def test_no_place_means_no_point(gaz):
+    doc = locate(gaz, "projektu budżetu dzielnicy na 2025 rok")
+    assert doc["lokalizacje"] == []
+    assert doc["lokalizacja_status"] == "brak"
+
+
+def test_council_letterhead_address_is_skipped(gaz):
+    doc = locate(gaz, "harmonogramu sesji", "Urząd Dzielnicy Ursus, pl. Czerwca 1976 r. 1, 02-495 Warszawa")
+    assert doc["lokalizacje"] == []
+
+
+def test_street_name_with_digit(gaz):
+    doc = locate(gaz, "ruchu jednokierunkowego na ul. Posag 7 Panien")
+    assert doc["lokalizacje"][0]["nazwa"] == "Posag 7 Panien"
+
+
+def test_llm_style_mentions_resolve(gaz):
+    cases = [
+        ({"rodzaj": "obiekt", "nazwa": "SP nr 2"}, "obiekt"),
+        ({"rodzaj": "obszar", "nazwa": "Gołąbki"}, "obszar"),
+        ({"rodzaj": "skrzyzowanie", "ulica": "Henryka Brodatego", "ulica2": "Regulska"}, "skrzyzowanie"),
+        ({"rodzaj": "adres", "ulica": "Brodatego", "numer": "55"}, "adres"),
+        ({"rodzaj": "adres", "ulica": "Brodatego", "numer": "999"}, "ulica"),
+    ]
+    for mention, precision in cases:
+        point, problem = geo.resolve_mention(mention, gaz, "llm")
+        assert point is not None, (mention, problem)
+        assert point["precyzja"] == precision, mention
+
+
+def test_area_only_used_when_nothing_more_precise(gaz):
+    document = {"id": "y", "temat": "t", "lok_hash": None}
+    document["lok_hash"] = geo.text_hash(document)
+    document["lok_wzmianki"] = [{"rodzaj": "obszar", "nazwa": "Gołąbki"},
+                                {"rodzaj": "ulica", "ulica": "Regulska"}]
+    document["lok_wzmianki_zrodlo"] = "llm"
+    geo.locate(document, gaz, use_llm=False)
+    assert [p["precyzja"] for p in document["lokalizacje"]] == ["ulica"]
+
+
+def test_points_all_inside_or_exception(gaz):
+    for temat in ["ul. Regulskiej", "ul. Brodatego 55", "ul. Połczyńskiej", "ul. Ryżowej"]:
+        for point in locate(gaz, temat)["lokalizacje"]:
+            xy = geo.to_xy(point["lon"], point["lat"])
+            assert gaz.inside(xy) or gaz.distance_to_border(xy) <= 400
+
+
+def test_object_name_contained_in_mention(gaz):
+    point, problem = geo.resolve_mention({"rodzaj": "obiekt", "nazwa": "teren przy Szkoła Podstawowa nr 2 im. Jana Kowalskiego"}, gaz, "llm")
+    assert point is not None and point["precyzja"] == "obiekt"
+    point, problem = geo.resolve_mention({"rodzaj": "obiekt", "nazwa": "Szkoła Podstawowa nr 21"}, gaz, "llm")
+    assert point is None
+
+
+def test_school_numbers_never_fuzzy_matched():
+    data = dict(__import__("tests.conftest", fromlist=["FAKE"]).FAKE)
+    data["obiekty"] = [{"nazwa": "Szkoła Podstawowa nr 14", "rodzaj": "amenity=school", "lat": 52.2, "lon": 20.87}]
+    gaz = geo.Gazetteer(data)
+    assert gaz.match_object("Szkoła Podstawowa nr 4") is None
+    assert gaz.match_object("SP 14") is not None

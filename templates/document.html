@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block head %}<link rel="stylesheet" href="../style.css">{% endblock %}
 {% block title %}{{ document.typ|capitalize }} nr {{ document.numer }} — {{ document.radny }}{% endblock %}
+{% block maplink %}<a class="brand-link" href="../mapa/">mapa interpelacji całej rady</a>{% endblock %}
 {% block content %}
 <article class="document">
   <p class="breadcrumb"><a href="../index.html">← Wszystkie dokumenty</a></p>

@@ -1,54 +1,92 @@
-# Interpelacje BiZU
+# Interpelacje Rady Dzielnicy Ursus
 
-Nieoficjalna, automatycznie aktualizowana strona z **interpelacjami i zapytaniami klubu radnych „Bezpieczny i Zielony Ursus”** (BiZU) w Radzie Dzielnicy Ursus m.st. Warszawy, kadencja **2024–2029**.
+Nieoficjalny, automatycznie aktualizowany serwis z interpelacjami, zapytaniami i wnioskami radnych **Rady Dzielnicy Ursus m.st. Warszawy, kadencja 2024–2029**. Jeden silnik generuje dwie strony:
 
-Dane pochodzą w całości z publicznego rejestru [BIP m.st. Warszawy](https://bip.warszawa.pl/web/ursus/interpelacje-zapytania-szukaj) — każdy dokument zawiera link do oryginału i oryginalnych PDF-ów. Strona pozwala filtrować dokumenty **po obszarach dzielnicy, tematach, radnych oraz datach**, pokazuje pełną treść pisma (OCR ze skanu), odpowiedź zarządu dzielnicy (jeżeli udzielono) i krótkie podsumowanie wygenerowane automatycznie.
+- **wyszukiwarkę klubu „Bezpieczny i Zielony Ursus”** (BiZU) – `docs/index.html`: filtry po obszarach, tematach, radnych i datach, pełna treść pisma (OCR), odpowiedź i streszczenie,
+- **mapę całej rady** – `docs/mapa/`: każde pismo, które wskazuje miejsce, jest punktem na mapie. Kolor oznacza klub: pomarańczowy SOwU, zielony BiZU, czerwony KO, niebieski PiS, szary dla niezrzeszonych. Kształt oznacza rodzaj pisma: koło to interpelacja, kwadrat zapytanie, romb wniosek. Okienko punktu pokazuje autora, datę, streszczenie pytania i odpowiedzi oraz link do BIP.
+
+Dane pochodzą w całości z [BIP m.st. Warszawy](https://bip.warszawa.pl/web/ursus/interpelacje-zapytania-szukaj). Mapa korzysta z danych © autorów OpenStreetMap (ODbL).
 
 ## Jak to działa
 
 ```
-Wtorkowy harmonogram (komputer użytkownika):
-BIP → lista → strony szczegółów (metadane + PDF)
-    → OCR skanów (Mistral OCR lub tesseract) → tagowanie → podsumowania
-    → strona statyczna w docs/ → git push → GitHub Pages (branch main, /docs)
+BIP (wszystkie kluby) → strony szczegółów (metadane + PDF) → klub (pole „Klub” z BIP, zapasowo config/radni.yml)
+  → OCR skanów (Mistral OCR albo tesseract) → tagi → miejsca → streszczenia
+  → docs/ (wyszukiwarka BiZU + mapa) → git push → GitHub Pages
 ```
 
-WAF portalu BIP odrzuca żądania z serwerów chmurowych (m.in. GitHub Actions zwraca HTTP 403) — dlatego pobieranie danych odbywa się z komputera użytkownika, a GitHub wyłącznie publikuje gotową stronę statyczną.
+WAF portalu BIP odrzuca żądania z serwerów chmurowych (np. GitHub Actions dostaje HTTP 403). Dlatego dane pobiera komputer albo serwer domowy, a GitHub tylko publikuje gotowe strony.
 
-- `pipeline/fetch.py` — stronicowanie przez wyszukiwarkę BIP (filtr: klub BiZU + kadencja 2024–2029),
-- `pipeline/parse.py` — metadane i linki PDF ze stron szczegółów,
-- `pipeline/ocr.py` — OCR: **Mistral OCR** (gdy ustawiony jest klucz `MISTRAL_API_KEY`) albo lokalny **tesseract** (j. polski),
-- `pipeline/classify.py` — obszary i tematy: słownik `config/taxonomy.yml` (+ model, gdy jest klucz),
-- `pipeline/summarize.py` — krótkie podsumowania pisma i odpowiedzi (wymaga klucza API),
-- `pipeline/build.py` — strona statyczna w `docs/` (bez frameworków: Jinja2 + vanilla JS).
+| moduł | rola |
+|---|---|
+| `pipeline/fetch.py` | stronicowanie wyszukiwarki BIP: kadencja 2024–2029, wszystkie kluby (`config/kluby.yml` → `pobieranie`) |
+| `pipeline/parse.py` | metadane i linki PDF ze stron szczegółów |
+| `pipeline/kluby.py` | przypisanie pisma do klubu lub klubów (kilku autorów) |
+| `pipeline/ocr.py` | OCR: Mistral OCR albo lokalny tesseract (`OCR_PROVIDER`) |
+| `pipeline/llm.py` | wspólny model językowy: Mistral API albo serwer zgodny z OpenAI (Ollama/vLLM na serwerze domowym) |
+| `pipeline/classify.py` | obszary i tematy (słownik `config/taxonomy.yml` + model) |
+| `pipeline/gazetteer.py` | granica Ursusa, ulice, adresy, obiekty i osiedla z OSM → `data/geo/gazetteer.json` |
+| `pipeline/geo.py` | miejsca z treści pisma → punkty na mapie |
+| `pipeline/summarize.py` | neutralne streszczenia pisma i odpowiedzi (1–2 zdania) |
+| `pipeline/build.py` | strony statyczne w `docs/` (Jinja2, vanilla JS, Leaflet) |
 
-Dane trwałe trzymają się w `data/interpelacje.json`, a gotową stronę w `docs/`; plik `secrets.env` (klucz API) jest ignorowany przez gita.
+### Zasady umieszczania na mapie
 
-## Konfiguracja jednorazowa
+- Miejsce wskazuje model językowy. Bez modelu robi to słownik ulic: rozpoznaje ulice poprzedzone „ul.”, „ulicy”, „al.”, „placu”, „skrzyżowaniu”. Adresy z nagłówków i pieczątek (np. Urzędu Dzielnicy) są pomijane, a lista takich adresów jest w `config/miejsca.yml` → `pomijaj`.
+- **Adres** trafia w punkt adresowy z OSM. Gdy numeru nie ma w OSM, punkt trafia pod najbliższy numer tej samej parzystości (do ±6).
+- **Sama ulica** daje punkt w połowie długości jej odcinka w Ursusie, na osi jezdni.
+- **Skrzyżowanie** daje punkt przecięcia osi obu ulic.
+- **Obiekt** (szkoła, przedszkole, park…) bierze współrzędne z OSM albo z `config/miejsca.yml`.
+- **Osiedle** daje punkt orientacyjny (przerywany obrys), ale tylko wtedy, gdy w piśmie nie ma nic dokładniejszego.
+- Punkt **musi leżeć w Ursusie**. Wyjątek to ulice z `STREETS_OUTSIDE_OK` w `pipeline/config.py` (Połczyńska, Gierdziejewskiego), dopuszczone do 400 m za granicą. U nich „połowa ulicy” liczy się dla odcinka przy granicy.
+- **Pismo bez adresu i bez miejsca nie trafia na mapę.** Na liście obok mapy jest widoczne po zaznaczeniu „pokaż także pisma bez miejsca”.
 
-1. **GitHub Pages**: *Settings → Pages → Build and deployment → Source: **Deploy from a branch*** → branch **main**, folder **/docs**.
-2. **Git**: przy pierwszym `git push` pojawia się jednorazowe logowanie GitHub w przeglądarce (kredencjał zapisuje się w menedżerze poświadczeń Windows).
-3. **Klucz Mistral API** (opcjonalny — bez niego strony dokumentów linkują tylko do PDF-ów, a podsumowania nie powstają): utwórz w katalogu repo plik `secrets.env` z linią `MISTRAL_API_KEY=...`. Klucz wygenerujesz w [console.mistral.ai](https://console.mistral.ai) (*API keys*; wymaga aktywacji płatności pay-as-you-go).
-   - orientacyjny koszt: pierwsze zapełnienie ~750 skanów ≈ **5–7 USD**, potem ok. **5 USD rocznie** (OCR 4 USD/1000 stron, podsumowania grosze).
+Model wywołuje się raz na pismo, a wynik zapisuje się w `lok_wzmianki`. Zamiana wzmianek na współrzędne liczy się na nowo przy każdym przebiegu, więc poprawki słowników działają od razu (`--relocate`).
 
-Aktualizacje uruchamia agent (Mistral Vibe) na komputerze użytkownika: **co tydzień we wtorki** (kontrolnie także w środy) oraz na żądanie. Wymaga włączonego Vibe; pominięty tydzień zostanie nadrobiony przy najbliższej sesji. Pipeline jest przyrostowy i można go uruchamiać dowolnie często.
+## Konfiguracja
 
-## Uruchomienie lokalne
+- `secrets.env` (ignorowany przez gita), jedna zmienna na linię:
+  - `MISTRAL_API_KEY=...` – Mistral OCR, streszczenia, tagi i miejsca,
+  - albo model z serwera domowego: `LLM_PROVIDER=openai`, `LLM_BASE_URL=http://localhost:11434/v1`, `LLM_MODEL=mistral-small` (+ ewentualnie `LLM_API_KEY`),
+  - `OCR_PROVIDER=tesseract` wymusza darmowy OCR lokalny (`tesseract-ocr-pol` + `poppler-utils`).
+- `config/kluby.yml` – kluby, kolory, wzorce nazw z BIP i sposób pobierania.
+- `config/radni.yml` – zapasowe przypisanie radny → klub (z datami), gdy BIP nie poda klubu.
+- `config/miejsca.yml` – brakujące w OSM miejsca i adresy do pominięcia.
+- `overrides.yml` – ręczne korekty pojedynczych pism (tagi, streszczenia, `lokalizacje`).
+- **GitHub Pages**: *Settings → Pages → Deploy from a branch* → `main`, folder `/docs`. Mapa będzie pod `…/interpelacje-bizu/mapa/`.
+
+Szacunkowy koszt Mistrala dla całej rady (OCR 4 USD/1000 stron): pierwsze zapełnienie to kilkanaście–kilkadziesiąt USD, zależnie od liczby pism. Kolejne miesiące kosztują grosze.
+
+## Uruchomienie
 
 ```bash
-pip install -r pipeline/requirements.txt
-python -m pipeline.run --max-pages 1 --max-docs 3   # próbka (bez OCR)
-python -m pipeline.run                               # pełny update (OCR: Mistral/tesseract)
-python -m pipeline.run --build-only                  # tylko przebudowa strony
+python3 -m venv .venv && .venv/bin/pip install -r pipeline/requirements.txt
+.venv/bin/python -m pipeline.run --refresh-geo --max-pages 1 --max-docs 5   # próbka
+.venv/bin/python -m pipeline.run                    # pełna aktualizacja (przyrostowa)
+.venv/bin/python -m pipeline.run --relocate         # bez BIP: przelicz punkty i przebuduj strony
+.venv/bin/python -m pipeline.run --build-only       # tylko przebudowa stron
+.venv/bin/python -m pipeline.run --probe-kluby      # ID klubów w wyszukiwarce BIP (gdyby były potrzebne)
+python -m pytest tests                              # testy (bez sieci)
+python -m tests.demo_build /tmp/demo                # podgląd mapy na danych syntetycznych
 ```
 
-Wynik: `data/interpelacje.json` + strona w `docs/` (otwórz `docs/index.html` przez dowolny serwer statyczny, np. `python -m http.server -d docs`).
+Po każdym przebiegu plik `data/do_sprawdzenia.md` zawiera listę pism z nierozpoznanym miejscem (z linkami do BIP). Poprawki wpisuje się w `overrides.yml` albo `config/miejsca.yml`.
 
-## Ręczne korekty
+## Serwer domowy: comiesięczna aktualizacja (systemd)
 
-- tagi i podsumowania per dokument: **`overrides.yml`** (nadpisują automat),
-- słowniki obszarów i tematów: **`config/taxonomy.yml`**.
+```bash
+git clone https://github.com/kadece/interpelacje-bizu ~/interpelacje-bizu && cd ~/interpelacje-bizu
+python3 -m venv .venv && .venv/bin/pip install -r pipeline/requirements.txt
+# secrets.env jak wyżej; git musi umieć pushować (klucz SSH albo token w credential helperze)
+mkdir -p ~/.config/systemd/user && cp deploy/interpelacje-update.* ~/.config/systemd/user/
+systemctl --user daemon-reload && systemctl --user enable --now interpelacje-update.timer
+sudo loginctl enable-linger "$USER"      # timer działa bez zalogowania
+systemctl --user start interpelacje-update.service   # pierwszy przebieg od razu
+journalctl --user -u interpelacje-update -f
+```
+
+`scripts/update.sh` robi `git pull`, przebieg pipeline'u, a potem commit i push `data/` i `docs/`, jeśli coś się zmieniło. Blokada pliku nie pozwala uruchomić dwóch przebiegów naraz. Timer startuje 1. dnia miesiąca o 4:17 i nadrabia przebieg, jeśli serwer był wtedy wyłączony. Pipeline jest przyrostowy, więc częstsze uruchamianie, np. co tydzień, też działa.
 
 ## Zastrzeżenia
 
-Serwis nieoficjalny, tworzony automatycznie. Teksty pochodzą z OCR skanów i mogą zawierać błędy; podsumowania generuje model językowy (zawsze oznaczone) — dokument źródłowy (linkowany) jest rozstrzygający. BIP m.st. Warszawy jest źródłem danych, a jego `robots.txt` nie zabrania pobierania; pipeline odpytuje z opóźnieniem 1,5 s między żądaniami.
+Serwis jest nieoficjalny i tworzony automatycznie. Teksty pochodzą z OCR skanów i mogą zawierać błędy. Streszczenia i położenie punktów wyznacza automat (zawsze z linkiem do źródła), a rozstrzyga dokument w BIP. `robots.txt` BIP nie zabrania pobierania. Pipeline odpytuje BIP z opóźnieniem 1,5 s między żądaniami.

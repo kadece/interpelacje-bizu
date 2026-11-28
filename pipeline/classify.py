@@ -1,11 +1,10 @@
 """Klasyfikacja: obszary dzielnicy i tematy (slownik + opcjonalnie LLM Mistral)."""
 import json
-import os
 import unicodedata
 
 import yaml
 
-from . import config, ocr
+from . import config, llm
 
 
 def normalize(text: str) -> str:
@@ -37,8 +36,6 @@ def _match_labels(text: str, mapping: dict) -> list:
 
 
 def _llm_labels(text: str, allowed: list, kind: str) -> list:
-    import requests
-
     prompt = (
         "Ponizej dokument radnego dzielnicy Ursus (Warszawa). Wybierz najbardziej "
         "pasujace etykiety typu '" + kind + "' WYLICZNIE z listy: " + json.dumps(allowed, ensure_ascii=False) + ". "
@@ -46,19 +43,7 @@ def _llm_labels(text: str, allowed: list, kind: str) -> list:
         "Jesli zadna nie pasuje, zwroc pusta liste.\n\n" + (text or "")[:6000]
     )
     try:
-        response = requests.post(
-            config.MISTRAL_API_BASE + "/chat/completions",
-            headers={"Authorization": "Bearer " + os.environ["MISTRAL_API_KEY"]},
-            json={
-                "model": config.SUMMARY_MODEL,
-                "response_format": {"type": "json_object"},
-                "messages": [{"role": "user", "content": prompt}],
-            },
-            timeout=120,
-        )
-        if response.status_code != 200:
-            return []
-        parsed = json.loads(response.json()["choices"][0]["message"]["content"])
+        parsed = llm.chat_json(prompt, timeout=120)
         confidence = float(parsed.get("pewnosc", 0))
         if confidence < 0.5:
             return []
@@ -71,7 +56,7 @@ def classify(document: dict, taxonomy: dict, *, use_llm: bool = True) -> None:
     text = " ".join(part for part in (document.get("temat"), document.get("tresc")) if part)
     areas = _match_labels(text, taxonomy.get("ulice", {}))
     topics = _match_labels(text, taxonomy.get("tematy", {}))
-    if use_llm and ocr.mistral_available():
+    if use_llm and llm.available():
         if not areas:
             areas = _llm_labels(text, list(taxonomy.get("obszary", [])), "obszar")
         if not topics:
@@ -90,6 +75,13 @@ def apply_overrides(documents: list, overrides: dict) -> None:
             document["obszary"] = rule["obszary"]
         if rule.get("tematy") is not None:
             document["tematy"] = rule["tematy"]
+        if "lokalizacje" in rule:
+            # lista punktow [{nazwa, lat, lon}] albo [] = swiadomie bez mapy
+            points = rule.get("lokalizacje") or []
+            document["lokalizacje"] = [dict(point, zrodlo="reczna", precyzja=point.get("precyzja", "reczna"))
+                                       for point in points if isinstance(point, dict)]
+            document["lokalizacja_status"] = "ok" if document["lokalizacje"] else "brak"
+            document["lokalizacja_problemy"] = []
         for field in ("podsumowanie_pismo", "podsumowanie_odpowiedz"):
             if rule.get(field):
                 document[field] = rule[field]

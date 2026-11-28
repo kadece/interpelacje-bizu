@@ -1,4 +1,4 @@
-"""Pobieranie listy interpelacji/zapytań BiZU z wyszukiwarki BIP (Liferay)."""
+"""Pobieranie listy interpelacji/zapytań/wniosków Rady Dzielnicy Ursus z wyszukiwarki BIP (Liferay)."""
 import re
 
 from . import config, http
@@ -20,7 +20,8 @@ def discover_portlet() -> str:
     return match.group(1)
 
 
-def list_page_url(portlet: str, page: int, *, order: str = "desc") -> str:
+def list_page_url(portlet: str, page: int, *, order: str = "desc", club_id=None) -> str:
+    """club_id=None -> wszystkie kluby (tylko filtr kadencji i dzielnicy)."""
     params = "&".join([
         "p_p_id=" + portlet,
         "p_p_lifecycle=0",
@@ -30,7 +31,7 @@ def list_page_url(portlet: str, page: int, *, order: str = "desc") -> str:
         portlet + "_cur=" + str(page),
         portlet + "_sortType=date",
         portlet + "_orderByType=" + order,
-        portlet + "_categoryIds=,,,,%d,%d" % (config.KADENCJA_ID, config.CLUB_BIZU_ID),
+        portlet + "_categoryIds=,,,,%d,%s" % (config.KADENCJA_ID, "" if club_id is None else int(club_id)),
         portlet + "_district-configuration=%d" % config.DISTRICT_URSUS_ID,
     ])
     return config.SEARCH_URL + "?" + params
@@ -59,14 +60,35 @@ def parse_list_page(html: str):
     return total, documents
 
 
-def fetch_all(*, order: str = "desc", max_pages: int = 200) -> list:
-    """Zwraca wszystkie dokumenty BiZU kadencji 2024-2029 (posortowane wg daty)."""
+def fetch_all(*, order: str = "desc", max_pages: int = 400, club_ids=None) -> list:
+    """Zwraca dokumenty kadencji 2024-2029 (posortowane wg daty).
+
+    club_ids=None -> jedno przejscie bez filtra klubu (wszystkie kluby i niezrzeszeni).
+    club_ids=[...] -> osobne przejscie dla kazdego ID kategorii klubu (wyniki sumowane).
+    """
     portlet = discover_portlet()
+    if club_ids:
+        merged, seen_ids = [], set()
+        for club_id in club_ids:
+            for document in _fetch_pass(portlet, order, max_pages, club_id):
+                if document["id"] not in seen_ids:
+                    seen_ids.add(document["id"])
+                    merged.append(document)
+        return merged
+    documents = _fetch_pass(portlet, order, max_pages, None)
+    if not documents:
+        raise RuntimeError(
+            "Wyszukiwarka BIP bez filtra klubu nie zwrocila wynikow. Uruchom "
+            "'python -m pipeline.run --probe-kluby' i wpisz bip_id klubow w config/kluby.yml.")
+    return documents
+
+
+def _fetch_pass(portlet: str, order: str, max_pages: int, club_id) -> list:
     collected = []
     seen = set()
     page = 1
     while page <= max_pages:
-        total, documents = parse_list_page(http.get_text(list_page_url(portlet, page, order=order)))
+        total, documents = parse_list_page(http.get_text(list_page_url(portlet, page, order=order, club_id=club_id)))
         fresh = [document for document in documents if document["id"] not in seen]
         if not fresh:
             break
@@ -77,3 +99,21 @@ def fetch_all(*, order: str = "desc", max_pages: int = 200) -> list:
             break
         page = page + 1
     return collected
+
+
+def probe_club_categories() -> list:
+    """Szuka w formularzu wyszukiwarki kategorii wygladajacych na kluby: [(id, etykieta)]."""
+    html = http.get_text(config.SEARCH_URL)
+    candidates = []
+    for match in re.finditer(r'value="(\d{5,9})"[^>]*>\s*([^<]{3,160})<', html):
+        label = " ".join(match.group(2).split())
+        candidates.append((int(match.group(1)), label))
+    for match in re.finditer(r'(?:categoryId|data-category-id|id)["\'=:\s]+(\d{5,9})[^<>]{0,200}?>\s*([^<]{3,160})<', html):
+        label = " ".join(match.group(2).split())
+        candidates.append((int(match.group(1)), label))
+    keywords = ("klub", "ursus", "koalic", "prawo", "stowarzysz", "bezpieczny")
+    unique = []
+    for category_id, label in candidates:
+        if any(k in label.lower() for k in keywords) and (category_id, label) not in unique:
+            unique.append((category_id, label))
+    return unique

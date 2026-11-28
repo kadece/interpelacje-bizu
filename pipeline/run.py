@@ -1,4 +1,4 @@
-"""Orkiestracja: BIP -> metadane -> OCR -> tagi -> podsumowania -> strona."""
+"""Orkiestracja: BIP -> metadane -> kluby -> OCR -> tagi -> lokalizacja -> podsumowania -> strony."""
 import argparse
 import datetime as dt
 import json
@@ -6,7 +6,7 @@ import os
 import sys
 import traceback
 
-from . import build, classify, config, fetch, http, ocr, parse, summarize
+from . import build, classify, config, fetch, gazetteer, geo, http, kluby, llm, ocr, parse, summarize
 
 
 def load_documents() -> list:
@@ -19,7 +19,7 @@ def load_documents() -> list:
 
 def save_documents(documents: list) -> None:
     config.DATA_DIR.mkdir(parents=True, exist_ok=True)
-    documents.sort(key=lambda d: (d.get("data") or "", d.get("id") or ""), reverse=True)
+    documents.sort(key=lambda d: (kluby.iso_date(d.get("data")) or "", d.get("id") or ""), reverse=True)
     with open(config.DATA_DIR / "interpelacje.json", "w", encoding="utf-8") as handle:
         json.dump(documents, handle, ensure_ascii=False, indent=1)
 
@@ -37,9 +37,9 @@ def _detail_needed(document, full_scan: bool) -> bool:
         return True
     if document.get("status") != "udzielono":
         return True  # odpowiedz moga wlasnie nadplynac
-    if not document.get("tresc"):
+    if not document.get("tresc") and document.get("pdf_pismo_url"):
         return True
-    if not document.get("tresc_odpowiedzi"):
+    if not document.get("tresc_odpowiedzi") and document.get("pdf_odpowiedz_url"):
         return True
     return False
 
@@ -65,26 +65,139 @@ def _merge(existing, fields: dict, today: str) -> dict:
     return existing
 
 
+def _ocr_documents(catalog: dict) -> None:
+    for document in catalog.values():
+        if not document.get("tresc") and document.get("pdf_pismo_url"):
+            try:
+                text, engine, quality = ocr.ocr_pdf(document["pdf_pismo_url"])
+            except RuntimeError as error:
+                print("  ! OCR pisma %s: %s" % (document["id"], error))
+                text = None
+            if text:
+                document["tresc"] = text
+                document["ocr_engine"] = engine
+                document["ocr_quality"] = quality
+        if (document.get("status") == "udzielono" and not document.get("tresc_odpowiedzi")
+                and document.get("pdf_odpowiedz_url")):
+            try:
+                text, engine, quality = ocr.ocr_pdf(document["pdf_odpowiedz_url"])
+            except RuntimeError as error:
+                print("  ! OCR odpowiedzi %s: %s" % (document["id"], error))
+                text = None
+            if text:
+                document["tresc_odpowiedzi"] = text
+                document["ocr_odpowiedz_engine"] = engine
+                document["ocr_odpowiedz_quality"] = quality
+
+
+def _locate_documents(documents: list, gaz, use_llm: bool) -> None:
+    if gaz is None:
+        print("  ! Brak data/geo/gazetteer.json - pomijam lokalizacje (uruchom z --refresh-geo)")
+        return
+    for document in documents:
+        geo.locate(document, gaz, use_llm=use_llm)
+
+
+def _summaries(documents: list) -> None:
+    for document in documents:
+        need = document.get("podsumowanie_pismo") is None and document.get("tresc")
+        if document.get("status") == "udzielono" and document.get("tresc_odpowiedzi"):
+            need = need or not document.get("podsumowanie_odpowiedz")
+        if need:
+            summarize.summarize(document)
+
+
+def write_review(documents: list, today: str) -> str:
+    """data/do_sprawdzenia.md - lokalizacje do recznej kontroli + statystyki."""
+    by_status = {}
+    for document in documents:
+        status = document.get("lokalizacja_status") or "nieprzetworzone"
+        by_status[status] = by_status.get(status, 0) + 1
+    by_club = {}
+    for document in documents:
+        for code in document.get("kluby") or ["inne"]:
+            by_club[code] = by_club.get(code, 0) + 1
+    lines = [
+        "# Do sprawdzenia (stan na %s)" % today,
+        "",
+        "Dokumentów: %d · na mapie: %d · bez miejsca: %d · nierozpoznane: %d" % (
+            len(documents), by_status.get("ok", 0), by_status.get("brak", 0), by_status.get("nierozpoznane", 0)),
+        "",
+        "Kluby: " + ", ".join("%s %d" % item for item in sorted(by_club.items())),
+        "",
+        "Poprawki wpisuj w `overrides.yml` (pole `lokalizacje`) albo dopisz miejsce do `config/miejsca.yml`.",
+        "",
+        "## Nierozpoznane miejsca",
+        "",
+    ]
+    flagged = [d for d in documents if d.get("lokalizacja_status") == "nierozpoznane"]
+    approximate = [d for d in documents if d.get("lokalizacja_status") == "ok" and d.get("lokalizacja_problemy")]
+    for document in flagged:
+        lines.append("- [%s](%s) — %s — %s" % (document["id"], document.get("url_bip", ""),
+                                               (document.get("temat") or "")[:120],
+                                               "; ".join(document.get("lokalizacja_problemy") or [])))
+    if not flagged:
+        lines.append("_brak_")
+    lines += ["", "## Na mapie, ale część wzmianek odrzucona", ""]
+    for document in approximate:
+        lines.append("- [%s](%s) — %s" % (document["id"], document.get("url_bip", ""),
+                                         "; ".join(document["lokalizacja_problemy"])))
+    if not approximate:
+        lines.append("_brak_")
+    text = "\n".join(lines) + "\n"
+    (config.DATA_DIR / "do_sprawdzenia.md").write_text(text, encoding="utf-8")
+    return text
+
+
 def _main() -> None:
-    parser = argparse.ArgumentParser(description="Aktualizacja danych Interpelacje BiZU")
+    parser = argparse.ArgumentParser(description="Aktualizacja danych: interpelacje Rady Dzielnicy Ursus")
     parser.add_argument("--full", action="store_true", help="pelny reskan stron szczegolow")
     parser.add_argument("--no-ocr", action="store_true", help="pomin OCR skanow")
-    parser.add_argument("--no-llm", action="store_true", help="pomin klasyfikacje/podsumowania LLM")
+    parser.add_argument("--no-llm", action="store_true", help="pomin model jezykowy (tagi, miejsca, podsumowania)")
     parser.add_argument("--max-pages", type=int, default=None, help="limit stron listy (testy)")
     parser.add_argument("--max-docs", type=int, default=None, help="limit dokumentow (testy)")
-    parser.add_argument("--build-only", action="store_true", help="tylko przebudowa strony")
+    parser.add_argument("--build-only", action="store_true", help="tylko przebudowa stron (bez BIP)")
+    parser.add_argument("--relocate", action="store_true", help="bez BIP: ponowna lokalizacja i przebudowa stron")
+    parser.add_argument("--refresh-geo", action="store_true", help="pobierz na nowo granice/ulice/adresy z OSM")
+    parser.add_argument("--probe-kluby", action="store_true", help="wypisz ID kategorii klubow z wyszukiwarki BIP")
     args = parser.parse_args()
+    config.load_secrets()
     today = dt.date.today().isoformat()
+
+    if args.probe_kluby:
+        for category_id, label in fetch.probe_club_categories():
+            print("%10d  %s" % (category_id, label))
+        return
 
     catalog = {d["id"]: d for d in load_documents()}
     radni = load_radni()
+    clubs_cfg = kluby.load_clubs()
+    radni_cfg = kluby.load_radni()
+    use_llm = not args.no_llm and llm.available()
 
-    if args.build_only:
-        build.build_site(list(catalog.values()), radni)
-        print("Strona przebudowana (%d dokumentow)" % len(catalog))
+    if args.refresh_geo:
+        gazetteer.refresh()
+    gaz_data = gazetteer.load(refresh_if_stale=not (args.build_only or args.relocate))
+    gaz = geo.Gazetteer(gaz_data, geo.load_places_cfg()) if gaz_data else None
+
+    if args.build_only or args.relocate:
+        documents = list(catalog.values())
+        for document in documents:
+            kluby.assign(document, clubs_cfg, radni_cfg)
+        if args.relocate:
+            _locate_documents(documents, gaz, use_llm)
+        classify.apply_overrides(documents, classify.load_overrides())
+        if args.relocate:
+            save_documents(documents)
+            write_review(documents, today)
+        build.build_site(documents, radni, clubs_cfg, gaz_data)
+        print("Strony przebudowane (%d dokumentow)" % len(documents))
         return
 
-    listing = fetch.fetch_all(max_pages=args.max_pages or 200)
+    club_ids = None
+    if clubs_cfg.get("pobieranie") == "per_klub":
+        club_ids = [c["bip_id"] for c in (clubs_cfg.get("kluby") or {}).values() if c.get("bip_id")]
+    listing = fetch.fetch_all(max_pages=args.max_pages or 400, club_ids=club_ids)
     if args.max_docs:
         listing = listing[:args.max_docs]
     print("BIP: %d dokumentow (w bazie: %d)" % (len(listing), len(catalog)))
@@ -104,47 +217,25 @@ def _main() -> None:
         refreshed_ids.append(entry["id"])
         print("+ %s: %s" % (entry["id"], fields.get("temat") or "?"))
 
-    if not args.no_ocr:
-        for document in catalog.values():
-            if not document.get("tresc") and document.get("pdf_pismo_url"):
-                try:
-                    text, engine, quality = ocr.ocr_pdf(document["pdf_pismo_url"])
-                except RuntimeError as error:
-                    print("  ! OCR pisma %s: %s" % (document["id"], error))
-                    text = None
-                if text:
-                    document["tresc"] = text
-                    document["ocr_engine"] = engine
-                    document["ocr_quality"] = quality
-            if (document.get("status") == "udzielono" and not document.get("tresc_odpowiedzi")
-                    and document.get("pdf_odpowiedz_url")):
-                try:
-                    text, engine, quality = ocr.ocr_pdf(document["pdf_odpowiedz_url"])
-                except RuntimeError as error:
-                    print("  ! OCR odpowiedzi %s: %s" % (document["id"], error))
-                    text = None
-                if text:
-                    document["tresc_odpowiedzi"] = text
-                    document["ocr_odpowiedz_engine"] = engine
-                    document["ocr_odpowiedz_quality"] = quality
+    documents = list(catalog.values())
+    for document in documents:
+        kluby.assign(document, clubs_cfg, radni_cfg)
 
-    use_llm = not args.no_llm and ocr.mistral_available()
-    for document in catalog.values():
+    if not args.no_ocr:
+        _ocr_documents(catalog)
+
+    for document in documents:
         if not document.get("obszary") or not document.get("tematy") or document["id"] in refreshed_ids:
             classify.classify(document, taxonomy, use_llm=use_llm)
 
+    _locate_documents(documents, gaz, use_llm)
     if use_llm:
-        for document in catalog.values():
-            need = document.get("podsumowanie_pismo") is None and document.get("tresc")
-            if document.get("status") == "udzielono" and document.get("tresc_odpowiedzi"):
-                need = need or document.get("podsumowanie_odpowiedz") is None
-            if need:
-                summarize.summarize(document)
+        _summaries(documents)
 
-    documents = list(catalog.values())
     classify.apply_overrides(documents, classify.load_overrides())
     save_documents(documents)
-    build.build_site(documents, radni)
+    build.build_site(documents, radni, clubs_cfg, gaz_data)
+    review = write_review(documents, today)
 
     for stale in ("diag.log", "bip_probe.log"):
         stale_path = config.DATA_DIR / stale
@@ -155,12 +246,13 @@ def _main() -> None:
     weak = [d["id"] for d in documents
             if d.get("ocr_quality") is not None and d["ocr_quality"] < 0.5]
     report = (
-        "### Interpelacje BiZU - raport przebiegu\n\n"
+        "### Interpelacje Rady Dzielnicy Ursus - raport przebiegu\n\n"
         "- dokumentow w bazie: %d (z odpowiedzia: %d)\n"
         "- nowych/pobranych w tym przebiegu: %d\n"
         "- slaby OCR (do kontroli): %d\n"
-        % (len(documents), answered, len(refreshed_ids), len(weak))
-    )
+        "- model jezykowy: %s\n\n"
+        % (len(documents), answered, len(refreshed_ids), len(weak), llm.provider())
+    ) + review.split("## Nierozpoznane")[0]
     print(report)
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:

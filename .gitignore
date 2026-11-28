@@ -4,3 +4,5 @@ pipeline/cache/
 secrets.env
 data/diag.log
 data/bip_probe.log
+.update.lock
+.venv/

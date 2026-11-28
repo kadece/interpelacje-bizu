@@ -1,0 +1,15 @@
+# Miejsca, ktorych nie ma (albo sa pod inna nazwa) w OpenStreetMap.
+# Dopasowanie po nazwie i aliasach (bez polskich znakow, male/wielkie litery bez
+# znaczenia). Wspolrzedne: prawy klik w openstreetmap.org -> "Pokaz adres".
+#
+# miejsca:
+#   - nazwa: DK Portiernia
+#     aliasy: ["Dom Kultury Portiernia", "Portiernia"]
+#     lat: 52.0000
+#     lon: 20.0000
+miejsca: []
+
+# Adresy, ktore pojawiaja sie w naglowkach/stopkach pism i nie oznaczaja miejsca
+# sprawy (pomijane, chyba ze recznie wpiszesz punkt w overrides.yml).
+pomijaj:
+  - {ulica: "Plac Czerwca 1976 r.", numer: "1"}

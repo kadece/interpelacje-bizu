@@ -1,0 +1,39 @@
+# Kluby radnych Rady Dzielnicy Ursus, kadencja 2024-2029.
+# "wzorce" - poczatki slow z nazwy klubu w polu "Klub" w BIP (bez polskich znakow;
+# wzorce do 4 znakow musza byc calym slowem, np. "ko", "pis";
+# male/wielkie litery bez znaczenia). Kolor = kolor znacznika na mapie.
+# "bip_id" (opcjonalnie) - ID kategorii klubu w wyszukiwarce BIP; potrzebne tylko,
+# gdyby wyszukiwarka bez filtra klubu przestala zwracac wyniki
+# (python -m pipeline.run --probe-kluby wypisze kandydatow).
+
+kluby:
+  SOwU:
+    nazwa: Stowarzyszenie Obywatelskie w Ursusie
+    kolor: "#F28C28"
+    wzorce: ["stowarzyszenie obywatelskie", "sowu"]
+  BiZU:
+    nazwa: Bezpieczny i Zielony Ursus
+    kolor: "#2E9E44"
+    wzorce: ["bezpieczny i zielony", "bizu"]
+    bip_id: 1971629
+  KO:
+    nazwa: Koalicja Obywatelska
+    kolor: "#D7263D"
+    wzorce: ["koalicj", "platforma obywatelska", "ko"]
+  PiS:
+    nazwa: Prawo i Sprawiedliwość
+    kolor: "#1F5FBF"
+    wzorce: ["prawo i sprawiedliwosc", "pis"]
+
+# Radni bez klubu albo z nierozpoznanym klubem
+inne:
+  nazwa: Radni niezrzeszeni / inne
+  kolor: "#8A8F98"
+
+# Klub, ktorego dotyczy strona z wyszukiwarka (index.html i podstrony dokumentow)
+klub_strony: BiZU
+
+# Sposob pobierania z BIP:
+#   wszystkie - jedno przejscie wyszukiwarki bez filtra klubu (domyslnie),
+#   per_klub  - osobne przejscie dla kazdego klubu z ustawionym bip_id.
+pobieranie: wszystkie

@@ -1,0 +1,13 @@
+# Usługa użytkownika systemd (serwer domowy). Instalacja: patrz README, sekcja "Serwer domowy".
+[Unit]
+Description=Aktualizacja interpelacji Rady Dzielnicy Ursus (BIP -> GitHub Pages)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/interpelacje-bizu
+EnvironmentFile=-%h/interpelacje-bizu/secrets.env
+ExecStart=%h/interpelacje-bizu/scripts/update.sh
+TimeoutStartSec=8h
+Nice=10

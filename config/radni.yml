@@ -1,0 +1,24 @@
+# Zapasowe przypisanie radny -> klub, uzywane TYLKO gdy pole "Klub" w BIP jest
+# puste albo nierozpoznane. Daty "od"/"do" (RRRR-MM-DD) pozwalaja opisac zmiane
+# klubu w trakcie kadencji; brak daty = cala kadencja.
+# Przypisania ponizej pochodza z relacji z sesji na zielonyursus.pl (2024);
+# uzupelnij brakujacych radnych, jesli BIP nie poda klubu.
+
+radni:
+  - {nazwa: Krzysztof Daukszewicz, kluby: [{klub: BiZU}]}
+  - {nazwa: Karolina Sowińska, kluby: [{klub: BiZU}]}
+  - {nazwa: Karol Bąkowski, kluby: [{klub: BiZU}]}
+  - {nazwa: Krzysztof Cegiełka, kluby: [{klub: SOwU}]}
+  - {nazwa: Adam Chmielewski, kluby: [{klub: SOwU}]}
+  - {nazwa: Dariusz Kraśniewicz, kluby: [{klub: SOwU}]}
+  - {nazwa: Wiesław Krzemień, kluby: [{klub: SOwU}]}
+  - {nazwa: Robert Faliszewski, kluby: [{klub: KO}]}
+  - {nazwa: Dariusz Pastor, kluby: [{klub: KO}]}
+  - {nazwa: Joanna Tokarska, kluby: [{klub: KO}]}
+  - {nazwa: Piotr Pełka, kluby: [{klub: KO}]}
+  - {nazwa: Dawid Kacprzyk, kluby: [{klub: KO}]}
+  - {nazwa: Magdalena Kurzyńska, kluby: [{klub: KO}]}
+  - {nazwa: Dariusz Grylak, kluby: [{klub: PiS}]}
+  - {nazwa: Łukasz Nejman, kluby: [{klub: PiS}]}
+  - {nazwa: Grzegorz Puchalski, kluby: [{klub: PiS}]}
+  - {nazwa: Paweł Smereczyński, kluby: [{klub: PiS}]}

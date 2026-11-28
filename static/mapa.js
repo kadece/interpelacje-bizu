@@ -1,0 +1,414 @@
+/* Mapa interpelacji Rady Dzielnicy Ursus - Leaflet + markercluster, bez frameworków. */
+"use strict";
+(function () {
+  var DATA = null;
+  var CLUBS = {};
+  var ORDER = [];
+  var docs = [];
+  var byId = {};
+  var state = { klub: [], typ: [], status: [], radny: "", od: "", do: "", q: "", bez: false };
+  var map, cluster, markers = {};
+  var LIST_STEP = 200;
+  var listLimit = LIST_STEP;
+
+  var PREC = {
+    adres: "adres",
+    adres_przyblizony: "adres (najbliższy znany numer)",
+    ulica: "ulica (punkt w połowie)",
+    skrzyzowanie: "skrzyżowanie",
+    obiekt: "obiekt",
+    obszar: "osiedle (orientacyjnie)",
+    reczna: "wskazane ręcznie"
+  };
+  var TYPES = ["interpelacja", "zapytanie", "wniosek"];
+
+  // ------------------------------------------------------------ pomocnicze
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function plain(text) {
+    return String(text || "").toLowerCase().replace(/ł/g, "l").normalize("NFD").replace(/[̀-ͯ]/g, "");
+  }
+  function fmtDate(iso) {
+    if (!iso) return "";
+    var p = iso.split("-");
+    return p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : iso;
+  }
+  function daysSince(iso) {
+    if (!iso) return null;
+    var then = new Date(iso + "T00:00:00");
+    return Math.max(0, Math.round((Date.now() - then.getTime()) / 86400000));
+  }
+  function clubColor(code) { return (CLUBS[code] || CLUBS.inne || { kolor: "#888" }).kolor; }
+  function clubLabel(code) { return code === "inne" ? "inni" : code; }
+  function typeOf(doc) { return TYPES.indexOf(doc.typ) >= 0 ? doc.typ : "interpelacja"; }
+  function cap(text) { text = String(text || ""); return text.charAt(0).toUpperCase() + text.slice(1); }
+  function answered(doc) { return doc.status === "udzielono"; }
+
+  // --------------------------------------------------------------- znaczniki
+
+  function shapeSvg(type, attrs) {
+    if (type === "zapytanie") return '<rect x="3.5" y="3.5" width="17" height="17" rx="3" ' + attrs + "/>";
+    if (type === "wniosek") return '<path d="M12 1.8 22.2 12 12 22.2 1.8 12Z" ' + attrs + "/>";
+    return '<circle cx="12" cy="12" r="9" ' + attrs + "/>";
+  }
+
+  function markerHtml(doc, approx) {
+    var colors = doc.kluby.map(clubColor);
+    var fill = colors[0];
+    var defs = "";
+    if (colors.length > 1) {
+      // kilku autorów z różnych klubów: znacznik podzielony na pionowe pasy
+      var id = "g" + colors.join("").replace(/#/g, "");
+      var stops = "";
+      colors.forEach(function (color, index) {
+        var a = (index / colors.length * 100).toFixed(1), b = ((index + 1) / colors.length * 100).toFixed(1);
+        stops += '<stop offset="' + a + '%" stop-color="' + color + '"/><stop offset="' + b + '%" stop-color="' + color + '"/>';
+      });
+      defs = '<defs><linearGradient id="' + id + '">' + stops + "</linearGradient></defs>";
+      fill = "url(#" + id + ")";
+    }
+    var attrs = approx
+      ? 'fill="' + fill + '" fill-opacity="0.35" stroke="' + colors[0] + '" stroke-width="2" stroke-dasharray="3 2"'
+      : 'fill="' + fill + '" stroke="#fff" stroke-width="2"';
+    return '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">' + defs + shapeSvg(typeOf(doc), attrs) + "</svg>";
+  }
+
+  function makeIcon(doc, approx) {
+    return L.divIcon({ className: "mk", html: markerHtml(doc, approx), iconSize: [24, 24], iconAnchor: [12, 12], popupAnchor: [0, -10] });
+  }
+
+  function clusterIcon(group) {
+    var children = group.getAllChildMarkers();
+    var counts = {};
+    children.forEach(function (marker) {
+      var clubs = marker.options.clubs || ["inne"];
+      clubs.forEach(function (code) { counts[code] = (counts[code] || 0) + 1 / clubs.length; });
+    });
+    var total = children.length;
+    var start = 0, parts = [];
+    ORDER.forEach(function (code) {
+      if (!counts[code]) return;
+      var end = start + counts[code] / total * 360;
+      parts.push(clubColor(code) + " " + start.toFixed(1) + "deg " + end.toFixed(1) + "deg");
+      start = end;
+    });
+    var size = total < 10 ? 34 : total < 50 ? 40 : 48;
+    return L.divIcon({
+      className: "cl",
+      html: '<div style="background: conic-gradient(' + parts.join(",") + ')"><span>' + total + "</span></div>",
+      iconSize: [size, size]
+    });
+  }
+
+  // ----------------------------------------------------------------- okienko
+
+  function popupHtml(doc, pointIndex) {
+    var clubs = doc.kluby.map(function (code) {
+      return '<span class="club-tag" style="--c:' + clubColor(code) + '" title="' + esc((CLUBS[code] || {}).nazwa) + '">' + esc(clubLabel(code)) + "</span>";
+    }).join("");
+    var answer;
+    if (doc.odp) answer = esc(doc.odp);
+    else if (answered(doc)) answer = "udzielono — treść w BIP";
+    else {
+      var days = daysSince(doc.data);
+      answer = "<em>brak odpowiedzi" + (days != null ? " (od " + days + " dni)" : "") + "</em>";
+    }
+    var point = doc.pts[pointIndex];
+    var place = point ? '<div class="pop-place">📍 ' + esc(point[3]) + " · " + esc(PREC[point[2]] || point[2]) +
+      (doc.pts.length > 1 ? " · miejsc w piśmie: " + doc.pts.length : "") + "</div>" : "";
+    return '<div class="pop">' +
+      '<div class="pop-head">' + clubs + "<strong>" + esc(cap(doc.typ)) + " nr " + esc(doc.nr) + "</strong>· " + esc(fmtDate(doc.data)) + "</div>" +
+      '<div class="pop-who">' + esc((doc.radni || []).join(", ")) + "</div>" +
+      (doc.temat ? '<div class="pop-topic">W sprawie: ' + esc(doc.temat) + "</div>" : "") +
+      (doc.pyt ? "<p><b>Pytanie:</b> " + esc(doc.pyt) + "</p>" : "") +
+      "<p><b>Odpowiedź:</b> " + answer + "</p>" +
+      place +
+      (doc.url ? '<a class="pop-link" href="' + esc(doc.url) + '" target="_blank" rel="noopener">Dokument w BIP →</a>' : "") +
+      ((doc.pyt || doc.odp) ? '<div class="pop-note">Streszczenie automatyczne — rozstrzyga dokument w BIP.</div>' : "") +
+      "</div>";
+  }
+
+  // ----------------------------------------------------------------- filtry
+
+  function matches(doc, skip) {
+    if (skip !== "klub" && state.klub.length && !doc.kluby.some(function (c) { return state.klub.indexOf(c) >= 0; })) return false;
+    if (state.typ.length && state.typ.indexOf(typeOf(doc)) < 0) return false;
+    if (state.status.length) {
+      var status = answered(doc) ? "udzielono" : "brak";
+      if (state.status.indexOf(status) < 0) return false;
+    }
+    if (state.radny && (doc.radni || []).indexOf(state.radny) < 0) return false;
+    var month = (doc.data || "").slice(0, 7);
+    if (state.od && (!month || month < state.od)) return false;
+    if (state.do && (!month || month > state.do)) return false;
+    if (state.q) {
+      if (doc._hay.indexOf(state.q) < 0) return false;
+    }
+    return true;
+  }
+
+  function prepare(doc) {
+    doc.kluby = doc.kluby && doc.kluby.length ? doc.kluby : ["inne"];
+    doc.pts = doc.pts || [];
+    doc._hay = plain([doc.temat, doc.pyt, doc.odp, (doc.radni || []).join(" "), doc.typ, doc.nr, doc.id,
+      doc.pts.map(function (p) { return p[3]; }).join(" "), doc.kluby.join(" ")].join(" "));
+  }
+
+  // ------------------------------------------------------------------ render
+
+  function render() {
+    var filtered = docs.filter(function (d) { return matches(d); });
+    var onMap = filtered.filter(function (d) { return d.pts.length; });
+
+    cluster.clearLayers();
+    var layers = [];
+    onMap.forEach(function (doc) { layers = layers.concat(markers[doc.id] || []); });
+    cluster.addLayers(layers);
+
+    // liczniki klubów: przy pozostałych filtrach, bez filtra klubu
+    var counts = {};
+    docs.forEach(function (d) {
+      if (!matches(d, "klub")) return;
+      d.kluby.forEach(function (code) { counts[code] = (counts[code] || 0) + 1; });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-count]"), function (el) {
+      el.textContent = counts[el.getAttribute("data-count")] || 0;
+    });
+    syncChips();
+
+    var withoutPlace = filtered.length - onMap.length;
+    document.getElementById("count").textContent =
+      "Na mapie: " + onMap.length + " pism · bez miejsca: " + withoutPlace + " · wszystkich: " + docs.length;
+
+    var listed = state.bez ? filtered : onMap;
+    var list = document.getElementById("list");
+    var html = listed.slice(0, listLimit).map(function (doc) {
+      var tag = !doc.pts.length ? '<span class="tag nomap">bez miejsca</span>'
+        : answered(doc) ? '<span class="tag ok">odpowiedź</span>' : '<span class="tag wait">czeka</span>';
+      return '<li class="item" tabindex="0" data-id="' + esc(doc.id) + '" style="--c:' + clubColor(doc.kluby[0]) + '">' +
+        '<div class="item-top"><b>' + esc(doc.kluby.map(clubLabel).join("+")) + "</b>" +
+        "<span>" + esc(doc.typ || "") + " nr " + esc(doc.nr) + " · " + esc(fmtDate(doc.data)) + "</span>" + tag + "</div>" +
+        '<p class="item-title">' + esc(doc.temat || doc.pyt || "") + "</p>" +
+        '<p class="item-who">' + esc((doc.radni || []).join(", ")) +
+        (doc.pts.length ? " · " + esc(doc.pts[0][3]) : "") + "</p></li>";
+    }).join("");
+    if (listed.length > listLimit) {
+      html += '<li><button type="button" class="link" id="more">Pokaż więcej (' + (listed.length - listLimit) + ")</button></li>";
+    }
+    list.innerHTML = html;
+    var more = document.getElementById("more");
+    if (more) more.addEventListener("click", function () { listLimit += LIST_STEP; render(); });
+    writeHash();
+  }
+
+  function syncChips() {
+    ["klub", "typ", "status"].forEach(function (key) {
+      Array.prototype.forEach.call(document.querySelectorAll("#f-" + key + " .chip"), function (chip) {
+        chip.classList.toggle("active", state[key].indexOf(chip.getAttribute("data-value")) >= 0);
+        chip.setAttribute("aria-pressed", state[key].indexOf(chip.getAttribute("data-value")) >= 0 ? "true" : "false");
+      });
+    });
+  }
+
+  function focusDoc(id, fromHash) {
+    var doc = byId[id];
+    if (!doc) return;
+    var layer = (markers[id] || [])[0];
+    if (!layer) {
+      if (doc.url && !fromHash) window.open(doc.url, "_blank", "noopener");
+      return;
+    }
+    if (!cluster.hasLayer(layer)) {
+      // pismo ukryte przez filtry - pokazujemy samo okienko
+      L.popup({ maxWidth: 340 }).setLatLng(layer.getLatLng()).setContent(popupHtml(doc, 0)).openOn(map);
+      map.setView(layer.getLatLng(), Math.max(map.getZoom(), 16));
+      return;
+    }
+    cluster.zoomToShowLayer(layer, function () { layer.openPopup(); });
+  }
+
+  // -------------------------------------------------------------- stan w URL
+
+  function writeHash() {
+    var parts = [];
+    ["klub", "typ", "status"].forEach(function (key) {
+      if (state[key].length) parts.push(key + "=" + state[key].map(encodeURIComponent).join(","));
+    });
+    ["radny", "od", "do"].forEach(function (key) {
+      if (state[key]) parts.push(key + "=" + encodeURIComponent(state[key]));
+    });
+    var q = document.getElementById("q").value.trim();
+    if (q) parts.push("q=" + encodeURIComponent(q));
+    if (state.bez) parts.push("bez=1");
+    var hash = parts.join("&");
+    if (("#" + hash) !== window.location.hash && !(hash === "" && window.location.hash === "")) {
+      window.history.replaceState(null, "", hash ? "#" + hash : window.location.pathname + window.location.search);
+    }
+  }
+
+  function readHash() {
+    var result = { doc: null };
+    window.location.hash.replace(/^#/, "").split("&").forEach(function (pair) {
+      if (!pair) return;
+      var index = pair.indexOf("=");
+      var key = pair.slice(0, index), value = decodeURIComponent(pair.slice(index + 1));
+      if (key === "klub" || key === "typ" || key === "status") state[key] = value.split(",").filter(Boolean);
+      else if (key === "radny" || key === "od" || key === "do") state[key] = value;
+      else if (key === "q") { document.getElementById("q").value = value; state.q = plain(value); }
+      else if (key === "bez") state.bez = value === "1";
+      else if (key === "doc") result.doc = value;
+    });
+    document.getElementById("f-radny").value = state.radny;
+    document.getElementById("f-od").value = state.od;
+    document.getElementById("f-do").value = state.do;
+    document.getElementById("f-bez").checked = state.bez;
+    return result;
+  }
+
+  // ------------------------------------------------------------- inicjalizacja
+
+  function bindControls() {
+    ["klub", "typ", "status"].forEach(function (key) {
+      document.getElementById("f-" + key).addEventListener("click", function (event) {
+        var chip = event.target.closest(".chip");
+        if (!chip) return;
+        var value = chip.getAttribute("data-value");
+        var index = state[key].indexOf(value);
+        if (index >= 0) state[key].splice(index, 1); else state[key].push(value);
+        listLimit = LIST_STEP;
+        render();
+      });
+    });
+    var timer;
+    document.getElementById("q").addEventListener("input", function (event) {
+      clearTimeout(timer);
+      timer = setTimeout(function () { state.q = plain(event.target.value.trim()); listLimit = LIST_STEP; render(); }, 150);
+    });
+    document.getElementById("f-radny").addEventListener("change", function (e) { state.radny = e.target.value; render(); });
+    document.getElementById("f-od").addEventListener("change", function (e) { state.od = e.target.value; render(); });
+    document.getElementById("f-do").addEventListener("change", function (e) { state.do = e.target.value; render(); });
+    document.getElementById("f-bez").addEventListener("change", function (e) { state.bez = e.target.checked; render(); });
+    document.getElementById("clear").addEventListener("click", function () {
+      state = { klub: [], typ: [], status: [], radny: "", od: "", do: "", q: "", bez: false };
+      document.getElementById("q").value = "";
+      document.getElementById("f-radny").value = "";
+      document.getElementById("f-od").value = "";
+      document.getElementById("f-do").value = "";
+      document.getElementById("f-bez").checked = false;
+      render();
+    });
+    var list = document.getElementById("list");
+    list.addEventListener("click", function (event) {
+      var item = event.target.closest(".item");
+      if (item) focusDoc(item.getAttribute("data-id"));
+    });
+    list.addEventListener("keydown", function (event) {
+      var item = event.target.closest(".item");
+      if (item && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); focusDoc(item.getAttribute("data-id")); }
+    });
+    var panel = document.getElementById("panel");
+    var toggle = document.getElementById("panel-toggle");
+    toggle.addEventListener("click", function () {
+      var collapsed = panel.classList.toggle("collapsed");
+      toggle.textContent = collapsed ? "Filtry i lista" : "Ukryj panel";
+      toggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      setTimeout(function () { map.invalidateSize(); }, 50);
+    });
+  }
+
+  function fillRadni() {
+    var counts = {};
+    docs.forEach(function (d) { (d.radni || []).forEach(function (name) { counts[name] = (counts[name] || 0) + 1; }); });
+    var collator = new Intl.Collator("pl", { sensitivity: "base" });
+    var select = document.getElementById("f-radny");
+    Object.keys(counts).sort(collator.compare).forEach(function (name) {
+      var option = document.createElement("option");
+      option.value = name;
+      option.textContent = name + " (" + counts[name] + ")";
+      select.appendChild(option);
+    });
+  }
+
+  function buildMarkers() {
+    docs.forEach(function (doc) {
+      markers[doc.id] = doc.pts.map(function (point, index) {
+        var marker = L.marker([point[0], point[1]], {
+          icon: makeIcon(doc, point[2] === "obszar"),
+          clubs: doc.kluby,
+          title: cap(doc.typ) + " nr " + doc.nr + " — " + (doc.temat || ""),
+          keyboard: true
+        });
+        marker.bindPopup(function () { return popupHtml(doc, index); }, { maxWidth: 340 });
+        marker.on("popupopen", function () {
+          var item = document.querySelector('.item[data-id="' + doc.id + '"]');
+          Array.prototype.forEach.call(document.querySelectorAll(".item.focus"), function (el) { el.classList.remove("focus"); });
+          if (item) { item.classList.add("focus"); item.scrollIntoView({ block: "nearest" }); }
+        });
+        return marker;
+      });
+    });
+  }
+
+  function initMap(boundary) {
+    map = L.map("map", { zoomControl: true, preferCanvas: false }).setView([52.195, 20.885], 14);
+    var light = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+      subdomains: "abcd", maxZoom: 20,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    }).addTo(map);
+    var osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    });
+    L.control.layers({ "Jasna": light, "OpenStreetMap": osm }, null, { position: "topright" }).addTo(map);
+
+    if (boundary && boundary.features && boundary.features.length) {
+      var geometry = boundary.features[0].geometry;
+      var rings = geometry.type === "Polygon" ? geometry.coordinates : geometry.coordinates.map(function (p) { return p[0]; });
+      var latlngRings = rings.map(function (ring) { return ring.map(function (c) { return [c[1], c[0]]; }); });
+      var world = [[85, -180], [85, 180], [-85, 180], [-85, -180]];
+      L.polygon([world].concat(latlngRings), { stroke: false, fillColor: "#ffffff", fillOpacity: 0.5, interactive: false }).addTo(map);
+      var outline = L.polygon(latlngRings, { color: "#334155", weight: 2, dashArray: "6 4", fill: false, interactive: false }).addTo(map);
+      map.fitBounds(outline.getBounds(), { padding: [16, 16] });
+    }
+
+    cluster = L.markerClusterGroup({
+      iconCreateFunction: clusterIcon,
+      showCoverageOnHover: false,
+      maxClusterRadius: 38,
+      spiderfyOnMaxZoom: true,
+      disableClusteringAtZoom: 18,
+      chunkedLoading: true
+    });
+    map.addLayer(cluster);
+  }
+
+  function init() {
+    Promise.all([
+      fetch("dane.json").then(function (r) { return r.json(); }),
+      fetch("granica.geojson").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    ]).then(function (results) {
+      DATA = results[0];
+      CLUBS = DATA.kluby || {};
+      ORDER = DATA.kolejnosc || Object.keys(CLUBS);
+      docs = (DATA.dokumenty || []).slice();
+      docs.forEach(prepare);
+      docs.sort(function (a, b) { return (b.data || "").localeCompare(a.data || "") || String(b.id).localeCompare(String(a.id)); });
+      docs.forEach(function (d) { byId[d.id] = d; });
+      document.getElementById("stan").textContent = DATA.stan ? "stan na " + fmtDate(DATA.stan) : "";
+      initMap(results[1]);
+      buildMarkers();
+      fillRadni();
+      var hash = readHash();
+      bindControls();
+      render();
+      if (hash.doc) focusDoc(hash.doc, true);
+    }).catch(function (error) {
+      document.getElementById("count").textContent = "Nie udało się wczytać danych: " + error;
+    });
+  }
+
+  init();
+})();

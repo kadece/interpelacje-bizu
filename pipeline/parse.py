@@ -1,5 +1,6 @@
 """Parser strony szczegółów dokumentu w BIP (metadane + linki do PDF)."""
 import re
+import unicodedata
 from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
@@ -38,10 +39,10 @@ def parse_detail(html: str, url: str) -> dict:
                     break
         files.append((label, urljoin(url, href), filename))
 
-    pismo = next((f for f in files if "odpowiedz" not in _normalize(label)), None)
     odpowiedz = next((f for f in files if "odpowiedz" in _normalize(f[0])), None)
     if odpowiedz is None:
         odpowiedz = next((f for f in files if f[2].lower().endswith("a.pdf")), None)
+    pismo = next((f for f in files if f is not odpowiedz and "odpowiedz" not in _normalize(f[0])), None)
 
     status_raw = fields.get("Odpowiedź", "")
     if "udzielono" in status_raw.lower() and status_raw.strip().lower() != "nie udzielono":
@@ -66,4 +67,6 @@ def parse_detail(html: str, url: str) -> dict:
 
 
 def _normalize(text: str) -> str:
-    return (text or "").lower()
+    """Male litery bez polskich znakow ("Odpowiedź" -> "odpowiedz")."""
+    decomposed = unicodedata.normalize("NFKD", (text or "").lower().replace("ł", "l"))
+    return "".join(ch for ch in decomposed if not unicodedata.combining(ch))
