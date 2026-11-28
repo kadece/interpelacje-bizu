@@ -7,7 +7,12 @@
 #     aliasy: ["Dom Kultury Portiernia", "Portiernia"]
 #     lat: 52.0000
 #     lon: 20.0000
-miejsca: []
+miejsca:
+  # stacji nie ma w OSM jako railway=halt w granicach Ursusa; punkt "PKP Gołąbki" z OSM
+  - nazwa: Stacja Warszawa Gołąbki
+    aliasy: ["PKP Gołąbki", "Warszawa Gołąbki", "stacja Gołąbki", "stacji Gołąbki", "kładka PKP Gołąbki"]
+    lat: 52.208145
+    lon: 20.865049
 
 # Adresy, ktore pojawiaja sie w naglowkach/stopkach pism i nie oznaczaja miejsca
 # sprawy (pomijane, chyba ze recznie wpiszesz punkt w overrides.yml).

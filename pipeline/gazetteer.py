@@ -1,4 +1,4 @@
-"""Słownik geograficzny Ursusa z OpenStreetMap (Overpass): granica, ulice, adresy, obiekty, osiedla.
+"""Słownik geograficzny Ursusa z OpenStreetMap (Overpass): granica, obszary MSI, ulice, adresy, obiekty, osiedla.
 
 Wynik trafia do data/geo/gazetteer.json (commitowany - mapa i lokalizacja działają
 bez sieci). Odświeżanie: ``python -m pipeline.run --refresh-geo`` albo automatycznie,
@@ -22,6 +22,8 @@ area["name"="Warszawa"]["boundary"="administrative"]->.waw;
 rel(area.waw)["boundary"="administrative"]["admin_level"="9"]["name"="Ursus"]->.rel;
 .rel out geom;
 .rel map_to_area->.u;
+rel(area.u)["boundary"="administrative"]["admin_level"="10"];
+out geom;
 way(area.u)["highway"]["name"];
 out geom tags;
 way["highway"]["name"~"{wyjatki}"]({bbox});
@@ -93,6 +95,22 @@ def _stitch_rings(ways: list) -> list:
     return rings
 
 
+def _outer_ways(element: dict) -> list:
+    return [[[round(p["lon"], 6), round(p["lat"], 6)] for p in member["geometry"]]
+            for member in element.get("members", [])
+            if member.get("type") == "way" and member.get("role") in ("outer", "") and member.get("geometry")]
+
+
+def msi_from_ways(msi_ways: dict) -> dict:
+    """{nazwa: [odcinki]} -> {nazwa: [pierścienie]} (pomija obszary, których nie da się zamknąć)."""
+    result = {}
+    for name, ways in sorted(msi_ways.items()):
+        rings = _stitch_rings(ways)
+        if rings:
+            result[name] = rings
+    return result
+
+
 def _center(element: dict):
     if "lat" in element and "lon" in element:
         return element["lat"], element["lon"]
@@ -111,10 +129,15 @@ def _object_kind(tags: dict) -> str:
 
 def build_from_overpass(payload: dict) -> dict:
     boundary_ways, streets, addresses, objects, areas = [], {}, [], [], []
+    msi_ways = {}
     seen_objects = set()
     for element in payload.get("elements", []):
         tags = element.get("tags", {})
         kind = element.get("type")
+        if kind == "relation" and tags.get("boundary") == "administrative" and tags.get("admin_level") == "10":
+            # obszar Miejskiego Systemu Informacji (Gołąbki, Szamoty, Niedźwiadek, Czechowice, Skorosze)
+            msi_ways.setdefault(tags.get("name", "?"), []).extend(_outer_ways(element))
+            continue
         if kind == "relation" and tags.get("boundary") == "administrative":
             for member in element.get("members", []):
                 if member.get("type") == "way" and member.get("role") in ("outer", "") and member.get("geometry"):
@@ -154,6 +177,7 @@ def build_from_overpass(payload: dict) -> dict:
         "wersja": dt.date.today().isoformat(),
         "zrodlo": "© autorzy OpenStreetMap (ODbL)",
         "granica": rings,
+        "msi": msi_from_ways(msi_ways),
         "ulice": streets,
         "adresy": addresses,
         "obiekty": objects,
@@ -166,8 +190,9 @@ def refresh() -> dict:
     query = _QUERY.replace("{wyjatki}", exceptions).replace("{bbox}", _BBOX)
     gazetteer = build_from_overpass(_overpass(query))
     save(gazetteer)
-    print("Gazetteer: %d ulic, %d adresow, %d obiektow, %d osiedli" % (
-        len(gazetteer["ulice"]), len(gazetteer["adresy"]), len(gazetteer["obiekty"]), len(gazetteer["osiedla"])))
+    print("Gazetteer: %d ulic, %d adresow, %d obiektow, %d osiedli, obszary MSI: %s" % (
+        len(gazetteer["ulice"]), len(gazetteer["adresy"]), len(gazetteer["obiekty"]), len(gazetteer["osiedla"]),
+        ", ".join(gazetteer["msi"]) or "brak"))
     return gazetteer
 
 
@@ -187,7 +212,7 @@ def load(*, refresh_if_stale: bool = False):
             age = (dt.date.today() - dt.date.fromisoformat(gazetteer.get("wersja", "1970-01-01"))).days
         except ValueError:
             age = 10 ** 6
-        if age <= GAZETTEER_MAX_AGE_DAYS:
+        if age <= GAZETTEER_MAX_AGE_DAYS and gazetteer.get("msi"):
             return gazetteer
         try:
             return refresh()

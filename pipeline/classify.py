@@ -1,4 +1,10 @@
-"""Klasyfikacja: obszary dzielnicy i tematy (slownik + opcjonalnie LLM Mistral)."""
+"""Klasyfikacja tematyczna (kategorie) i obszary nazwane wprost w treści.
+
+Kategorie: najpierw model językowy na pełnej treści pisma z OCR (wybiera tylko z listy
+w config/taxonomy.yml), bez modelu - słownik słów kluczowych.
+Obszar MSI ustala geo.locate z położenia punktów (ulica -> obszar); tutaj zapisujemy tylko
+obszary nazwane wprost w piśmie (obszary_tekst) - zapas dla pism bez punktów na mapie.
+"""
 import json
 import unicodedata
 
@@ -52,18 +58,41 @@ def _llm_labels(text: str, allowed: list, kind: str) -> list:
         return []
 
 
+def _llm_topics(document: dict, allowed: list) -> list:
+    text = "TYTUL: " + (document.get("temat") or "") + "\n\nTRESC PISMA (OCR):\n" + (document.get("tresc") or "")
+    prompt = (
+        "Ponizej pismo radnego Dzielnicy Ursus (Warszawa). Przypisz mu od 1 do 3 kategorii tematycznych "
+        "WYLACZNIE z listy: " + json.dumps(allowed, ensure_ascii=False) + ". Kieruj sie tym, czego sprawa "
+        "naprawde dotyczy (nie pojedynczymi slowami). Pierwsza kategoria = glowna. "
+        'Odpowiedz TYLKO JSON-em: {"kategorie": ["..."]}\n\n' + text[:8000]
+    )
+    try:
+        parsed = llm.chat_json(prompt, timeout=120)
+    except Exception:  # noqa: BLE001 - bledy klasyfikacji nie blokuja pipeline'u
+        return []
+    labels = parsed.get("kategorie") or parsed.get("etykiety") or []
+    result = []
+    for label in labels if isinstance(labels, list) else []:
+        if label in allowed and label not in result:
+            result.append(label)
+    return result[:3]
+
+
 def classify(document: dict, taxonomy: dict, *, use_llm: bool = True) -> None:
     text = " ".join(part for part in (document.get("temat"), document.get("tresc")) if part)
-    areas = _match_labels(text, taxonomy.get("ulice", {}))
-    topics = _match_labels(text, taxonomy.get("tematy", {}))
-    if use_llm and llm.available():
-        if not areas:
-            areas = _llm_labels(text, list(taxonomy.get("obszary", [])), "obszar")
-        if not topics:
-            topics = _llm_labels(text, [t for t in (taxonomy.get("tematy") or {}).keys()], "temat")
-    document["obszary"] = sorted(set(areas))[:3]
-    topics = sorted(set(topics))[:4]
+    document["obszary_tekst"] = sorted(set(_match_labels(text, taxonomy.get("ulice", {}))))
+    allowed = [t for t in (taxonomy.get("tematy") or {}).keys() if t != "inne"]
+    topics, source = [], "slownik"
+    if use_llm and llm.available() and (document.get("tresc") or document.get("temat")):
+        topics = _llm_topics(document, allowed)
+        document["tematy_llm_proba"] = True
+        source = "llm" if topics else "slownik"
+    if not topics:
+        topics = sorted(set(_match_labels(text, taxonomy.get("tematy", {}))))[:3]
     document["tematy"] = topics if topics else (["inne"] if document.get("temat") else [])
+    document["tematy_zrodlo"] = source
+    if "obszary" not in document:
+        document["obszary"] = list(document["obszary_tekst"])
 
 
 def apply_overrides(documents: list, overrides: dict) -> None:

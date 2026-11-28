@@ -42,6 +42,20 @@ OVERPASS_URL = "https://overpass-api.de/api/interpreter"
 # Punkty na nich przyjmujemy, jeśli są nie dalej niż BORDER_TOLERANCE_M od granicy.
 STREETS_OUTSIDE_OK = ["Połczyńska", "Gierdziejewskiego"]
 BORDER_TOLERANCE_M = 400
+# Skrzyżowanie dwóch takich ulic (Gierdziejewskiego / Połczyńska) leży ok. 800 m za granicą,
+# a radni o nie pytają - dla skrzyżowań dwóch wyjątków dopuszczamy większą odległość.
+CROSSING_TOLERANCE_M = 1000
+# Obszar MSI dla skrzyżowań, których nie da się przypisać z położenia (leżą za granicą,
+# a Gierdziejewskiego przy granicy jest jednocześnie granicą Gołąbek i Szamot).
+MSI_CROSSINGS = [
+    {"ulice": ["Gierdziejewskiego", "Połczyńska"], "msi": "Gołąbki"},
+]
+
+# Obszary Miejskiego Systemu Informacji w Ursusie (kolejność w filtrach: z północnego zachodu).
+MSI_ORDER = ["Gołąbki", "Szamoty", "Niedźwiadek", "Czechowice", "Skorosze"]
+# Ulica bez numeru należy do obszaru MSI, w którym leży co najmniej tyle jej długości
+# (i zawsze do obszaru z największym udziałem).
+MSI_STREET_SHARE = 0.25
 
 
 def load_secrets() -> None:

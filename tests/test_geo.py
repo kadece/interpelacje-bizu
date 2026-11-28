@@ -117,6 +117,72 @@ def test_object_name_contained_in_mention(gaz):
     assert point is None
 
 
+def _fake(**changes):
+    data = dict(__import__("tests.conftest", fromlist=["FAKE"]).FAKE)
+    data.update(changes)
+    return data
+
+
+def test_initial_and_roman_numeral_in_street_name():
+    streets = dict(_fake()["ulice"])
+    streets["Henryka I Brodatego"] = streets.pop("Henryka Brodatego")
+    streets["Królowej Bony"] = [[[20.89, 52.18], [20.89, 52.20]]]
+    gaz = geo.Gazetteer(_fake(ulice=streets, adresy=[
+        {"ulica": "Henryka I Brodatego", "numer": "53", "lat": 52.1901, "lon": 20.875}]))
+    doc = locate(gaz, "lustra na rogu ul. Królowej Bony i ul. H. Brodatego")
+    assert [p["precyzja"] for p in doc["lokalizacje"]] == ["skrzyzowanie"]
+    assert abs(doc["lokalizacje"][0]["lon"] - 20.89) < 1e-5
+    doc = locate(gaz, "siłowni w rejonie ul. Henryka Brodatego 53")
+    assert doc["lokalizacje"][0]["precyzja"] == "adres"
+    # samotne "i" na końcu frazy to spójnik, nie inicjał
+    assert gaz.match_street("i", strict=True) is None
+
+
+def test_crossing_of_two_exception_streets_further_outside():
+    streets = dict(_fake()["ulice"])
+    # przecięcie ok. 890 m za północną granicą (52.21)
+    streets["Połczyńska"] = [[[20.80, 52.218], [20.95, 52.218]]]
+    streets["Feliksa Gierdziejewskiego"] = [[[20.905, 52.225], [20.905, 52.205]]]
+    gaz = geo.Gazetteer(_fake(ulice=streets))
+    doc = locate(gaz, "sygnalizacji na skrzyżowaniu ul. Gierdziejewskiego i Połczyńskiej")
+    assert [p["precyzja"] for p in doc["lokalizacje"]] == ["skrzyzowanie"]
+    assert abs(doc["lokalizacje"][0]["lat"] - 52.218) < 1e-5
+    # obszar MSI z config.MSI_CROSSINGS (Gołąbki), choć punkt leży bliżej wschodnich "Skoroszy"
+    assert doc["msi"] == ["Gołąbki"]
+    other = locate(gaz, "przejścia na skrzyżowaniu ulic Brodatego i Regulskiej")
+    assert other["msi"] == ["Gołąbki"]  # zwykłe skrzyżowanie: nadal z położenia (lon 20.88)
+    # sama ulica nadal tylko do BORDER_TOLERANCE_M od granicy
+    for point in locate(gaz, "ekranów przy ul. Połczyńskiej")["lokalizacje"]:
+        assert gaz.distance_to_border(geo.to_xy(point["lon"], point["lat"])) <= 400
+
+
+def test_dictionary_finds_numbered_school_and_named_objects():
+    gaz = geo.Gazetteer(_fake(obiekty=[
+        {"nazwa": "Szkoła Podstawowa nr 2 im. Jana Kowalskiego", "rodzaj": "amenity=school", "lat": 52.20, "lon": 20.87},
+        {"nazwa": 'Dom Kultury "Portiernia"', "rodzaj": "amenity=community_centre", "lat": 52.198, "lon": 20.887},
+        {"nazwa": "Bank Domowy", "rodzaj": "amenity=bank", "lat": 52.19, "lon": 20.90},
+    ]), {"miejsca": [{"nazwa": "Stacja Gołąbki", "aliasy": ["PKP Gołąbki"], "lat": 52.205, "lon": 20.865}]})
+    doc = locate(gaz, "naprawy piłkochwytu na boisku w Szkole Podstawowej nr 2")
+    assert [p["precyzja"] for p in doc["lokalizacje"]] == ["obiekt"]
+    doc = locate(gaz, 'parkingu przed Domem Kultury "Portiernia"')
+    assert doc["lokalizacje"][0]["nazwa"] == 'Dom Kultury "Portiernia"'
+    doc = locate(gaz, "podjazdów na kładce PKP Gołąbki")
+    assert doc["lokalizacje"][0]["nazwa"] == "Stacja Gołąbki"
+    # banki, sklepy itp. nie są szukane w tekście
+    assert locate(gaz, "wniosku do Banku Domowego")["lokalizacja_status"] == "brak"
+    # numer musi się zgadzać
+    assert locate(gaz, "boiska przy Szkole Podstawowej nr 21")["lokalizacja_status"] == "brak"
+
+
+def test_dictionary_mentions_refresh_after_dictionary_change(gaz):
+    document = locate(gaz, "parkingu przed Domem Kultury Portiernia")
+    assert document["lokalizacja_status"] == "brak"
+    better = geo.Gazetteer(_fake(obiekty=[
+        {"nazwa": "Dom Kultury Portiernia", "rodzaj": "amenity=community_centre", "lat": 52.198, "lon": 20.887}]))
+    geo.locate(document, better, use_llm=False)
+    assert document["lokalizacja_status"] == "ok"
+
+
 def test_school_numbers_never_fuzzy_matched():
     data = dict(__import__("tests.conftest", fromlist=["FAKE"]).FAKE)
     data["obiekty"] = [{"nazwa": "Szkoła Podstawowa nr 14", "rodzaj": "amenity=school", "lat": 52.2, "lon": 20.87}]

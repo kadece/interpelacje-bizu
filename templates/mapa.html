@@ -21,7 +21,7 @@
 
     <div class="panel-body" id="panel-body">
       <section class="filters" aria-label="Filtry">
-        <input id="q" type="search" placeholder="Szukaj: ulica, temat, radny…" aria-label="Szukaj">
+        <input id="q" type="search" placeholder="Szukaj: ulica, temat, kategoria, radny…" aria-label="Szukaj">
 
         <fieldset class="group">
           <legend>Klub</legend>
@@ -33,6 +33,26 @@
             {% endfor %}
           </div>
         </fieldset>
+
+        <fieldset class="group">
+          <legend>Obszar MSI</legend>
+          <div class="chips" id="f-msi">
+            {% for name in msi %}
+            <button type="button" class="chip" data-value="{{ name }}">{{ name }} <span class="n" data-count-msi="{{ name }}"></span></button>
+            {% endfor %}
+          </div>
+        </fieldset>
+
+        {% if kategorie %}
+        <fieldset class="group">
+          <legend>Kategoria</legend>
+          <div class="chips chips-small" id="f-kat">
+            {% for name in kategorie %}
+            <button type="button" class="chip" data-value="{{ name }}">{{ name }} <span class="n" data-count-kat="{{ name }}"></span></button>
+            {% endfor %}
+          </div>
+        </fieldset>
+        {% endif %}
 
         <fieldset class="group">
           <legend>Rodzaj</legend>
@@ -71,6 +91,8 @@
         Streszczenia generuje automatycznie model językowy, a położenie punktów jest wyznaczane automatycznie z treści pism.
         W obu przypadkach rozstrzyga dokument w BIP.
         Pismo bez wskazanego miejsca nie trafia na mapę. Gdy podana jest sama ulica, punkt stoi w połowie jej długości.
+        Obszar MSI wynika z położenia punktu; pismo o samej ulicy należy do obszarów, przez które ta ulica biegnie.
+        Kategorie przypisuje automatycznie model językowy na podstawie treści pisma.
       </footer>
     </div>
 

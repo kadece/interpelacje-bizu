@@ -36,6 +36,20 @@ STREET_MARKERS = {
     "skrzyzowanie", "skrzyzowaniu", "skrzyzowania", "skwer", "skweru",
 }
 _PREFIXES = {"ul", "ulica", "al", "aleja", "aleje", "alei"}
+# numery władców w nazwach z OSM ("Henryka I Brodatego"); w pismach zwykle pomijane
+_ROMAN = {"i", "ii", "iii", "iv", "v", "vi"}
+# słowa, po których dwie ulice oznaczają skrzyżowanie ("na rogu ul. X i ul. Y")
+_CROSSING_CUE = re.compile(r"skrzyzowan|\brogu\b|\bnaroznik")
+# placówki z numerem: "Szkole Podstawowej nr 11", "SP 409", "Przedszkolu nr 5"
+_NUMBERED_PLACE = re.compile(
+    r"\b(szkol\w* podstawow\w*|sp|przedszkol\w*|liceum|lo|zlob\w*)\s+(?:nr\s+|numer\s+)?(\d{1,3})\b")
+# rodzaje obiektów z OSM, których nazwy słownik szuka w tekście (bez sklepów, banków, lokali)
+_DICTIONARY_OBJECT_KINDS = {
+    "amenity=school", "amenity=kindergarten", "amenity=library", "amenity=community_centre",
+    "amenity=arts_centre", "amenity=townhall", "amenity=clinic", "amenity=post_office",
+    "amenity=fire_station", "amenity=place_of_worship", "leisure=park", "leisure=sports_centre",
+    "leisure=pitch", "landuse=recreation_ground", "landuse=cemetery", "railway=halt", "railway=station",
+}
 
 
 # --------------------------------------------------------------- tekst ------
@@ -153,6 +167,12 @@ class Gazetteer:
             entry = self.streets.setdefault(key, {"nazwa": name, "linie": []})
             entry["linie"].extend([[to_xy(lon, lat) for lon, lat in line] for line in lines])
         self._street_keys = list(self.streets)
+        # do dopasowania końcówki: bez numerów władców ("henryka i brodatego" -> "henryka brodatego")
+        self._match_tokens = {}
+        for key in self._street_keys:
+            tokens = key.split()
+            stripped = [t for index, t in enumerate(tokens) if not (0 < index < len(tokens) - 1 and t in _ROMAN)]
+            self._match_tokens[key] = stripped
 
         self.addresses = {}        # (klucz ulicy, numer) -> (x, y)
         self.numbers = {}          # klucz ulicy -> [(int, numer, (x, y))]
@@ -180,6 +200,73 @@ class Gazetteer:
                      for s in places_cfg.get("pomijaj") or []]
 
         self._midpoints = {}
+        self.msi = [(name, [[to_xy(lon, lat) for lon, lat in ring] for ring in rings])
+                    for name, rings in (data.get("msi") or {}).items()]
+
+    # ---- obszary MSI
+
+    def msi_at(self, xy):
+        """Obszar MSI, w którym leży punkt; tuż za granicą Ursusa - najbliższy."""
+        if not self.msi:
+            return None
+        for name, rings in self.msi:
+            if _point_in_rings(xy[0], xy[1], rings):
+                return name
+        best = min(self.msi, key=lambda item: min(
+            _dist_point_segment(xy[0], xy[1], r[i][0], r[i][1], r[i + 1][0], r[i + 1][1])
+            for r in item[1] for i in range(len(r) - 1)))
+        return best[0]
+
+    def msi_for_street(self, key: str) -> list:
+        """Obszary MSI, przez które biegnie ulica (wg udziału długości w Ursusie)."""
+        shares = {}
+        for a, b in self.relevant_segments(key):
+            name = self.msi_at(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2))
+            if name:
+                shares[name] = shares.get(name, 0.0) + math.hypot(b[0] - a[0], b[1] - a[1])
+        total = sum(shares.values())
+        if not total:
+            return []
+        top = max(shares, key=shares.get)
+        return [name for name, length in shares.items()
+                if name == top or length / total >= config.MSI_STREET_SHARE]
+
+    def msi_for_crossing(self, label: str):
+        """Obszar MSI przypisany w config.MSI_CROSSINGS skrzyżowaniu "Ulica A / Ulica B" (albo None)."""
+        names = [street_key(part).split() for part in (label or "").split(" / ")]
+        if len(names) != 2 or not all(names):
+            return None
+        for item in config.MSI_CROSSINGS:
+            wanted = [street_key(name).split()[-1] for name in item["ulice"]]
+            for first, second in (wanted, wanted[::-1]):
+                if token_match(names[0][-1], first) and token_match(names[1][-1], second):
+                    return item["msi"]
+        return None
+
+    def msi_by_name(self, name: str):
+        wanted = normalize(name)
+        for msi_name, _ in self.msi:
+            key = normalize(msi_name)
+            if wanted and (wanted == key or wanted.startswith(key[:-2]) or key.startswith(wanted)):
+                return msi_name
+        return None
+
+    def msi_for_points(self, points: list) -> list:
+        found = []
+        for point in points:
+            names = []
+            if point.get("precyzja") == "ulica":
+                key = self.match_street(point.get("nazwa") or "")
+                names = self.msi_for_street(key) if key else []
+            elif point.get("precyzja") == "obszar":
+                names = [self.msi_by_name(point.get("nazwa") or "")]
+            elif point.get("precyzja") == "skrzyzowanie":
+                names = [self.msi_for_crossing(point.get("nazwa") or "")]
+            if not any(names):
+                names = [self.msi_at(to_xy(point["lon"], point["lat"]))]
+            found.extend(name for name in names if name and name not in found)
+        order = {name: index for index, name in enumerate(config.MSI_ORDER)}
+        return sorted(found, key=lambda name: order.get(name, 99))
 
     # ---- granica
 
@@ -199,12 +286,19 @@ class Gazetteer:
             return False
         return any(token_match(tokens[-1], exception.split()[-1]) for exception in self.exceptions)
 
-    def allowed(self, xy, streets=()) -> bool:
+    def allowed(self, xy, streets=(), tolerance=None) -> bool:
         if self.inside(xy):
             return True
         if any(self.is_exception(key) for key in streets if key):
-            return self.distance_to_border(xy) <= config.BORDER_TOLERANCE_M
+            limit = config.BORDER_TOLERANCE_M if tolerance is None else tolerance
+            return self.distance_to_border(xy) <= limit
         return False
+
+    def crossing_tolerance(self, key1: str, key2: str):
+        """Skrzyżowanie dwóch ulic-wyjątków (Gierdziejewskiego/Połczyńska) może leżeć dalej za granicą."""
+        if self.is_exception(key1) and self.is_exception(key2):
+            return config.CROSSING_TOLERANCE_M
+        return None
 
     # ---- ulice
 
@@ -234,14 +328,23 @@ class Gazetteer:
         return None
 
     def _tail_match(self, tokens: list):
-        """Nazwa z pisma = końcówka nazwy z OSM ("Brodatego" ~ "Henryka Brodatego")."""
+        """Nazwa z pisma = końcówka nazwy z OSM ("Brodatego" ~ "Henryka Brodatego").
+
+        Inicjał imienia pasuje do imienia ("H. Brodatego" ~ "Henryka I Brodatego"),
+        ale nie jako ostatnie słowo frazy (wtedy to raczej spójnik "i").
+        """
+        def matches(index, a, b):
+            if len(a) == 1 and a.isalpha() and index < len(tokens) - 1:
+                return b.startswith(a) and len(b) > 1
+            return token_match(a, b)
+
         scored = []
         for key in self._street_keys:
-            name_tokens = key.split()
+            name_tokens = self._match_tokens.get(key) or key.split()
             if len(name_tokens) < len(tokens):
                 continue
             tail = name_tokens[-len(tokens):]
-            if all(token_match(a, b) for a, b in zip(tokens, tail)):
+            if all(matches(index, a, b) for index, (a, b) in enumerate(zip(tokens, tail))):
                 exact = sum(1 for a, b in zip(tokens, tail) if a == b)
                 scored.append(((exact, -(len(name_tokens) - len(tokens))), key))
         if not scored:
@@ -251,14 +354,14 @@ class Gazetteer:
             return scored[0][1]
         return None
 
-    def relevant_segments(self, key: str) -> list:
+    def relevant_segments(self, key: str, tolerance=None) -> list:
         """Odcinki ulicy w Ursusie (dla wyjątków: także tuż za granicą)."""
         segments = []
         for line in self.streets.get(key, {}).get("linie", []):
             for index in range(len(line) - 1):
                 a, b = line[index], line[index + 1]
                 middle = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
-                if self.allowed(middle, (key,)):
+                if self.allowed(middle, (key,), tolerance):
                     segments.append((a, b))
         return segments
 
@@ -293,7 +396,8 @@ class Gazetteer:
         return result
 
     def intersection(self, key1: str, key2: str):
-        first, second = self.relevant_segments(key1), self.relevant_segments(key2)
+        tolerance = self.crossing_tolerance(key1, key2)
+        first, second = self.relevant_segments(key1, tolerance), self.relevant_segments(key2, tolerance)
         best = None
         for a, b in first:
             for c, d in second:
@@ -454,8 +558,8 @@ def _mentions_dictionary(text: str, gaz: Gazetteer) -> list:
                 if word in ("nr", "numer", "numeru", "numerem") and re.fullmatch(r"\d{1,3}[a-z]?", lookahead[position + 1]):
                     number = lookahead[position + 1]
                     break
-        context = " ".join(tokens[max(0, index - 4):index + 1])
-        if previous_street and after_conjunction and "skrzyzowan" in context + " " + " ".join(tokens[max(0, index - 10):index]):
+        context = " ".join(tokens[max(0, index - 10):index + 1])
+        if previous_street and after_conjunction and _CROSSING_CUE.search(context):
             mentions.pop()  # zastępujemy samą ulicę skrzyżowaniem
             mentions.append({"rodzaj": "skrzyzowanie", "ulica": previous_street[0], "ulica2": gaz.streets[key]["nazwa"]})
         elif number:
@@ -471,6 +575,54 @@ def _mentions_dictionary(text: str, gaz: Gazetteer) -> list:
     return unique[:5]
 
 
+def _stem_match(text_token: str, name_token: str) -> bool:
+    """Luźniejsze niż token_match, dla nazw obiektów: "Domem" ~ "Dom", "Szkole" ~ "Szkoła"."""
+    if text_token == name_token:
+        return True
+    if text_token.isdigit() or name_token.isdigit() or len(name_token) < 3:
+        return False
+    prefix = 0
+    for a, b in zip(text_token, name_token):
+        if a != b:
+            break
+        prefix += 1
+    return prefix >= max(3, len(name_token) - 3) and abs(len(text_token) - len(name_token)) <= 4
+
+
+def _contains_name(tokens: list, name_tokens: list) -> bool:
+    size = len(name_tokens)
+    return any(all(_stem_match(tokens[start + i], name_tokens[i]) for i in range(size))
+               for start in range(len(tokens) - size + 1))
+
+
+def _objects_dictionary(text: str, gaz: Gazetteer) -> list:
+    """Bez modelu: placówki z numerem (SP 11), miejsca z config/miejsca.yml i nazwane obiekty z OSM."""
+    plain = normalize(text)
+    tokens = plain.split()
+    found = []
+    for match in _NUMBERED_PLACE.finditer(plain):
+        item = gaz.match_object("%s nr %s" % (match.group(1), match.group(2)))
+        if item is not None:
+            found.append(item["nazwa"])
+    for item in gaz.manual:
+        if any(len(k) >= 6 and (" %s " % k) in (" %s " % plain) for k in item["klucze"]):
+            found.append(item.get("nazwa"))
+    for item in gaz.objects:
+        name_tokens = item["klucz"].split()
+        if (item.get("rodzaj") in _DICTIONARY_OBJECT_KINDS and len(name_tokens) >= 2
+                and len(item["klucz"]) >= 8 and _contains_name(tokens, name_tokens)):
+            found.append(item["nazwa"])
+    unique = []
+    for name in found:
+        if name and name not in unique:
+            unique.append(name)
+    return [{"rodzaj": "obiekt", "nazwa": name} for name in unique[:3]]
+
+
+def _dictionary(text: str, gaz: Gazetteer) -> list:
+    return (_mentions_dictionary(text, gaz) + _objects_dictionary(text, gaz))[:5]
+
+
 def extract_mentions(document: dict, gaz: Gazetteer, *, use_llm: bool) -> tuple:
     """(wzmianki, źródło). Najpierw model, bez niego słownik (temat, potem treść)."""
     if use_llm and llm.available():
@@ -478,9 +630,9 @@ def extract_mentions(document: dict, gaz: Gazetteer, *, use_llm: bool) -> tuple:
             return _mentions_llm(document), "llm"
         except Exception as error:  # noqa: BLE001 - model zawiódł, słownik jako zapas
             print("  ! lokalizacja LLM %s: %s" % (document.get("id"), error))
-    mentions = _mentions_dictionary(document.get("temat") or "", gaz)
+    mentions = _dictionary(document.get("temat") or "", gaz)
     if not mentions:
-        mentions = _mentions_dictionary(document.get("tresc") or "", gaz)
+        mentions = _dictionary(document.get("tresc") or "", gaz)
     return mentions, "slownik"
 
 
@@ -524,7 +676,7 @@ def resolve_mention(mention: dict, gaz: Gazetteer, source: str):
         xy = gaz.intersection(street, street2)
         if xy is None:
             return None, "brak skrzyżowania %s / %s" % (label_street, mention.get("ulica2"))
-        if not gaz.allowed(xy, (street, street2)):
+        if not gaz.allowed(xy, (street, street2), gaz.crossing_tolerance(street, street2)):
             return None, "skrzyżowanie poza Ursusem"
         name = "%s / %s" % (label_street, gaz.streets[street2]["nazwa"])
         return _point(xy, name, "skrzyzowanie", source), None
@@ -557,12 +709,15 @@ def text_hash(document: dict) -> str:
 def locate(document: dict, gaz: Gazetteer, *, use_llm: bool) -> None:
     """Uzupełnia lok_wzmianki (raz) i lokalizacje (za każdym razem)."""
     if document.get("lokalizacja_status") == "reczna":
+        document["msi"] = gaz.msi_for_points(document.get("lokalizacje") or [])
+        document["obszary"] = document["msi"] or list(document.get("obszary_tekst") or [])
         return
     current = text_hash(document)
     stale = document.get("lok_hash") != current
-    # wzmianki ze słownika odświeżamy, gdy pojawi się model
-    upgrade = use_llm and llm.available() and document.get("lok_wzmianki_zrodlo") == "slownik"
-    if "lok_wzmianki" not in document or stale or upgrade:
+    # wzmianki ze słownika liczymy co przebieg (tanie, a poprawki słownika działają od razu);
+    # gdy jest model, ta sama ścieżka zamienia je na wzmianki z modelu
+    from_dictionary = document.get("lok_wzmianki_zrodlo") == "slownik"
+    if "lok_wzmianki" not in document or stale or from_dictionary:
         mentions, source = extract_mentions(document, gaz, use_llm=use_llm)
         document["lok_wzmianki"] = mentions
         document["lok_wzmianki_zrodlo"] = source
@@ -588,3 +743,6 @@ def locate(document: dict, gaz: Gazetteer, *, use_llm: bool) -> None:
     else:
         document["lokalizacja_status"] = "brak"
     document["lok_gazetteer"] = gaz.version
+    document["msi"] = gaz.msi_for_points(document["lokalizacje"])
+    # obszar do filtrów: z położenia punktów; bez punktów - nazwa obszaru wprost z treści
+    document["obszary"] = document["msi"] or list(document.get("obszary_tekst") or [])

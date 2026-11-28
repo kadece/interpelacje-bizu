@@ -140,3 +140,10 @@ a { color: #1d4ed8; }
   .legend { left: 6px; right: 6px; bottom: 16px; padding: 4px 8px; gap: 2px 9px; font-size: 0.68rem; }
   .pop { max-width: 250px; }
 }
+
+.chips-small .chip { font-size: 0.78rem; padding: 3px 8px; }
+.msi-label { background: none; border: 0; box-shadow: none; color: #475569; font-weight: 600; font-size: 0.72rem;
+  letter-spacing: 0.08em; text-transform: uppercase; text-shadow: 0 0 3px #fff, 0 0 3px #fff; white-space: nowrap; }
+.msi-label::before { display: none; }
+.pop-tags { margin: 4px 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.pop-tags span { font-size: 0.72rem; background: #eef2f7; color: #334155; border-radius: 10px; padding: 1px 7px; }

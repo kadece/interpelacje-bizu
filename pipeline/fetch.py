@@ -22,8 +22,10 @@ def discover_portlet() -> str:
 
 def list_page_url(portlet: str, page: int, *, order: str = "desc", club_id=None) -> str:
     """club_id=None -> wszystkie kluby (tylko filtr kadencji i dzielnicy)."""
+    # p_p_id bez wiodącego podkreślnika (tak jak w linkach BIP). Z podkreślnikiem
+    # Liferay nie kieruje parametrów do portletu i zawsze zwraca 1. stronę bez filtrów.
     params = "&".join([
-        "p_p_id=" + portlet,
+        "p_p_id=" + portlet.lstrip("_"),
         "p_p_lifecycle=0",
         "p_p_state=normal",
         "p_p_mode=view",

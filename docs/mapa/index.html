@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa interpelacji — Rada Dzielnicy Ursus 2024–2029</title>
+<meta name="description" content="Interpelacje, zapytania i wnioski radnych Dzielnicy Ursus (kadencja 2024–2029) na mapie: autor, klub, data, streszczenie pytania i odpowiedzi, link do BIP.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4C31 4 17 18 17 37c0 25 33 59 33 59s33-34 33-59C83 18 69 4 50 4z' fill='%23334155'/%3E%3Ccircle cx='50' cy='37' r='13' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
+<link rel="stylesheet" href="mapa.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="panel" id="panel">
+    <header class="panel-head">
+      <h1>Interpelacje na mapie</h1>
+      <p class="sub">Rada Dzielnicy Ursus · kadencja 2024–2029 · <span id="stan">…</span></p>
+      <button class="panel-toggle" id="panel-toggle" type="button" aria-expanded="true" aria-controls="panel-body">Ukryj panel</button>
+    </header>
+
+    <div class="panel-body" id="panel-body">
+      <section class="filters" aria-label="Filtry">
+        <input id="q" type="search" placeholder="Szukaj: ulica, temat, kategoria, radny…" aria-label="Szukaj">
+
+        <fieldset class="group">
+          <legend>Klub</legend>
+          <div class="chips" id="f-klub">
+            <button type="button" class="chip club-chip" data-value="SOwU" style="--c: #F28C28" title="Stowarzyszenie Obywatelskie w Ursusie">
+              <span class="dot"></span>SOwU <span class="n" data-count="SOwU"></span>
+            </button>
+            <button type="button" class="chip club-chip" data-value="BiZU" style="--c: #2E9E44" title="Bezpieczny i Zielony Ursus">
+              <span class="dot"></span>BiZU <span class="n" data-count="BiZU"></span>
+            </button>
+            <button type="button" class="chip club-chip" data-value="KO" style="--c: #D7263D" title="Koalicja Obywatelska">
+              <span class="dot"></span>KO <span class="n" data-count="KO"></span>
+            </button>
+            <button type="button" class="chip club-chip" data-value="PiS" style="--c: #1F5FBF" title="Prawo i Sprawiedliwość">
+              <span class="dot"></span>PiS <span class="n" data-count="PiS"></span>
+            </button>
+            <button type="button" class="chip club-chip" data-value="inne" style="--c: #8A8F98" title="Radni niezrzeszeni / inne">
+              <span class="dot"></span>inni <span class="n" data-count="inne"></span>
+            </button>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Obszar MSI</legend>
+          <div class="chips" id="f-msi">
+            <button type="button" class="chip" data-value="Gołąbki">Gołąbki <span class="n" data-count-msi="Gołąbki"></span></button>
+            <button type="button" class="chip" data-value="Szamoty">Szamoty <span class="n" data-count-msi="Szamoty"></span></button>
+            <button type="button" class="chip" data-value="Niedźwiadek">Niedźwiadek <span class="n" data-count-msi="Niedźwiadek"></span></button>
+            <button type="button" class="chip" data-value="Czechowice">Czechowice <span class="n" data-count-msi="Czechowice"></span></button>
+            <button type="button" class="chip" data-value="Skorosze">Skorosze <span class="n" data-count-msi="Skorosze"></span></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Kategoria</legend>
+          <div class="chips chips-small" id="f-kat">
+            <button type="button" class="chip" data-value="drogi i chodniki">drogi i chodniki <span class="n" data-count-kat="drogi i chodniki"></span></button>
+            <button type="button" class="chip" data-value="transport publiczny">transport publiczny <span class="n" data-count-kat="transport publiczny"></span></button>
+            <button type="button" class="chip" data-value="rowery">rowery <span class="n" data-count-kat="rowery"></span></button>
+            <button type="button" class="chip" data-value="zieleń i drzewa">zieleń i drzewa <span class="n" data-count-kat="zieleń i drzewa"></span></button>
+            <button type="button" class="chip" data-value="bezpieczeństwo">bezpieczeństwo <span class="n" data-count-kat="bezpieczeństwo"></span></button>
+            <button type="button" class="chip" data-value="oświata">oświata <span class="n" data-count-kat="oświata"></span></button>
+            <button type="button" class="chip" data-value="sport i rekreacja">sport i rekreacja <span class="n" data-count-kat="sport i rekreacja"></span></button>
+            <button type="button" class="chip" data-value="kultura">kultura <span class="n" data-count-kat="kultura"></span></button>
+            <button type="button" class="chip" data-value="porządek i czystość">porządek i czystość <span class="n" data-count-kat="porządek i czystość"></span></button>
+            <button type="button" class="chip" data-value="planowanie i inwestycje">planowanie i inwestycje <span class="n" data-count-kat="planowanie i inwestycje"></span></button>
+            <button type="button" class="chip" data-value="mieszkania">mieszkania <span class="n" data-count-kat="mieszkania"></span></button>
+            <button type="button" class="chip" data-value="sprawy komunalne">sprawy komunalne <span class="n" data-count-kat="sprawy komunalne"></span></button>
+            <button type="button" class="chip" data-value="zdrowie">zdrowie <span class="n" data-count-kat="zdrowie"></span></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Rodzaj</legend>
+          <div class="chips" id="f-typ">
+            <button type="button" class="chip" data-value="interpelacja"><span class="shape s-circle"></span>interpelacja</button>
+            <button type="button" class="chip" data-value="zapytanie"><span class="shape s-square"></span>zapytanie</button>
+            <button type="button" class="chip" data-value="wniosek"><span class="shape s-diamond"></span>wniosek</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Odpowiedź</legend>
+          <div class="chips" id="f-status">
+            <button type="button" class="chip" data-value="udzielono">udzielona</button>
+            <button type="button" class="chip" data-value="brak">bez odpowiedzi</button>
+          </div>
+        </fieldset>
+
+        <div class="row">
+          <label class="field">Radny
+            <select id="f-radny"><option value="">wszyscy</option></select>
+          </label>
+        </div>
+        <div class="row">
+          <label class="field">Od <input type="month" id="f-od"></label>
+          <label class="field">Do <input type="month" id="f-do"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="f-bez"> pokaż na liście także pisma bez miejsca</label>
+        <button type="button" class="link" id="clear">Wyczyść filtry</button>
+      </section>
+
+      <p class="count" id="count" aria-live="polite">Wczytywanie…</p>
+      <ol class="list" id="list"></ol>
+      <footer class="panel-foot">
+        Serwis nieoficjalny. Dane z <a href="https://bip.warszawa.pl/web/ursus/interpelacje-zapytania-szukaj" rel="noopener" target="_blank">BIP m.st. Warszawy</a>, aktualizowane co miesiąc.
+        Streszczenia generuje automatycznie model językowy, a położenie punktów jest wyznaczane automatycznie z treści pism.
+        W obu przypadkach rozstrzyga dokument w BIP.
+        Pismo bez wskazanego miejsca nie trafia na mapę. Gdy podana jest sama ulica, punkt stoi w połowie jej długości.
+        Obszar MSI wynika z położenia punktu; pismo o samej ulicy należy do obszarów, przez które ta ulica biegnie.
+        Kategorie przypisuje automatycznie model językowy na podstawie treści pisma.
+      </footer>
+    </div>
+
+  </aside>
+
+  <main class="map-wrap">
+    <div id="map" role="region" aria-label="Mapa Ursusa z interpelacjami"></div>
+    <div class="legend" id="legend" aria-hidden="true">
+<span><i style="background: #F28C28"></i>SOwU</span><span><i style="background: #2E9E44"></i>BiZU</span><span><i style="background: #D7263D"></i>KO</span><span><i style="background: #1F5FBF"></i>PiS</span><span><i style="background: #8A8F98"></i>inni</span>      <span class="sep"></span>
+      <span><b class="shape s-circle"></b>interpelacja</span>
+      <span><b class="shape s-square"></b>zapytanie</span>
+      <span><b class="shape s-diamond"></b>wniosek</span>
+      <span><b class="shape s-circle approx"></b>orientacyjnie</span>
+    </div>
+  </main>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
+<script src="mapa.js"></script>
+</body>
+</html>

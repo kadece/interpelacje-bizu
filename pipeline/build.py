@@ -79,6 +79,8 @@ def map_record(d: dict) -> dict:
         "odp": d.get("podsumowanie_odpowiedz") or None,
         "status": d.get("status"),
         "url": d.get("url_bip"),
+        "msi": d.get("obszary") or None,
+        "tem": [t for t in d.get("tematy") or [] if t != "inne"] or None,
         "pts": points,
     }
     return {key: value for key, value in record.items() if value not in (None, [], "")} | {"pts": points}
@@ -96,22 +98,48 @@ def boundary_geojson(gaz_data) -> dict:
     }]}
 
 
+def msi_geojson(gaz_data) -> dict:
+    features = []
+    for name, rings in ((gaz_data or {}).get("msi") or {}).items():
+        features.append({"type": "Feature", "properties": {"nazwa": name},
+                         "geometry": {"type": "Polygon", "coordinates": rings}})
+    return {"type": "FeatureCollection", "features": features}
+
+
+def map_filters(documents: list) -> dict:
+    """Wartości filtrów obszaru MSI i kategorii (w ustalonej kolejności)."""
+    from . import classify  # lokalnie: unikamy importu modelu przy samym budowaniu
+    try:
+        topics = [t for t in (classify.load_taxonomy().get("tematy") or {}) if t != "inne"]
+    except OSError:
+        topics = []
+    used = {t for d in documents for t in d.get("tematy") or []}
+    topics = [t for t in topics if t in used] + sorted(used - set(topics) - {"inne"})
+    return {"msi": list(config.MSI_ORDER), "kategorie": topics}
+
+
 def build_map(documents: list, clubs_cfg: dict, gaz_data, env: Environment) -> None:
     config.MAP_DIR.mkdir(parents=True, exist_ok=True)
     dates = sorted(kluby.iso_date(d.get("data")) for d in documents if kluby.iso_date(d.get("data")))
     payload = {
         "kluby": kluby.club_meta(clubs_cfg),
-        "kolejnosc": list((clubs_cfg.get("kluby") or {}).keys()) + ["inne"],
+        # w radzie nie ma niezrzeszonych: "inni" tylko gdy klubu nie udało się rozpoznać
+        "kolejnosc": list((clubs_cfg.get("kluby") or {}).keys())
+                     + (["inne"] if any("inne" in (d.get("kluby") or ["inne"]) for d in documents) else []),
         "stan": max((d.get("updated") or d.get("created") or "") for d in documents) if documents else None,
         "od": dates[0] if dates else None,
         "dokumenty": [map_record(d) for d in documents],
     }
+    filters = map_filters(documents)
     with open(config.MAP_DIR / "dane.json", "w", encoding="utf-8") as handle:
         json.dump(payload, handle, ensure_ascii=False, separators=(",", ":"))
     with open(config.MAP_DIR / "granica.geojson", "w", encoding="utf-8") as handle:
         json.dump(boundary_geojson(gaz_data), handle, ensure_ascii=False, separators=(",", ":"))
+    with open(config.MAP_DIR / "msi.geojson", "w", encoding="utf-8") as handle:
+        json.dump(msi_geojson(gaz_data), handle, ensure_ascii=False, separators=(",", ":"))
     (config.MAP_DIR / "index.html").write_text(
-        env.get_template("mapa.html").render(kluby=payload["kluby"], kolejnosc=payload["kolejnosc"]),
+        env.get_template("mapa.html").render(kluby=payload["kluby"], kolejnosc=payload["kolejnosc"],
+                                             msi=filters["msi"], kategorie=filters["kategorie"]),
         encoding="utf-8",
     )
     for name in ("mapa.js", "mapa.css"):

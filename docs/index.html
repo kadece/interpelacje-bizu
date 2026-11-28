@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css"><title>Interpelacje BiZU - Rada Dzielnicy Ursus</title>
+<meta name="description" content="Interpelacje i zapytania klubu BiZU (Bezpieczny i Zielony Ursus) w Radzie Dzielnicy Ursus, kadencja 2024-2029. Pełne teksty, odpowiedzi, filtry.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%231a7f37'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'%3EB%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="header">
+  <div class="container">
+    <a class="brand" href="index.html">Interpelacje <b>BiZU</b></a>
+    <p class="brand-sub">Klub Radnych „Bezpieczny i Zielony Ursus” · Rada Dzielnicy Ursus · kadencja 2024–2029 · <a class="brand-link" href="mapa/">mapa interpelacji całej rady</a></p>
+  </div>
+</header>
+<main class="container">
+<section class="stats">
+  <div class="stat"><span class="stat-number">360</span><span class="stat-label">dokumentów BiZU</span></div>
+  <div class="stat"><span class="stat-number">345</span><span class="stat-label">z odpowiedzią</span></div>
+  <div class="stat-group">
+    <span class="stat-mini">Daukszewicz Krzysztof: <b>249</b></span>
+    <span class="stat-mini">Bąkowski Karol: <b>75</b></span>
+    <span class="stat-mini">?: <b>1</b></span>
+    <span class="stat-mini">Sowińska Karolina: <b>35</b></span>
+  </div>
+</section>
+
+<noscript><p class="notice">Filtrowanie listy wymaga JavaScript. Każdy dokument ma też swoją podstronę.</p></noscript>
+
+<section class="filters" id="filters">
+  <input id="search" type="search" placeholder="Szukaj w tytułach i podsumowaniach…" aria-label="Szukaj">
+  <div class="filter-group" data-filter="obszar" data-label="Obszar"></div>
+  <div class="filter-group" data-filter="temat" data-label="Temat"></div>
+  <div class="filter-group" data-filter="radny" data-label="Radny"></div>
+  <div class="filter-group" data-filter="typ" data-label="Typ"></div>
+  <div class="filter-group" data-filter="status" data-label="Odpowiedź"></div>
+  <div class="filter-group" data-filter="rok" data-label="Rok"></div>
+  <button id="clear" class="btn-link" type="button">Wyczyść filtry</button>
+</section>
+
+<p class="results-info" id="count">…</p>
+<ol class="document-list" id="list"></ol>
+<script src="app.js"></script>
+</main>
+<footer class="footer">
+  <div class="container">
+    <p>Serwis nieoficjalny. Dokumenty pochodzą z <a href="https://bip.warszawa.pl/web/ursus/interpelacje-zapytania-szukaj" rel="noopener">BIP m.st. Warszawy</a> — przy każdym dokumencie jest link do oryginału.</p>
+    <p>Teksty uzyskano OCR-em ze skanów — mogą zawierać błędy. Podsumowania (jeśli są) generuje automatycznie model językowy i mają charakter pomocniczy. Dane odświeżane automatycznie.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -2,8 +2,10 @@
 
 Nieoficjalny, automatycznie aktualizowany serwis z interpelacjami, zapytaniami i wnioskami radnych **Rady Dzielnicy Ursus m.st. Warszawy, kadencja 2024–2029**. Jeden silnik generuje dwie strony:
 
-- **wyszukiwarkę klubu „Bezpieczny i Zielony Ursus”** (BiZU) – `docs/index.html`: filtry po obszarach, tematach, radnych i datach, pełna treść pisma (OCR), odpowiedź i streszczenie,
-- **mapę całej rady** – `docs/mapa/`: każde pismo, które wskazuje miejsce, jest punktem na mapie. Kolor oznacza klub: pomarańczowy SOwU, zielony BiZU, czerwony KO, niebieski PiS, szary dla niezrzeszonych. Kształt oznacza rodzaj pisma: koło to interpelacja, kwadrat zapytanie, romb wniosek. Okienko punktu pokazuje autora, datę, streszczenie pytania i odpowiedzi oraz link do BIP.
+- **wyszukiwarkę klubu „Bezpieczny i Zielony Ursus”** (BiZU) – `docs/index.html`: filtry po obszarach MSI, kategoriach, radnych i datach, pełna treść pisma (OCR), odpowiedź i streszczenie,
+- **mapę całej rady** – `docs/mapa/`: każde pismo, które wskazuje miejsce, jest punktem na mapie. Kolor oznacza klub: pomarańczowy SOwU, zielony BiZU, czerwony KO, niebieski PiS, szary dla niezrzeszonych. Kształt oznacza rodzaj pisma: koło to interpelacja, kwadrat zapytanie, romb wniosek. Okienko punktu pokazuje autora, datę, obszar MSI, kategorie, streszczenie pytania i odpowiedzi oraz link do BIP. Filtry: klub, obszar MSI, kategoria, rodzaj, odpowiedź, radny, daty.
+
+  **Obszar MSI** (Gołąbki, Szamoty, Niedźwiadek, Czechowice, Skorosze) wynika z położenia punktów (granice obszarów z OpenStreetMap): adres, skrzyżowanie lub obiekt należy do obszaru, w którym leży, a sama ulica do obszarów, przez które biegnie (co najmniej 25% jej długości w Ursusie). **Kategorie** wybiera model językowy z pełnej treści pisma po OCR, zawsze z listy w `config/taxonomy.yml`; bez modelu działa słownik słów kluczowych.
 
 Dane pochodzą w całości z [BIP m.st. Warszawy](https://bip.warszawa.pl/web/ursus/interpelacje-zapytania-szukaj). Mapa korzysta z danych © autorów OpenStreetMap (ODbL).
 
@@ -24,7 +26,7 @@ WAF portalu BIP odrzuca żądania z serwerów chmurowych (np. GitHub Actions dos
 | `pipeline/kluby.py` | przypisanie pisma do klubu lub klubów (kilku autorów) |
 | `pipeline/ocr.py` | OCR: Mistral OCR albo lokalny tesseract (`OCR_PROVIDER`) |
 | `pipeline/llm.py` | wspólny model językowy: Mistral API albo serwer zgodny z OpenAI (Ollama/vLLM na serwerze domowym) |
-| `pipeline/classify.py` | obszary i tematy (słownik `config/taxonomy.yml` + model) |
+| `pipeline/classify.py` | kategorie z treści OCR (model, zapasowo słownik `config/taxonomy.yml`) |
 | `pipeline/gazetteer.py` | granica Ursusa, ulice, adresy, obiekty i osiedla z OSM → `data/geo/gazetteer.json` |
 | `pipeline/geo.py` | miejsca z treści pisma → punkty na mapie |
 | `pipeline/summarize.py` | neutralne streszczenia pisma i odpowiedzi (1–2 zdania) |
@@ -66,11 +68,12 @@ python3 -m venv .venv && .venv/bin/pip install -r pipeline/requirements.txt
 .venv/bin/python -m pipeline.run --relocate         # bez BIP: przelicz punkty i przebuduj strony
 .venv/bin/python -m pipeline.run --build-only       # tylko przebudowa stron
 .venv/bin/python -m pipeline.run --probe-kluby      # ID klubów w wyszukiwarce BIP (gdyby były potrzebne)
-python -m pytest tests                              # testy (bez sieci)
+.venv/bin/pip install -r requirements-dev.txt      # pytest (tylko do testów)
+.venv/bin/python -m pytest tests                    # testy (bez sieci)
 python -m tests.demo_build /tmp/demo                # podgląd mapy na danych syntetycznych
 ```
 
-Po każdym przebiegu plik `data/do_sprawdzenia.md` zawiera listę pism z nierozpoznanym miejscem (z linkami do BIP). Poprawki wpisuje się w `overrides.yml` albo `config/miejsca.yml`.
+Po każdym przebiegu plik `data/do_sprawdzenia.md` zawiera listę pism z nierozpoznanym miejscem oraz pism bez żadnego miejsca (z linkami do BIP). Poprawki wpisuje się w `overrides.yml` albo `config/miejsca.yml`.
 
 ## Serwer domowy: comiesięczna aktualizacja (systemd)
 

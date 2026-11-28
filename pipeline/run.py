@@ -3,6 +3,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import sys
 import traceback
 
@@ -107,7 +108,7 @@ def _summaries(documents: list) -> None:
             summarize.summarize(document)
 
 
-def write_review(documents: list, today: str) -> str:
+def write_review(documents: list, today: str, failed: list = None) -> str:
     """data/do_sprawdzenia.md - lokalizacje do recznej kontroli + statystyki."""
     by_status = {}
     for document in documents:
@@ -143,6 +144,27 @@ def write_review(documents: list, today: str) -> str:
         lines.append("- [%s](%s) — %s" % (document["id"], document.get("url_bip", ""),
                                          "; ".join(document["lokalizacja_problemy"])))
     if not approximate:
+        lines.append("_brak_")
+    if failed:
+        lines += ["", "## Nie udało się pobrać strony pisma (ponowienie w następnym przebiegu)", ""]
+        for entry, reason in failed:
+            lines.append("- [%s](%s) — %s" % (entry["id"], entry.get("url_bip", ""), reason))
+    unknown_club = [d for d in documents if "inne" in (d.get("kluby") or ["inne"])]
+    if unknown_club:
+        lines += ["", "## Nierozpoznany klub (w radzie nie ma niezrzeszonych - błąd parsowania?)", ""]
+        for document in unknown_club:
+            lines.append("- [%s](%s) — %s" % (document["id"], document.get("url_bip", ""),
+                                             ", ".join(document.get("radni") or []) or "brak radnego"))
+    # pisma ogólne (budżet, linie autobusowe) słusznie nie mają miejsca, ale lista pozwala
+    # wyłapać te, w których słownik/model przeoczył ulicę albo obiekt
+    without = [d for d in documents if d.get("lokalizacja_status") == "brak"]
+    lines += ["", "## Bez miejsca (pismo nie wymienia ulicy ani obiektu - do przejrzenia)", ""]
+    for document in without:
+        area = ", ".join(document.get("obszary") or [])
+        lines.append("- [%s](%s) — %s%s" % (document["id"], document.get("url_bip", ""),
+                                           (document.get("temat") or "")[:120],
+                                           " — obszar z tekstu: %s" % area if area else ""))
+    if not without:
         lines.append("_brak_")
     text = "\n".join(lines) + "\n"
     (config.DATA_DIR / "do_sprawdzenia.md").write_text(text, encoding="utf-8")
@@ -211,11 +233,19 @@ def _main() -> None:
 
     taxonomy = classify.load_taxonomy()
     refreshed_ids = []
+    failed = []
     for entry in listing:
         existing = catalog.get(entry["id"])
         if not _detail_needed(existing, args.full):
             continue
-        html = http.get_text(entry["url_bip"])
+        try:
+            html = http.get_text(entry["url_bip"])
+        except RuntimeError as error:
+            # np. 404 - BIP ma na liście link do strony, której nie ma; ponowimy w następnym przebiegu
+            status = re.search(r"HTTP \d+", str(error))
+            failed.append((entry, status.group(0) if status else str(error)[:120]))
+            print("! %s: %s" % (entry["id"], failed[-1][1]))
+            continue
         fields = parse.parse_detail(html, entry["url_bip"])
         fields["id"] = entry["id"]
         fields["slug"] = entry["slug"]
@@ -232,7 +262,9 @@ def _main() -> None:
         _ocr_documents(catalog)
 
     for document in documents:
-        if not document.get("obszary") or not document.get("tematy") or document["id"] in refreshed_ids:
+        # kategorie z OCR: nowe/zmienione pisma oraz (raz) pisma sklasyfikowane wcześniej bez modelu
+        upgrade = use_llm and document.get("tresc") and not document.get("tematy_llm_proba")
+        if not document.get("tematy") or document["id"] in refreshed_ids or upgrade:
             classify.classify(document, taxonomy, use_llm=use_llm)
 
     _locate_documents(documents, gaz, use_llm)
@@ -242,7 +274,7 @@ def _main() -> None:
     classify.apply_overrides(documents, classify.load_overrides())
     save_documents(documents)
     build.build_site(documents, radni, clubs_cfg, gaz_data)
-    review = write_review(documents, today)
+    review = write_review(documents, today, failed)
 
     for stale in ("diag.log", "bip_probe.log"):
         stale_path = config.DATA_DIR / stale

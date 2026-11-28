@@ -11,6 +11,7 @@ kluby:
     nazwa: Stowarzyszenie Obywatelskie w Ursusie
     kolor: "#F28C28"
     wzorce: ["stowarzyszenie obywatelskie", "sowu"]
+    bip_id: 47294
   BiZU:
     nazwa: Bezpieczny i Zielony Ursus
     kolor: "#2E9E44"
@@ -20,10 +21,12 @@ kluby:
     nazwa: Koalicja Obywatelska
     kolor: "#D7263D"
     wzorce: ["koalicj", "platforma obywatelska", "ko"]
+    bip_id: 47288
   PiS:
     nazwa: Prawo i Sprawiedliwość
     kolor: "#1F5FBF"
     wzorce: ["prawo i sprawiedliwosc", "pis"]
+    bip_id: 47291
 
 # Radni bez klubu albo z nierozpoznanym klubem
 inne:

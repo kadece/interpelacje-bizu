@@ -29,6 +29,11 @@ FAKE = {
          "lat": 52.20, "lon": 20.87, "ulica": None, "numer": None},
     ],
     "osiedla": [{"nazwa": "Gołąbki", "lat": 52.205, "lon": 20.87}],
+    # dwa sztuczne obszary MSI: zachodni i wschodni (granica na lon 20.89)
+    "msi": {
+        "Gołąbki": [[[20.86, 52.18], [20.89, 52.18], [20.89, 52.21], [20.86, 52.21], [20.86, 52.18]]],
+        "Skorosze": [[[20.89, 52.18], [20.92, 52.18], [20.92, 52.21], [20.89, 52.21], [20.89, 52.18]]],
+    },
 }
 
 
