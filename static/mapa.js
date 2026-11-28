@@ -9,6 +9,7 @@
   var state = { klub: [], typ: [], status: [], radny: "", od: "", do: "", q: "", bez: false };
   var map, cluster, markers = {};
   var LIST_STEP = 200;
+  function popupWidth() { return Math.max(220, Math.min(340, window.innerWidth - 70)); }
   var listLimit = LIST_STEP;
 
   var PREC = {
@@ -224,7 +225,7 @@
     }
     if (!cluster.hasLayer(layer)) {
       // pismo ukryte przez filtry - pokazujemy samo okienko
-      L.popup({ maxWidth: 340 }).setLatLng(layer.getLatLng()).setContent(popupHtml(doc, 0)).openOn(map);
+      L.popup({ maxWidth: popupWidth(), autoPanPadding: [12, 12] }).setLatLng(layer.getLatLng()).setContent(popupHtml(doc, 0)).openOn(map);
       map.setView(layer.getLatLng(), Math.max(map.getZoom(), 16));
       return;
     }
@@ -342,7 +343,7 @@
           title: cap(doc.typ) + " nr " + doc.nr + " — " + (doc.temat || ""),
           keyboard: true
         });
-        marker.bindPopup(function () { return popupHtml(doc, index); }, { maxWidth: 340 });
+        marker.bindPopup(function () { return popupHtml(doc, index); }, { maxWidth: popupWidth(), autoPanPadding: [12, 12] });
         marker.on("popupopen", function () {
           var item = document.querySelector('.item[data-id="' + doc.id + '"]');
           Array.prototype.forEach.call(document.querySelectorAll(".item.focus"), function (el) { el.classList.remove("focus"); });
@@ -355,14 +356,33 @@
 
   function initMap(boundary) {
     map = L.map("map", { zoomControl: true, preferCanvas: false }).setView([52.195, 20.885], 14);
-    var light = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      subdomains: "abcd", maxZoom: 20,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-    }).addTo(map);
-    var osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    });
-    L.control.layers({ "Jasna": light, "OpenStreetMap": osm }, null, { position: "topright" }).addTo(map);
+    // Podkłady bez klucza API. Domyślnie OSM wyciszony filtrem CSS (kolory klubów są czytelne);
+    // jeśli serwer kafelków odmówi (np. polityka Referer), przechodzimy na kolejny.
+    var osmAttribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+    var providers = [
+      ["https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: osmAttribution }],
+      ["https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png", { subdomains: "abc", maxZoom: 20,
+        attribution: osmAttribution + ' &copy; <a href="https://www.openstreetmap.fr/">OpenStreetMap France</a>' }],
+      ["https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+        { maxZoom: 16, attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap" }]
+    ];
+    function baseLayer(index, muted) {
+      var options = L.Util.extend({}, providers[index][1], muted ? { className: "tiles-muted" } : {});
+      var layer = L.tileLayer(providers[index][0], options);
+      var loaded = false, errors = 0;
+      layer.on("tileload", function () { loaded = true; });
+      layer.on("tileerror", function () {
+        errors += 1;
+        if (!loaded && errors === 4 && index + 1 < providers.length && map.hasLayer(layer)) {
+          map.removeLayer(layer);
+          baseLayer(index + 1, muted).addTo(map);
+        }
+      });
+      return layer;
+    }
+    var light = baseLayer(0, true).addTo(map);
+    var osm = baseLayer(0, false);
+    L.control.layers({ "Mapa wyciszona": light, "OpenStreetMap": osm }, null, { position: "topright" }).addTo(map);
 
     if (boundary && boundary.features && boundary.features.length) {
       var geometry = boundary.features[0].geometry;

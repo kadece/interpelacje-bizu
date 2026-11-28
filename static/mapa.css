@@ -33,7 +33,7 @@ a { color: #1d4ed8; }
 .panel-head h1 { margin: 0; font-size: 1.25rem; letter-spacing: -0.01em; }
 .sub { margin: 2px 0 0; color: var(--muted); font-size: 0.85rem; }
 .panel-toggle { display: none; }
-.panel-body { overflow-y: auto; flex: 1 1 auto; min-height: 0; }
+.panel-body { overflow-y: auto; overflow-x: hidden; flex: 1 1 auto; min-height: 0; }
 
 .filters { padding: 12px 18px 4px; }
 #q { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
@@ -61,9 +61,9 @@ a { color: #1d4ed8; }
 .shape.approx { background: transparent; border: 1.5px dashed currentColor; }
 
 .row { display: flex; gap: 10px; margin-top: 10px; }
-.field { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.field { display: flex; flex-direction: column; gap: 3px; flex: 1 1 0; min-width: 0; }
 .field select, .field input { font: inherit; font-size: 0.9rem; text-transform: none; letter-spacing: 0; color: var(--ink);
-  padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+  padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; background: #fff; width: 100%; min-width: 0; }
 .check { display: flex; gap: 8px; align-items: center; margin-top: 10px; font-size: 0.85rem; color: var(--muted); }
 .link { background: none; border: 0; padding: 0; margin: 10px 0 4px; color: #1d4ed8; text-decoration: underline; cursor: pointer; font: inherit; font-size: 0.85rem; }
 
@@ -87,6 +87,7 @@ a { color: #1d4ed8; }
 
 .map-wrap { position: relative; flex: 1 1 auto; min-width: 0; }
 #map { position: absolute; inset: 0; background: #e9eef2; }
+.tiles-muted { filter: saturate(0.25) brightness(1.06) contrast(0.92); }
 
 .legend {
   position: absolute; left: 12px; bottom: 22px; z-index: 500;
@@ -130,11 +131,12 @@ a { color: #1d4ed8; }
   .app { flex-direction: column; }
   .panel { width: 100%; flex: 0 0 auto; max-height: 58vh; border-right: 0; border-bottom: 1px solid var(--line); }
   .panel.collapsed { max-height: none; }
-  .panel.collapsed .panel-body, .panel.collapsed .panel-foot { display: none; }
+  .panel.collapsed .panel-body { display: none; }
   .panel-toggle {
     display: block; position: absolute; right: 14px; top: 14px; font: inherit; font-size: 0.8rem;
     border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 10px; cursor: pointer;
   }
   .map-wrap { flex: 1 1 auto; min-height: 42vh; }
-  .legend { left: 8px; right: 8px; bottom: 18px; }
+  .legend { left: 6px; right: 6px; bottom: 16px; padding: 4px 8px; gap: 2px 9px; font-size: 0.68rem; }
+  .pop { max-width: 250px; }
 }
