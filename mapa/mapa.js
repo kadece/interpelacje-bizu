@@ -355,14 +355,15 @@
 
   function initMap(boundary) {
     map = L.map("map", { zoomControl: true, preferCanvas: false }).setView([52.195, 20.885], 14);
-    var light = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      subdomains: "abcd", maxZoom: 20,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    // OSM: wersja wyciszona (filtr CSS), żeby kolory klubów były czytelne, i zwykła
+    var osmAttribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+    var light = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19, className: "tiles-muted", attribution: osmAttribution
     }).addTo(map);
     var osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      maxZoom: 19, attribution: osmAttribution
     });
-    L.control.layers({ "Jasna": light, "OpenStreetMap": osm }, null, { position: "topright" }).addTo(map);
+    L.control.layers({ "Mapa wyciszona": light, "OpenStreetMap": osm }, null, { position: "topright" }).addTo(map);
 
     if (boundary && boundary.features && boundary.features.length) {
       var geometry = boundary.features[0].geometry;
