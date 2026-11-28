@@ -355,14 +355,32 @@
 
   function initMap(boundary) {
     map = L.map("map", { zoomControl: true, preferCanvas: false }).setView([52.195, 20.885], 14);
-    // OSM: wersja wyciszona (filtr CSS), żeby kolory klubów były czytelne, i zwykła
+    // Podkłady bez klucza API. Domyślnie OSM wyciszony filtrem CSS (kolory klubów są czytelne);
+    // jeśli serwer kafelków odmówi (np. polityka Referer), przechodzimy na kolejny.
     var osmAttribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
-    var light = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19, className: "tiles-muted", attribution: osmAttribution
-    }).addTo(map);
-    var osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19, attribution: osmAttribution
-    });
+    var providers = [
+      ["https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: osmAttribution }],
+      ["https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png", { subdomains: "abc", maxZoom: 20,
+        attribution: osmAttribution + ' &copy; <a href="https://www.openstreetmap.fr/">OpenStreetMap France</a>' }],
+      ["https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+        { maxZoom: 16, attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap" }]
+    ];
+    function baseLayer(index, muted) {
+      var options = L.Util.extend({}, providers[index][1], muted ? { className: "tiles-muted" } : {});
+      var layer = L.tileLayer(providers[index][0], options);
+      var loaded = false, errors = 0;
+      layer.on("tileload", function () { loaded = true; });
+      layer.on("tileerror", function () {
+        errors += 1;
+        if (!loaded && errors === 4 && index + 1 < providers.length && map.hasLayer(layer)) {
+          map.removeLayer(layer);
+          baseLayer(index + 1, muted).addTo(map);
+        }
+      });
+      return layer;
+    }
+    var light = baseLayer(0, true).addTo(map);
+    var osm = baseLayer(0, false);
     L.control.layers({ "Mapa wyciszona": light, "OpenStreetMap": osm }, null, { position: "topright" }).addTo(map);
 
     if (boundary && boundary.features && boundary.features.length) {
