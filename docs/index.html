@@ -3,51 +3,135 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="style.css"><title>Interpelacje BiZU - Rada Dzielnicy Ursus</title>
-<meta name="description" content="Interpelacje i zapytania klubu BiZU (Bezpieczny i Zielony Ursus) w Radzie Dzielnicy Ursus, kadencja 2024-2029. Pełne teksty, odpowiedzi, filtry.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%231a7f37'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'%3EB%3C/text%3E%3C/svg%3E">
+<title>Interpelacje BiZU — Rada Dzielnicy Ursus</title>
+<meta name="description" content="Interpelacje i zapytania klubu Bezpieczny i Zielony Ursus w Radzie Dzielnicy Ursus, kadencja 2024–2029. Pełne teksty, odpowiedzi, filtry.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230b0b0b'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%2312964b' font-family='sans-serif' font-weight='700'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="header">
-  <div class="container">
-    <a class="brand" href="index.html">Interpelacje <b>BiZU</b></a>
-    <p class="brand-sub">Klub Radnych „Bezpieczny i Zielony Ursus” · Rada Dzielnicy Ursus · kadencja 2024–2029 · <a class="brand-link" href="mapa/">mapa interpelacji całej rady</a></p>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow"><a href="index.html">Rada Dzielnicy Ursus &middot; kadencja 2024–2029</a></p>
+    <div class="hero-head">
+<h1>Interpelacje i zapytania <span class="year">BiZU</span></h1>      <a class="brand" href="https://zielonyursus.pl/" target="_blank" rel="noopener" title="Bezpieczny i Zielony Ursus">
+        <img src="logo-bizu.png" alt="Bezpieczny i Zielony Ursus" width="212" height="192">
+      </a>
+    </div>
+    <p class="lede">
+      Interpelacje i zapytania radnych Klubu „Bezpieczny i Zielony Ursus” &mdash;
+      z odpowiedziami Zarządu Dzielnicy, zebrane w jednym miejscu.
+    </p>
+    <nav class="years" id="years" role="tablist" aria-label="Wybór rocznika">
+      <button type="button" class="yr" role="tab" data-year="" aria-selected="true">Wszystkie <span class="c">360</span></button>
+      <button type="button" class="yr" role="tab" data-year="2026" aria-selected="false">2026 <span class="c" data-year-count="2026"></span></button>
+      <button type="button" class="yr" role="tab" data-year="2025" aria-selected="false">2025 <span class="c" data-year-count="2025"></span></button>
+      <button type="button" class="yr" role="tab" data-year="2024" aria-selected="false">2024 <span class="c" data-year-count="2024"></span></button>
+    </nav>
+    <div class="meta">
+      <span>Źródło: <a href="https://bip.warszawa.pl/web/ursus/interpelacje-zapytania-szukaj" target="_blank" rel="noopener">BIP m.st. Warszawy</a></span>
+      <span>Pism: <b>360</b></span>
+      <span>Aktualizacja: <b>28 listopada 2026</b></span>
+      <span><a href="mapa/">Mapa interpelacji całej rady</a></span>
+    </div>
   </div>
 </header>
-<main class="container">
-<section class="stats">
-  <div class="stat"><span class="stat-number">360</span><span class="stat-label">dokumentów BiZU</span></div>
-  <div class="stat"><span class="stat-number">345</span><span class="stat-label">z odpowiedzią</span></div>
-  <div class="stat-group">
-    <span class="stat-mini">Daukszewicz Krzysztof: <b>249</b></span>
-    <span class="stat-mini">Bąkowski Karol: <b>75</b></span>
-    <span class="stat-mini">?: <b>1</b></span>
-    <span class="stat-mini">Sowińska Karolina: <b>35</b></span>
+
+<main>
+  <div class="wrap">
+    <section class="kpis" aria-label="Podsumowanie">
+      <div class="kpi"><div class="n" data-kpi="total">360</div><div class="l">pism</div></div>
+      <div class="kpi is-accent"><div class="n" data-kpi="answered">345</div><div class="l">z odpowiedzią</div></div>
+      <div class="kpi"><div class="n" data-kpi="pending">15</div><div class="l">bez odpowiedzi</div></div>
+      <div class="kpi"><div class="n" data-kpi="share">96%</div><div class="l">odsetek odpowiedzi</div></div>
+    </section>
+
+    <section class="panel stats-panel" aria-labelledby="stats-title">
+      <div class="panel-head">
+        <h2 id="stats-title">Statystyki</h2>
+        <span class="sub">liczone dla wybranych filtrów &middot; kliknij słupek, aby zawęzić listę</span>
+        <button class="more" type="button" id="stats-toggle" aria-expanded="true" aria-controls="stats-body">zwiń</button>
+      </div>
+      <div class="stats-grid" id="stats-body">
+        <figure class="chart chart-wide">
+          <figcaption>Pisma w czasie <span class="sub">miesięcznie</span></figcaption>
+          <div class="cols" id="chart-time" role="img" aria-label="Liczba pism w kolejnych miesiącach"></div>
+          <div class="cols-axis" id="chart-time-axis"></div>
+        </figure>
+        <figure class="chart"><figcaption>Obszar MSI</figcaption><div class="bars" id="chart-obszar"></div></figure>
+        <figure class="chart"><figcaption>Kategoria</figcaption><div class="bars" id="chart-temat"></div></figure>
+        <figure class="chart"><figcaption>Radny</figcaption><div class="bars" id="chart-radny"></div></figure>
+        <figure class="chart"><figcaption>Najczęstsze miejsca <span class="sub">ulice i obiekty</span></figcaption><div class="bars" id="chart-miejsca"></div></figure>
+      </div>
+      <div class="tip" id="tip" role="status" hidden></div>
+    </section>
+
+    <noscript><p class="notice">Filtrowanie listy wymaga JavaScript. Każde pismo ma też swoją podstronę.</p></noscript>
+
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Rodzaj pisma"></nav>
+
+    <div class="toolbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input id="search" type="search" placeholder="Szukaj: ulica, temat, numer…" aria-label="Szukaj w pismach" autocomplete="off">
+      </div>
+      <div class="spacer"></div>
+      <button class="btn" id="clear" type="button" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        Wyczyść filtry
+      </button>
+      <button class="btn" type="button" onclick="window.print()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 9V3h12v6M6 18H4v-6h16v6h-2M8 14h8v7H8z"></path>
+        </svg>
+        Drukuj
+      </button>
+    </div>
+
+    <section class="panel filters-panel" aria-label="Filtry">
+      <div class="filters">
+        <div class="filter-row" data-filter="radny"><span class="filter-label">Radny</span></div>
+        <div class="filter-row" data-filter="status"><span class="filter-label">Odpowiedź</span></div>
+        <div class="filter-row" data-filter="obszar"><span class="filter-label">Obszar</span></div>
+        <div class="filter-row" data-filter="temat"><span class="filter-label">Kategoria</span></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2 id="list-title">Wszystkie pisma</h2>
+        <span class="sub">kliknij wiersz, aby otworzyć pismo i odpowiedź</span>
+        <span class="count" id="count">…</span>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th>Data</th><th>Pismo</th><th>W sprawie</th><th>Radny</th><th>Odpowiedź</th></tr>
+          </thead>
+          <tbody id="list"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="empty" hidden><b>Brak pism dla wybranych filtrów</b>Zmień filtry albo wyczyść wyszukiwanie.</div>
+    </section>
+
+    <script src="app.js"></script>
   </div>
-</section>
-
-<noscript><p class="notice">Filtrowanie listy wymaga JavaScript. Każdy dokument ma też swoją podstronę.</p></noscript>
-
-<section class="filters" id="filters">
-  <input id="search" type="search" placeholder="Szukaj w tytułach i podsumowaniach…" aria-label="Szukaj">
-  <div class="filter-group" data-filter="obszar" data-label="Obszar"></div>
-  <div class="filter-group" data-filter="temat" data-label="Temat"></div>
-  <div class="filter-group" data-filter="radny" data-label="Radny"></div>
-  <div class="filter-group" data-filter="typ" data-label="Typ"></div>
-  <div class="filter-group" data-filter="status" data-label="Odpowiedź"></div>
-  <div class="filter-group" data-filter="rok" data-label="Rok"></div>
-  <button id="clear" class="btn-link" type="button">Wyczyść filtry</button>
-</section>
-
-<p class="results-info" id="count">…</p>
-<ol class="document-list" id="list"></ol>
-<script src="app.js"></script>
 </main>
-<footer class="footer">
-  <div class="container">
-    <p>Serwis nieoficjalny. Dokumenty pochodzą z <a href="https://bip.warszawa.pl/web/ursus/interpelacje-zapytania-szukaj" rel="noopener">BIP m.st. Warszawy</a> — przy każdym dokumencie jest link do oryginału.</p>
-    <p>Teksty uzyskano OCR-em ze skanów — mogą zawierać błędy. Podsumowania (jeśli są) generuje automatycznie model językowy i mają charakter pomocniczy. Dane odświeżane automatycznie.</p>
-  </div>
+
+<footer>
+  <div class="wrap">
+    <p>
+      Serwis nieoficjalny. Dokumenty pochodzą z
+      <a href="https://bip.warszawa.pl/web/ursus/interpelacje-zapytania-szukaj" target="_blank" rel="noopener">BIP m.st. Warszawy</a>
+      &mdash; przy każdym piśmie jest link do oryginału, który pozostaje wiążący.
+    </p>
+    <p>Teksty pism pochodzą z OCR skanów i mogą zawierać błędy. Podsumowania (jeśli są) generuje automatycznie model językowy i mają charakter pomocniczy.</p>
+<p>Ostatnia aktualizacja danych: 28 listopada 2026 &middot; wygenerowano automatycznie.</p>  </div>
 </footer>
+
 </body>
 </html>

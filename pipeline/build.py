@@ -6,13 +6,40 @@ from jinja2 import Environment, FileSystemLoader
 from . import config, kluby
 
 
-def _stats(documents: list) -> dict:
+_MONTHS = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca",
+           "sierpnia", "września", "października", "listopada", "grudnia"]
+
+
+def _polish_date(iso: str) -> str:
+    try:
+        year, month, day = (int(part) for part in (iso or "")[:10].split("-"))
+        return "%d %s %d" % (day, _MONTHS[month - 1], year)
+    except (ValueError, IndexError):
+        return iso or "—"
+
+
+def _place_label(point: dict) -> str:
+    """Adres "Giserska 12" liczymy jako ulicę "Giserska"; skrzyżowania i obiekty bez zmian."""
+    name = point.get("nazwa") or ""
+    if point.get("precyzja") in ("adres", "adres_przyblizony"):
+        return name.rsplit(" ", 1)[0] if " " in name else name
+    return name
+
+
+def _stats(documents: list, club_members: list) -> dict:
+    """Liczby do nagłówka i kafelków; radni tylko z listy członków klubu (config/radni.yml)."""
     answered = sum(1 for d in documents if d.get("status") == "udzielono")
-    by_radny = {}
+    by_radny = {name: 0 for name in club_members}
     for d in documents:
-        name = d.get("radny") or "?"
-        by_radny[name] = by_radny.get(name, 0) + 1
-    return {"total": len(documents), "answered": answered, "by_radny": by_radny}
+        for name in d.get("radni") or []:
+            for member in club_members:
+                if kluby.is_member(name, [member]):
+                    by_radny[member] += 1
+    years = sorted({(kluby.iso_date(d.get("data")) or "")[:4] for d in documents} - {""})
+    updated = max((d.get("updated") or d.get("created") or "") for d in documents) if documents else ""
+    return {"total": len(documents), "answered": answered, "pending": len(documents) - answered,
+            "share": round(100 * answered / len(documents)) if documents else 0,
+            "by_radny": by_radny, "years": years, "updated": _polish_date(updated)}
 
 
 def _env() -> Environment:
@@ -24,42 +51,50 @@ def _env() -> Environment:
     )
 
 
-def build_club_site(documents: list, radni: list, env: Environment) -> None:
-    """Dotychczasowa strona z wyszukiwarką - tylko dokumenty jednego klubu."""
+def build_club_site(documents: list, radni: list, env: Environment, club_members: list = None) -> None:
+    """Strona z wyszukiwarką - tylko dokumenty jednego klubu."""
     (config.SITE_DIR / "dokument").mkdir(parents=True, exist_ok=True)
     (config.SITE_DIR / "data").mkdir(exist_ok=True)
+    club_members = club_members or []
 
     index = []
     for d in documents:
+        authors = [m for m in club_members if any(kluby.is_member(n, [m]) for n in d.get("radni") or [])]
         index.append({
             "id": d["id"],
             "typ": d.get("typ"),
             "numer": d.get("numer"),
-            "data": d.get("data"),
-            "radny": d.get("radny"),
+            "data": kluby.iso_date(d.get("data")) or d.get("data"),
+            # filtr "Radny" zna tylko członków klubu; pismo grupy radnych ma etykietę zamiast nazwiska
+            "radni": authors,
+            "radny": ", ".join(authors) or d.get("radny") or kluby.GROUP_AUTHOR,
             "temat": d.get("temat"),
             "obszary": d.get("obszary", []),
             "tematy": d.get("tematy", []),
             "status": d.get("status"),
+            # ulice/obiekty z mapy (bez samych obszarów) - do statystyki "Najczęstsze miejsca"
+            "miejsca": sorted({_place_label(p) for p in d.get("lokalizacje") or []
+                               if p.get("precyzja") != "obszar"}),
             "pismo_url": "dokument/" + d["id"] + ".html",
             "podsumowanie": d.get("podsumowanie_pismo"),
         })
     with open(config.SITE_DIR / "data" / "index.json", "w", encoding="utf-8") as handle:
         json.dump(index, handle, ensure_ascii=False)
 
-    stats = _stats(documents)
+    stats = _stats(documents, club_members)
     (config.SITE_DIR / "index.html").write_text(
         env.get_template("index.html").render(radni=radni, stats=stats),
         encoding="utf-8",
     )
 
     template = env.get_template("document.html")
-    for d in documents:
+    for d, entry in zip(documents, index):
         (config.SITE_DIR / "dokument" / (d["id"] + ".html")).write_text(
-            template.render(document=d), encoding="utf-8",
+            template.render(document=d, autor=entry["radny"], data=_polish_date(entry["data"]),
+                            stats=stats, root="../"), encoding="utf-8",
         )
 
-    for name in ("app.js", "style.css"):
+    for name in ("app.js", "style.css", "fonts.css", "logo-bizu.png"):
         source = config.STATIC_DIR / name
         (config.SITE_DIR / name).write_bytes(source.read_bytes())
 
@@ -155,5 +190,6 @@ def build_site(documents: list, radni: list, clubs_cfg: dict = None, gaz_data=No
 
     site_club = clubs_cfg.get("klub_strony", "BiZU")
     club_docs = [d for d in documents if site_club in (d.get("kluby") or [])]
-    build_club_site(club_docs, radni, env)
+    club_docs.sort(key=lambda d: (kluby.iso_date(d.get("data")) or "", d.get("numer") or 0), reverse=True)
+    build_club_site(club_docs, radni, env, kluby.members(site_club, kluby.load_radni()))
     build_map(documents, clubs_cfg, gaz_data, env)

@@ -1,8 +1,8 @@
 # Do sprawdzenia (stan na 2026-11-28)
 
-Dokumentów: 833 · na mapie: 531 · bez miejsca: 298 · nierozpoznane: 4
+Dokumentów: 830 · na mapie: 531 · bez miejsca: 295 · nierozpoznane: 4
 
-Kluby: BiZU 360, KO 300, PiS 91, SOwU 79, inne 3
+Kluby: BiZU 360, KO 300, PiS 91, SOwU 79
 
 Poprawki wpisuj w `overrides.yml` (pole `lokalizacje`) albo dopisz miejsce do `config/miejsca.yml`.
 
@@ -19,18 +19,6 @@ Poprawki wpisuj w `overrides.yml` (pole `lokalizacje`) albo dopisz miejsce do `c
 - [interpelacja-249](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-interpelacja-nr-249) — ulica Połczyńska nie leży w Ursusie
 - [interpelacja-209](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-interpelacja-nr-209) — ulica Świerszcza nie leży w Ursusie
 - [interpelacja-99](https://bip.warszawa.pl/web/ursus/-/kacprzyk-dawid-interpelacja-nr-99) — ulica Świerszcza nie leży w Ursusie
-
-## Nie udało się pobrać strony pisma (ponowienie w następnym przebiegu)
-
-- [interpelacja-341](https://bip.warszawa.pl/web/ursus/-/cegielka-krzysztof-interpelacja-nr-341) — HTTP 404
-- [interpelacja-240](https://bip.warszawa.pl/web/ursus/-/cegielka-krzysztof-interpelacja-nr-240) — HTTP 404
-- [interpelacja-97](https://bip.warszawa.pl/web/ursus/-/kacprzyk-dawid-interpelacja-nr-97) — HTTP 404
-
-## Nierozpoznany klub (w radzie nie ma niezrzeszonych - błąd parsowania?)
-
-- [zapytanie-3](https://bip.warszawa.pl/web/ursus/-/pelka-piotr-zapytanie-nr-3) — brak radnego
-- [zapytanie-2](https://bip.warszawa.pl/web/ursus/-/chmielewski-adam-zapytanie-nr-2) — brak radnego
-- [zapytanie-1](https://bip.warszawa.pl/web/ursus/-/grylak-dariusz-zapytanie-nr-1) — brak radnego
 
 ## Bez miejsca (pismo nie wymienia ulicy ani obiektu - do przejrzenia)
 
@@ -329,6 +317,3 @@ Poprawki wpisuj w `overrides.yml` (pole `lokalizacje`) albo dopisz miejsce do `c
 - [interpelacja-17](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-interpelacja-nr-17) — zmiany zasady odpłatności za parkowanie na parkingu pod Urzędem Dzielnicy
 - [interpelacja-16](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-interpelacja-nr-16) — poszerzenia Eko parku o dawną Gierdziejewskiego
 - [interpelacja-7](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-interpelacja-nr-7) — syren alarmowych i systemu informacji o zagrożeniach w dzielnicy Ursus
-- [zapytanie-3](https://bip.warszawa.pl/web/ursus/-/pelka-piotr-zapytanie-nr-3) — 
-- [zapytanie-2](https://bip.warszawa.pl/web/ursus/-/chmielewski-adam-zapytanie-nr-2) — 
-- [zapytanie-1](https://bip.warszawa.pl/web/ursus/-/grylak-dariusz-zapytanie-nr-1) — 

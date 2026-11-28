@@ -45,6 +45,23 @@ def clubs_in_text(text: str, clubs_cfg: dict) -> list:
     return [code for _, code in sorted(found)]
 
 
+GROUP_AUTHOR = "Grupa radnych"
+
+
+def members(club: str, radni_cfg: list) -> list:
+    """Radni klubu z config/radni.yml w zapisie BIP ("Nazwisko Imię")."""
+    result = []
+    for radny in radni_cfg:
+        if any(period.get("klub") == club for period in radny.get("kluby", [])):
+            parts = radny.get("nazwa", "").split()
+            result.append(" ".join(parts[1:] + parts[:1]) if len(parts) > 1 else radny.get("nazwa", ""))
+    return result
+
+
+def is_member(name: str, club_members: list) -> bool:
+    return _name_key(name) in {_name_key(member) for member in club_members}
+
+
 def split_names(raw: str) -> list:
     if not raw:
         return []
@@ -84,6 +101,9 @@ def iso_date(raw: str):
 
 def assign(document: dict, clubs_cfg: dict, radni_cfg: list) -> None:
     """Ustawia document['radni'] (lista nazwisk) i document['kluby'] (lista kodow)."""
+    if not document.get("radny") and (document.get("slug") or "").startswith("grupa-radnych"):
+        # BIP nie podaje nazwisk przy pismach grupy radnych (są tylko w PDF-ie)
+        document["radny"] = GROUP_AUTHOR
     names = split_names(document.get("radny") or "")
     codes = clubs_in_text(document.get("klub") or "", clubs_cfg)
     if len(codes) < max(1, len(names)):

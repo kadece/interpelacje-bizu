@@ -17,6 +17,18 @@ def test_fallback_to_radni_and_multiple_authors():
     assert document["radni"] == ["Grylak Dariusz", "Daukszewicz Krzysztof"]
 
 
+def test_group_letter_gets_group_author_and_members_come_from_config():
+    document = {"slug": "grupa-radnych-interpelacja-nr-618", "radny": None,
+                "klub": 'Klub Radnych "Bezpieczny i Zielony Ursus"', "data": "2026-10-05"}
+    kluby.assign(document, kluby.load_clubs(), [])
+    assert document["radny"] == kluby.GROUP_AUTHOR
+    assert document["kluby"] == ["BiZU"]
+    radni_cfg = [{"nazwa": "Krzysztof Daukszewicz", "kluby": [{"klub": "BiZU"}]},
+                 {"nazwa": "Adam Chmielewski", "kluby": [{"klub": "SOwU"}]}]
+    assert kluby.members("BiZU", radni_cfg) == ["Daukszewicz Krzysztof"]
+    assert kluby.is_member("Krzysztof Daukszewicz", ["Daukszewicz Krzysztof"])
+
+
 def test_unknown_club_is_inne():
     document = {"radny": "Ktoś Nowy", "klub": "", "data": "2025-01-01"}
     kluby.assign(document, kluby.load_clubs(), kluby.load_radni())

@@ -47,6 +47,7 @@ BORDER_TOLERANCE_M = 400
 CROSSING_TOLERANCE_M = 1000
 # Obszar MSI dla skrzyżowań, których nie da się przypisać z położenia (leżą za granicą,
 # a Gierdziejewskiego przy granicy jest jednocześnie granicą Gołąbek i Szamot).
+MSI_HINT_M = 150   # punkt tak blisko granicy obszaru wymienionego w piśmie trafia do niego
 MSI_CROSSINGS = [
     {"ulice": ["Gierdziejewskiego", "Połczyńska"], "msi": "Gołąbki"},
 ]

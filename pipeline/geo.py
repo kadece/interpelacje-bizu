@@ -205,10 +205,19 @@ class Gazetteer:
 
     # ---- obszary MSI
 
-    def msi_at(self, xy):
-        """Obszar MSI, w którym leży punkt; tuż za granicą Ursusa - najbliższy."""
+    def msi_at(self, xy, hints=()):
+        """Obszar MSI, w którym leży punkt; tuż za granicą Ursusa - najbliższy.
+
+        hints - obszary wskazane w tekście/nazwie miejsca: punkt leżący przy granicy
+        obszarów (np. stacja na torach między Czechowicami a Niedźwiadkiem) trafia
+        do wskazanego obszaru, jeśli ten jest nie dalej niż config.MSI_HINT_M.
+        """
         if not self.msi:
             return None
+        for name, rings in self.msi:
+            if name in hints and min(_dist_point_segment(xy[0], xy[1], r[i][0], r[i][1], r[i + 1][0], r[i + 1][1])
+                                     for r in rings for i in range(len(r) - 1)) <= config.MSI_HINT_M:
+                return name
         for name, rings in self.msi:
             if _point_in_rings(xy[0], xy[1], rings):
                 return name
@@ -251,10 +260,20 @@ class Gazetteer:
                 return msi_name
         return None
 
-    def msi_for_points(self, points: list) -> list:
+    def msi_names_in(self, text: str) -> list:
+        """Obszary MSI wymienione w tekście ("stacja Warszawa Ursus Niedźwiadek" -> Niedźwiadek)."""
+        plain = " %s " % normalize(text)
+        return [name for name, _ in self.msi if " %s" % normalize(name)[:-2] in plain]
+
+    def msi_for_points(self, points: list, hints=()) -> list:
         found = []
+        # gdy pismo wskazuje konkretne miejsce (obiekt, adres, skrzyżowanie), obszar wynika
+        # z niego; sama ulica ("od strony ul. X") nie dokłada obszarów, przez które biegnie
+        precise = any(p.get("precyzja") not in ("ulica", "obszar") for p in points)
         for point in points:
             names = []
+            if point.get("precyzja") == "ulica" and precise:
+                continue
             if point.get("precyzja") == "ulica":
                 key = self.match_street(point.get("nazwa") or "")
                 names = self.msi_for_street(key) if key else []
@@ -263,7 +282,8 @@ class Gazetteer:
             elif point.get("precyzja") == "skrzyzowanie":
                 names = [self.msi_for_crossing(point.get("nazwa") or "")]
             if not any(names):
-                names = [self.msi_at(to_xy(point["lon"], point["lat"]))]
+                point_hints = list(hints) + self.msi_names_in(point.get("nazwa") or "")
+                names = [self.msi_at(to_xy(point["lon"], point["lat"]), point_hints)]
             found.extend(name for name in names if name and name not in found)
         order = {name: index for index, name in enumerate(config.MSI_ORDER)}
         return sorted(found, key=lambda name: order.get(name, 99))
@@ -616,6 +636,10 @@ def _objects_dictionary(text: str, gaz: Gazetteer) -> list:
     for name in found:
         if name and name not in unique:
             unique.append(name)
+    # "Warszawa Ursus" w "stacji Warszawa Ursus Niedźwiadek" to część dłuższej nazwy, nie osobne miejsce
+    keys = {name: " %s " % normalize(name) for name in unique}
+    unique = [name for name in unique
+              if not any(other != name and keys[name] in keys[other] for other in unique)]
     return [{"rodzaj": "obiekt", "nazwa": name} for name in unique[:3]]
 
 
@@ -709,7 +733,7 @@ def text_hash(document: dict) -> str:
 def locate(document: dict, gaz: Gazetteer, *, use_llm: bool) -> None:
     """Uzupełnia lok_wzmianki (raz) i lokalizacje (za każdym razem)."""
     if document.get("lokalizacja_status") == "reczna":
-        document["msi"] = gaz.msi_for_points(document.get("lokalizacje") or [])
+        document["msi"] = gaz.msi_for_points(document.get("lokalizacje") or [], document.get("obszary_tekst") or ())
         document["obszary"] = document["msi"] or list(document.get("obszary_tekst") or [])
         return
     current = text_hash(document)
@@ -743,6 +767,6 @@ def locate(document: dict, gaz: Gazetteer, *, use_llm: bool) -> None:
     else:
         document["lokalizacja_status"] = "brak"
     document["lok_gazetteer"] = gaz.version
-    document["msi"] = gaz.msi_for_points(document["lokalizacje"])
+    document["msi"] = gaz.msi_for_points(document["lokalizacje"], document.get("obszary_tekst") or ())
     # obszar do filtrów: z położenia punktów; bez punktów - nazwa obszaru wprost z treści
     document["obszary"] = document["msi"] or list(document.get("obszary_tekst") or [])

@@ -174,6 +174,29 @@ def test_dictionary_finds_numbered_school_and_named_objects():
     assert locate(gaz, "boiska przy Szkole Podstawowej nr 21")["lokalizacja_status"] == "brak"
 
 
+def test_shorter_object_name_inside_longer_is_not_a_second_place():
+    gaz = geo.Gazetteer(_fake(obiekty=[
+        {"nazwa": "Warszawa Ursus", "rodzaj": "railway=halt", "lat": 52.196, "lon": 20.905},
+        {"nazwa": "Warszawa Ursus Niedźwiadek", "rodzaj": "railway=halt", "lat": 52.191, "lon": 20.87},
+    ]))
+    doc = locate(gaz, "przejścia przy wejściu na teren stacji PKP Warszawa Ursus Niedźwiadek "
+                      "od strony ulicy Brodatego")
+    names = [p["nazwa"] for p in doc["lokalizacje"]]
+    assert "Warszawa Ursus Niedźwiadek" in names and "Warszawa Ursus" not in names
+    # obszar z punktu stacji (zachodnie Gołąbki), a nie ze wszystkich obszarów ulicy Brodatego
+    assert doc["msi"] == ["Gołąbki"]
+
+
+def test_point_on_area_border_goes_to_area_named_in_text(gaz):
+    # granica sztucznych obszarów na lon 20.89; punkt 30 m po stronie wschodnich "Skoroszy"
+    point = {"nazwa": "Przystanek Gołąbki", "lat": 52.19, "lon": 20.8904, "precyzja": "obiekt"}
+    assert gaz.msi_for_points([dict(point, nazwa="Przystanek X")]) == ["Skorosze"]
+    assert gaz.msi_for_points([point]) == ["Gołąbki"]                     # nazwa miejsca
+    assert gaz.msi_for_points([dict(point, nazwa="X")], ["Gołąbki"]) == ["Gołąbki"]  # obszar z tekstu
+    far = dict(point, lon=20.91)                                            # ok. 1,4 km od granicy
+    assert gaz.msi_for_points([far]) == ["Skorosze"]
+
+
 def test_dictionary_mentions_refresh_after_dictionary_change(gaz):
     document = locate(gaz, "parkingu przed Domem Kultury Portiernia")
     assert document["lokalizacja_status"] == "brak"

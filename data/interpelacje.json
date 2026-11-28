@@ -1113,7 +1113,7 @@
   "numer": 629,
   "data": "2026-10-14",
   "temat": "naprawy piłkochwytu na boisku szkolnym w Szkole Podstawowej nr 11",
-  "radny": null,
+  "radny": "Grupa radnych",
   "klub": "Stowarzyszenie Obywatelskie w Ursusie",
   "kadencja": "2024-2029",
   "status": "udzielono",
@@ -1126,7 +1126,9 @@
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-629",
   "pierwsze_pobranie": "2026-11-28",
   "created": "2026-11-28",
-  "radni": [],
+  "radni": [
+   "Grupa radnych"
+  ],
   "kluby": [
    "SOwU"
   ],
@@ -1169,7 +1171,7 @@
   "numer": 628,
   "data": "2026-10-14",
   "temat": "wymiany nawierzchni na boisku do koszykówki przy Szkole Podstawowej nr 11",
-  "radny": null,
+  "radny": "Grupa radnych",
   "klub": "Stowarzyszenie Obywatelskie w Ursusie",
   "kadencja": "2024-2029",
   "status": "udzielono",
@@ -1182,7 +1184,9 @@
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-628",
   "pierwsze_pobranie": "2026-11-28",
   "created": "2026-11-28",
-  "radni": [],
+  "radni": [
+   "Grupa radnych"
+  ],
   "kluby": [
    "SOwU"
   ],
@@ -2254,7 +2258,7 @@
   "numer": 618,
   "data": "2026-10-05",
   "temat": "podjęcia działań w celu wykupu działki pod Park Centralny na Skoroszach",
-  "radny": null,
+  "radny": "Grupa radnych",
   "klub": "Klub Radnych \"Bezpieczny i Zielony Ursus\"",
   "kadencja": "2024-2029",
   "status": "nie udzielono",
@@ -2267,7 +2271,9 @@
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-618",
   "pierwsze_pobranie": "2026-11-28",
   "created": "2026-11-28",
-  "radni": [],
+  "radni": [
+   "Grupa radnych"
+  ],
   "kluby": [
    "BiZU"
   ],
@@ -3360,7 +3366,7 @@
   "numer": 610,
   "data": "2026-09-10",
   "temat": "naprawy nawierzchni boiska piłkarskiego przy placu zabaw Hasanki",
-  "radny": null,
+  "radny": "Grupa radnych",
   "klub": "Stowarzyszenie Obywatelskie w Ursusie",
   "kadencja": "2024-2029",
   "status": "udzielono",
@@ -3373,7 +3379,9 @@
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-610",
   "pierwsze_pobranie": "2026-11-28",
   "created": "2026-11-28",
-  "radni": [],
+  "radni": [
+   "Grupa radnych"
+  ],
   "kluby": [
    "SOwU"
   ],
@@ -3398,7 +3406,7 @@
   "numer": 609,
   "data": "2026-09-10",
   "temat": "przedstawienia Radnym projektu przebudowy ulicy Warszawskiej i ulicy Jagiełły",
-  "radny": null,
+  "radny": "Grupa radnych",
   "klub": "Stowarzyszenie Obywatelskie w Ursusie",
   "kadencja": "2024-2029",
   "status": "nie udzielono",
@@ -3411,7 +3419,9 @@
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-609",
   "pierwsze_pobranie": "2026-11-28",
   "created": "2026-11-28",
-  "radni": [],
+  "radni": [
+   "Grupa radnych"
+  ],
   "kluby": [
    "SOwU"
   ],
@@ -5421,7 +5431,6 @@
   ],
   "tematy_zrodlo": "slownik",
   "obszary": [
-   "Gołąbki",
    "Niedźwiadek"
   ],
   "lok_wzmianki": [
@@ -5456,7 +5465,6 @@
   "lokalizacja_status": "ok",
   "lok_gazetteer": "2026-11-28",
   "msi": [
-   "Gołąbki",
    "Niedźwiadek"
   ]
  },
@@ -10350,7 +10358,7 @@
   "numer": 568,
   "data": "2026-05-28",
   "temat": "określenia zakresu działań i kosztów wykonania inwestycji polegającej na połączeniu zjazdu z wiaduktu w ciągu POW w ulicę Piastowską, z ulicą Regulską, poprzez połączenie z ulicą Bieńczaka",
-  "radny": null,
+  "radny": "Grupa radnych",
   "klub": "Stowarzyszenie Obywatelskie w Ursusie",
   "kadencja": "2024-2029",
   "status": "udzielono",
@@ -10363,7 +10371,9 @@
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-568",
   "pierwsze_pobranie": "2026-11-28",
   "created": "2026-11-28",
-  "radni": [],
+  "radni": [
+   "Grupa radnych"
+  ],
   "kluby": [
    "SOwU"
   ],
@@ -12883,7 +12893,7 @@
   "numer": 539,
   "data": "2026-04-23",
   "temat": "przedstawienia Radnym projektu przebudowy ulicy Warszawskiej i ulicy Jagiełły",
-  "radny": null,
+  "radny": "Grupa radnych",
   "klub": "Stowarzyszenie Obywatelskie w Ursusie",
   "kadencja": "2024-2029",
   "status": "udzielono",
@@ -12896,7 +12906,9 @@
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-539",
   "pierwsze_pobranie": "2026-11-28",
   "created": "2026-11-28",
-  "radni": [],
+  "radni": [
+   "Grupa radnych"
+  ],
   "kluby": [
    "SOwU"
   ],
@@ -17509,7 +17521,7 @@
   "numer": 476,
   "data": "2025-10-31",
   "temat": "skomunikowania stacji metra Warszawa Karolin z Dzielnicą Ursus",
-  "radny": null,
+  "radny": "Grupa radnych",
   "klub": "Stowarzyszenie Obywatelskie w Ursusie",
   "kadencja": "2024-2029",
   "status": "udzielono",
@@ -17522,7 +17534,9 @@
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-476",
   "pierwsze_pobranie": "2026-11-28",
   "created": "2026-11-28",
-  "radni": [],
+  "radni": [
+   "Grupa radnych"
+  ],
   "kluby": [
    "SOwU"
   ],
@@ -18286,7 +18300,7 @@
   "numer": 464,
   "data": "2025-09-22",
   "temat": "uruchomienia nocnej linii autobusowej przez osiedla Gołąbki i Szamoty w Ursusie",
-  "radny": null,
+  "radny": "Grupa radnych",
   "klub": "Koalicja Obywatelska",
   "kadencja": "2024-2029",
   "status": "udzielono",
@@ -18299,7 +18313,9 @@
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-464",
   "pierwsze_pobranie": "2026-11-28",
   "created": "2026-11-28",
-  "radni": [],
+  "radni": [
+   "Grupa radnych"
+  ],
   "kluby": [
    "KO"
   ],
@@ -21925,7 +21941,7 @@
   "numer": 401,
   "data": "2025-06-24",
   "temat": "budowy przedszkola w dzielnicy Ursus na terenie osiedla Szamoty",
-  "radny": null,
+  "radny": "Grupa radnych",
   "klub": "Stowarzyszenie Obywatelskie w Ursusie",
   "kadencja": "2024-2029",
   "status": "udzielono",
@@ -21938,7 +21954,9 @@
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-401",
   "pierwsze_pobranie": "2026-11-28",
   "created": "2026-11-28",
-  "radni": [],
+  "radni": [
+   "Grupa radnych"
+  ],
   "kluby": [
    "SOwU"
   ],
@@ -22992,7 +23010,7 @@
   "numer": 383,
   "data": "2025-05-26",
   "temat": "rozbudowy infrastruktury rowerowej oraz poprawy bezpieczeństwa rowerzystów w Dzielnicy Ursus na drogach leżących w gestii Urzędy Dzielnicy jak i drogach powiatowych",
-  "radny": null,
+  "radny": "Grupa radnych",
   "klub": "Stowarzyszenie Obywatelskie w Ursusie",
   "kadencja": "2024-2029",
   "status": "udzielono",
@@ -23005,7 +23023,9 @@
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-383",
   "pierwsze_pobranie": "2026-11-28",
   "created": "2026-11-28",
-  "radni": [],
+  "radni": [
+   "Grupa radnych"
+  ],
   "kluby": [
    "SOwU"
   ],
@@ -23526,7 +23546,7 @@
   "numer": 375,
   "data": "2025-05-05",
   "temat": "wykonania wygrodzeń zabezpieczających na ul. E. Habicha",
-  "radny": null,
+  "radny": "Grupa radnych",
   "klub": "Stowarzyszenie Obywatelskie w Ursusie",
   "kadencja": "2024-2029",
   "status": "udzielono",
@@ -23539,7 +23559,9 @@
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-375",
   "pierwsze_pobranie": "2026-11-28",
   "created": "2026-11-28",
-  "radni": [],
+  "radni": [
+   "Grupa radnych"
+  ],
   "kluby": [
    "SOwU"
   ],
@@ -23825,7 +23847,7 @@
   "numer": 369,
   "data": "2025-04-10",
   "temat": "rewitalizacji ulicy Bohaterów Warszawy i placu Tysiąclecia",
-  "radny": null,
+  "radny": "Grupa radnych",
   "klub": "Prawo I Sprawiedliwość",
   "kadencja": "2024-2029",
   "status": "udzielono",
@@ -23838,7 +23860,9 @@
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-369",
   "pierwsze_pobranie": "2026-11-28",
   "created": "2026-11-28",
-  "radni": [],
+  "radni": [
+   "Grupa radnych"
+  ],
   "kluby": [
    "PiS"
   ],
@@ -23890,7 +23914,7 @@
   "numer": 368,
   "data": "2025-04-09",
   "temat": "budowy linii tramwajowej do Ursusa",
-  "radny": null,
+  "radny": "Grupa radnych",
   "klub": "Stowarzyszenie Obywatelskie w Ursusie",
   "kadencja": "2024-2029",
   "status": "udzielono",
@@ -23903,7 +23927,9 @@
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-368",
   "pierwsze_pobranie": "2026-11-28",
   "created": "2026-11-28",
-  "radni": [],
+  "radni": [
+   "Grupa radnych"
+  ],
   "kluby": [
    "SOwU"
   ],
@@ -23927,7 +23953,7 @@
   "numer": 367,
   "data": "2025-04-09",
   "temat": "rozważenia budowy ścieżki rowerowej wzdłuż ul. Henryka Brodatego",
-  "radny": null,
+  "radny": "Grupa radnych",
   "klub": "Stowarzyszenie Obywatelskie w Ursusie",
   "kadencja": "2024-2029",
   "status": "udzielono",
@@ -23940,7 +23966,9 @@
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-367",
   "pierwsze_pobranie": "2026-11-28",
   "created": "2026-11-28",
-  "radni": [],
+  "radni": [
+   "Grupa radnych"
+  ],
   "kluby": [
    "SOwU"
   ],
@@ -23981,7 +24009,7 @@
   "numer": 366,
   "data": "2025-04-09",
   "temat": "konieczności poprawy estetyki budynku przepompowni znajdującego się przy przystanku PKP Warszawa Ursus, od strony ul. Traktorzystów",
-  "radny": null,
+  "radny": "Grupa radnych",
   "klub": "Stowarzyszenie Obywatelskie w Ursusie",
   "kadencja": "2024-2029",
   "status": "udzielono",
@@ -23994,7 +24022,9 @@
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-366",
   "pierwsze_pobranie": "2026-11-28",
   "created": "2026-11-28",
-  "radni": [],
+  "radni": [
+   "Grupa radnych"
+  ],
   "kluby": [
    "SOwU"
   ],
@@ -24004,7 +24034,6 @@
   ],
   "tematy_zrodlo": "slownik",
   "obszary": [
-   "Szamoty",
    "Skorosze"
   ],
   "lok_wzmianki": [
@@ -24039,7 +24068,6 @@
   "lokalizacja_status": "ok",
   "lok_gazetteer": "2026-11-28",
   "msi": [
-   "Szamoty",
    "Skorosze"
   ]
  },
@@ -26243,7 +26271,7 @@
   "numer": 322,
   "data": "2025-02-17",
   "temat": "aktualnych informacji dotyczących możliwości przedłużenia II linii metra od stacji \"Karolin\" do Ursusa",
-  "radny": null,
+  "radny": "Grupa radnych",
   "klub": "Stowarzyszenie Obywatelskie w Ursusie",
   "kadencja": "2024-2029",
   "status": "udzielono",
@@ -26256,7 +26284,9 @@
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-322",
   "pierwsze_pobranie": "2026-11-28",
   "created": "2026-11-28",
-  "radni": [],
+  "radni": [
+   "Grupa radnych"
+  ],
   "kluby": [
    "SOwU"
   ],
@@ -28040,8 +28070,7 @@
   ],
   "tematy_zrodlo": "slownik",
   "obszary": [
-   "Czechowice",
-   "Skorosze"
+   "Czechowice"
   ],
   "lok_wzmianki": [
    {
@@ -28075,8 +28104,7 @@
   "lokalizacja_status": "ok",
   "lok_gazetteer": "2026-11-28",
   "msi": [
-   "Czechowice",
-   "Skorosze"
+   "Czechowice"
   ]
  },
  {
@@ -29766,7 +29794,6 @@
   ],
   "tematy_zrodlo": "slownik",
   "obszary": [
-   "Gołąbki",
    "Niedźwiadek"
   ],
   "lok_wzmianki": [
@@ -29801,7 +29828,6 @@
   "lokalizacja_status": "ok",
   "lok_gazetteer": "2026-11-28",
   "msi": [
-   "Gołąbki",
    "Niedźwiadek"
   ]
  },
@@ -34747,9 +34773,7 @@
   ],
   "tematy_zrodlo": "slownik",
   "obszary": [
-   "Niedźwiadek",
-   "Czechowice",
-   "Skorosze"
+   "Niedźwiadek"
   ],
   "lok_wzmianki": [
    {
@@ -34759,10 +34783,6 @@
    {
     "rodzaj": "obiekt",
     "nazwa": "Warszawa Ursus Niedźwiadek"
-   },
-   {
-    "rodzaj": "obiekt",
-    "nazwa": "Warszawa Ursus"
    }
   ],
   "lok_wzmianki_zrodlo": "slownik",
@@ -34781,22 +34801,13 @@
     "lon": 20.870017,
     "precyzja": "obiekt",
     "zrodlo": "slownik"
-   },
-   {
-    "nazwa": "Warszawa Ursus",
-    "lat": 52.196401,
-    "lon": 20.885251,
-    "precyzja": "obiekt",
-    "zrodlo": "slownik"
    }
   ],
   "lokalizacja_problemy": [],
   "lokalizacja_status": "ok",
   "lok_gazetteer": "2026-11-28",
   "msi": [
-   "Niedźwiadek",
-   "Czechowice",
-   "Skorosze"
+   "Niedźwiadek"
   ]
  },
  {
@@ -35734,8 +35745,7 @@
   ],
   "tematy_zrodlo": "slownik",
   "obszary": [
-   "Gołąbki",
-   "Szamoty"
+   "Gołąbki"
   ],
   "lok_wzmianki": [
    {
@@ -35770,8 +35780,7 @@
   "lokalizacja_status": "ok",
   "lok_gazetteer": "2026-11-28",
   "msi": [
-   "Gołąbki",
-   "Szamoty"
+   "Gołąbki"
   ]
  },
  {
@@ -39597,7 +39606,6 @@
   ],
   "tematy_zrodlo": "slownik",
   "obszary": [
-   "Gołąbki",
    "Niedźwiadek"
   ],
   "lok_wzmianki": [
@@ -39632,7 +39640,6 @@
   "lokalizacja_status": "ok",
   "lok_gazetteer": "2026-11-28",
   "msi": [
-   "Gołąbki",
    "Niedźwiadek"
   ]
  },
@@ -43092,76 +43099,6 @@
   ]
  },
  {
-  "typ": null,
-  "numer": null,
-  "data": null,
-  "temat": null,
-  "radny": null,
-  "klub": null,
-  "kadencja": null,
-  "status": "",
-  "pdf_pismo_url": null,
-  "pdf_pismo_nazwa": null,
-  "pdf_odpowiedz_url": null,
-  "pdf_odpowiedz_nazwa": null,
-  "id": "zapytanie-3",
-  "slug": "pelka-piotr-zapytanie-nr-3",
-  "url_bip": "https://bip.warszawa.pl/web/ursus/-/pelka-piotr-zapytanie-nr-3",
-  "pierwsze_pobranie": "2026-11-28",
-  "created": "2026-11-28",
-  "radni": [],
-  "kluby": [
-   "inne"
-  ],
-  "obszary_tekst": [],
-  "tematy": [],
-  "tematy_zrodlo": "slownik",
-  "obszary": [],
-  "lok_wzmianki": [],
-  "lok_wzmianki_zrodlo": "slownik",
-  "lok_hash": "adc83b19e793",
-  "lokalizacje": [],
-  "lokalizacja_problemy": [],
-  "lokalizacja_status": "brak",
-  "lok_gazetteer": "2026-11-28",
-  "msi": []
- },
- {
-  "typ": null,
-  "numer": null,
-  "data": null,
-  "temat": null,
-  "radny": null,
-  "klub": null,
-  "kadencja": null,
-  "status": "",
-  "pdf_pismo_url": null,
-  "pdf_pismo_nazwa": null,
-  "pdf_odpowiedz_url": null,
-  "pdf_odpowiedz_nazwa": null,
-  "id": "zapytanie-2",
-  "slug": "chmielewski-adam-zapytanie-nr-2",
-  "url_bip": "https://bip.warszawa.pl/web/ursus/-/chmielewski-adam-zapytanie-nr-2",
-  "pierwsze_pobranie": "2026-11-28",
-  "created": "2026-11-28",
-  "radni": [],
-  "kluby": [
-   "inne"
-  ],
-  "obszary_tekst": [],
-  "tematy": [],
-  "tematy_zrodlo": "slownik",
-  "obszary": [],
-  "lok_wzmianki": [],
-  "lok_wzmianki_zrodlo": "slownik",
-  "lok_hash": "adc83b19e793",
-  "lokalizacje": [],
-  "lokalizacja_problemy": [],
-  "lokalizacja_status": "brak",
-  "lok_gazetteer": "2026-11-28",
-  "msi": []
- },
- {
   "typ": "zapytanie",
   "numer": 101,
   "data": "- Brak danych",
@@ -43217,40 +43154,5 @@
   "msi": [
    "Gołąbki"
   ]
- },
- {
-  "typ": null,
-  "numer": null,
-  "data": null,
-  "temat": null,
-  "radny": null,
-  "klub": null,
-  "kadencja": null,
-  "status": "",
-  "pdf_pismo_url": null,
-  "pdf_pismo_nazwa": null,
-  "pdf_odpowiedz_url": null,
-  "pdf_odpowiedz_nazwa": null,
-  "id": "zapytanie-1",
-  "slug": "grylak-dariusz-zapytanie-nr-1",
-  "url_bip": "https://bip.warszawa.pl/web/ursus/-/grylak-dariusz-zapytanie-nr-1",
-  "pierwsze_pobranie": "2026-11-28",
-  "created": "2026-11-28",
-  "radni": [],
-  "kluby": [
-   "inne"
-  ],
-  "obszary_tekst": [],
-  "tematy": [],
-  "tematy_zrodlo": "slownik",
-  "obszary": [],
-  "lok_wzmianki": [],
-  "lok_wzmianki_zrodlo": "slownik",
-  "lok_hash": "adc83b19e793",
-  "lokalizacje": [],
-  "lokalizacja_problemy": [],
-  "lokalizacja_status": "brak",
-  "lok_gazetteer": "2026-11-28",
-  "msi": []
  }
 ]

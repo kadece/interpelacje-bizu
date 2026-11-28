@@ -198,7 +198,8 @@ def _main() -> None:
             print("%10d  %s" % (category_id, label))
         return
 
-    catalog = {d["id"]: d for d in load_documents()}
+    # bez numeru i tematu = BIP zamiast strony pisma oddał listę wyszukiwania (zapytania 1-3)
+    catalog = {d["id"]: d for d in load_documents() if d.get("numer") is not None or d.get("temat")}
     radni = load_radni()
     clubs_cfg = kluby.load_clubs()
     radni_cfg = kluby.load_radni()
@@ -247,6 +248,10 @@ def _main() -> None:
             print("! %s: %s" % (entry["id"], failed[-1][1]))
             continue
         fields = parse.parse_detail(html, entry["url_bip"])
+        if fields.get("numer") is None and not fields.get("temat"):
+            failed.append((entry, "BIP zwrócił listę wyszukiwania zamiast strony pisma"))
+            print("! %s: %s" % (entry["id"], failed[-1][1]))
+            continue
         fields["id"] = entry["id"]
         fields["slug"] = entry["slug"]
         fields.setdefault("url_bip", entry["url_bip"])
