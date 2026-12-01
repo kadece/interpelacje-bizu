@@ -1,6 +1,6 @@
 # Do sprawdzenia (stan na 2026-12-01)
 
-Dokumentów: 830 · na mapie: 533 · bez miejsca: 291 · nierozpoznane: 6
+Dokumentów: 830 · na mapie: 564 · bez miejsca: 254 · nierozpoznane: 12
 
 Kluby: BiZU 360, KO 300, PiS 91, SOwU 79
 
@@ -10,6 +10,12 @@ Poprawki wpisuj w `overrides.yml` (pole `lokalizacje`) albo dopisz miejsce do `c
 
 - [zapytanie-228](https://bip.warszawa.pl/web/ursus/-/chmielewski-adam-zapytanie-nr-228) — połączenie komunikacji miejskiej do stacji metra Karolin — pominięty adres (nagłówek/urząd): Plac Czerwca 1976 roku 1
 - [zapytanie-224](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-224) — otwarcia połączenia ul. Prystora z Alejami Jerozolimskimi — brak skrzyżowania Aleksandra Prystora / Aleje Jerozolimskie
+- [zapytanie-200](https://bip.warszawa.pl/web/ursus/-/markowski-kazimierz-zapytanie-nr-200) — połączenia ul. Aleksandra Prystora z Alejami Jerozolimskimi — brak skrzyżowania Aleksandra Prystora / Aleje Jerozolimskie
+- [interpelacja-610](https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-610) — naprawy nawierzchni boiska piłkarskiego przy placu zabaw Hasanki — nieznany obiekt: plac zabaw Hasanki
+- [zapytanie-176](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-176) — komunikacja z cmentarzem w Jawczycach — nieznany obiekt: Cmentarz w Jawczycach
+- [zapytanie-161](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-161) — budynku przy Pl. Czerwca 1976 r. — pominięty adres (nagłówek/urząd): Plac Czerwca 1976 roku 1
+- [interpelacja-587](https://bip.warszawa.pl/web/ursus/-/laczykowska-magdalena-interpelacja-nr-587) — naruszenia standardów obsługi kandydata podczas rekrutacji uzupełniającej do LXX Liceum Ogólnokształcącego im. Aleksandr — nieznany obiekt: LXX Liceum Ogólnokształcące im. Aleksandra Kamińskiego w Warszawie
+- [interpelacja-585](https://bip.warszawa.pl/web/ursus/-/sowinska-karolina-interpelacja-nr-585) — pielęgnacji drzew z terenu nowego domu kultury — nieznany obiekt: nowy dom kultury
 - [interpelacja-573](https://bip.warszawa.pl/web/ursus/-/kurzynska-magdalena-interpelacja-nr-573) — ponownej analizy możliwości zastosowania zielonych strzałek na skrzyżowaniu ulic Połczyńskiej i Lazurowej — ulica Połczyńska nie leży w Ursusie
 - [interpelacja-521](https://bip.warszawa.pl/web/ursus/-/kurzynska-magdalena-interpelacja-nr-521) — analizy organizacji ruchu na skrzyżowaniu ul. Połczyńskiej i ul. Nowolazurowej — ulica Połczyńska nie leży w Ursusie
 - [interpelacja-348](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-interpelacja-nr-348) — zmiany oznakowania poziomego na skrzyżowaniu Spisaka i Al. Jerozolimskich — brak skrzyżowania Michała Spisaka / Aleje Jerozolimskie
@@ -22,10 +28,36 @@ Poprawki wpisuj w `overrides.yml` (pole `lokalizacje`) albo dopisz miejsce do `c
 - [interpelacja-634](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-interpelacja-nr-634) — nieznany obiekt: Eko Park
 - [interpelacja-629](https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-629) — nieznany obiekt: Przedszkole Niezapominajka
 - [interpelacja-628](https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-628) — nieznany obiekt: boisko do koszykówki
+- [zapytanie-212](https://bip.warszawa.pl/web/ursus/-/kurzynska-magdalena-zapytanie-nr-212) — nieznany obiekt: Kanał Konotopa
+- [zapytanie-209](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-209) — brak skrzyżowania Edwarda Habicha / Herbu Oksza
+- [interpelacja-616](https://bip.warszawa.pl/web/ursus/-/laczykowska-magdalena-interpelacja-nr-616) — nieznany obszar: teren działki ewidencyjnej nr 1/8 z obrębu 2-11-16
+- [zapytanie-198](https://bip.warszawa.pl/web/ursus/-/kurzynska-magdalena-zapytanie-nr-198) — nieznany obiekt: Kanał Konotopa
+- [interpelacja-608](https://bip.warszawa.pl/web/ursus/-/smereczynski-pawel-interpelacja-nr-608) — nieznana ulica (spoza Ursusa?): Ziemniaka
+- [zapytanie-186](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-186) — nieznana ulica (spoza Ursusa?): Lubaszka
+- [zapytanie-169](https://bip.warszawa.pl/web/ursus/-/kurzynska-magdalena-zapytanie-nr-169) — nieznana ulica (spoza Ursusa?): Zielona Gęś
+- [zapytanie-158](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-158) — nieznany obiekt: Centrum Lokalne "Hasanka"
+- [zapytanie-157](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-157) — brak skrzyżowania Herbu Oksza / Habicha
+- [zapytanie-154](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-154) — nieznany obszar: Plac Tysiąclecia
+- [zapytanie-147](https://bip.warszawa.pl/web/ursus/-/pelka-piotr-zapytanie-nr-147) — brak skrzyżowania Orłów Piastowskich / Posag 7 Panien
+- [zapytanie-144](https://bip.warszawa.pl/web/ursus/-/bakowski-karol-zapytanie-nr-144) — nieznany obszar: osiedle
+- [zapytanie-136](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-136) — brak skrzyżowania Edwarda Habicha / Taylora
+- [interpelacja-581](https://bip.warszawa.pl/web/ursus/-/pelka-piotr-interpelacja-nr-581) — nieznana ulica (spoza Ursusa?): Giełarska; nieznana ulica (spoza Ursusa?): Teylora
+- [interpelacja-580](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-interpelacja-nr-580) — nieznany obiekt: Dworzec Zachodni
+- [zapytanie-129](https://bip.warszawa.pl/web/ursus/-/kurzynska-magdalena-zapytanie-nr-129) — nieznany obiekt: Stacja kolejowa Ursus Północny
+- [zapytanie-125](https://bip.warszawa.pl/web/ursus/-/krasniewicz-dariusz-zapytanie-nr-125) — nieznany obiekt: Przedszkole Niezapominajka; nieznana ulica (spoza Ursusa?): Szkolna
 - [interpelacja-429](https://bip.warszawa.pl/web/ursus/-/sowinska-karolina-interpelacja-nr-429) — brak skrzyżowania Traktorzystów / Świerszcza
 - [interpelacja-249](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-interpelacja-nr-249) — ulica Połczyńska nie leży w Ursusie
 - [interpelacja-209](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-interpelacja-nr-209) — ulica Świerszcza nie leży w Ursusie
 - [interpelacja-99](https://bip.warszawa.pl/web/ursus/-/kacprzyk-dawid-interpelacja-nr-99) — ulica Świerszcza nie leży w Ursusie
+
+## Nie udało się pobrać strony pisma (ponowienie w następnym przebiegu)
+
+- [interpelacja-341](https://bip.warszawa.pl/web/ursus/-/cegielka-krzysztof-interpelacja-nr-341) — HTTP 404
+- [interpelacja-240](https://bip.warszawa.pl/web/ursus/-/cegielka-krzysztof-interpelacja-nr-240) — HTTP 404
+- [zapytanie-3](https://bip.warszawa.pl/web/ursus/-/pelka-piotr-zapytanie-nr-3) — BIP zwrócił listę wyszukiwania zamiast strony pisma
+- [interpelacja-97](https://bip.warszawa.pl/web/ursus/-/kacprzyk-dawid-interpelacja-nr-97) — HTTP 404
+- [zapytanie-2](https://bip.warszawa.pl/web/ursus/-/chmielewski-adam-zapytanie-nr-2) — BIP zwrócił listę wyszukiwania zamiast strony pisma
+- [zapytanie-1](https://bip.warszawa.pl/web/ursus/-/grylak-dariusz-zapytanie-nr-1) — BIP zwrócił listę wyszukiwania zamiast strony pisma
 
 ## Bez miejsca (pismo nie wymienia ulicy ani obiektu - do przejrzenia)
 
@@ -33,54 +65,17 @@ Poprawki wpisuj w `overrides.yml` (pole `lokalizacje`) albo dopisz miejsce do `c
 - [interpelacja-632](https://bip.warszawa.pl/web/ursus/-/markowski-kazimierz-interpelacja-nr-632) — istotnych różnic w wysokości środków na zadania bieżące spoza zakresu edukacji przypadających na jednego mieszkańca posz
 - [zapytanie-226](https://bip.warszawa.pl/web/ursus/-/markowski-kazimierz-zapytanie-nr-226) — pisma o tym, że płot przekracza granicę działki
 - [interpelacja-630](https://bip.warszawa.pl/web/ursus/-/dratkiewicz-stanislaw-interpelacja-nr-630) — wyznaczenia wirtualnych stref parkingowych dla wypożyczanych hulajnóg
-- [zapytanie-218](https://bip.warszawa.pl/web/ursus/-/kurzynska-magdalena-zapytanie-nr-218) — przycięcia trzcin i roślinności ograniczającej widoczności przy drogach publicznych
 - [interpelacja-626](https://bip.warszawa.pl/web/ursus/-/laczykowska-magdalena-interpelacja-nr-626) — planowanych zmian w funkcjonowaniu linii autobusowych 187 i 194 na terenie dzielnicy Ursus
-- [zapytanie-211](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-211) — urządzenia placu miejskiego 53KPP
-- [interpelacja-620](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-interpelacja-nr-620) — możliwości budowy schronów na terenach spółdzielni mieszkaniowej
-- [interpelacja-619](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-interpelacja-nr-619) — możliwości budowy parkingów podziemnych pod planowanymi inwestycjami na dawnych terenach Veolii w Ursusie
-- [interpelacja-618](https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-618) — podjęcia działań w celu wykupu działki pod Park Centralny na Skoroszach — obszar z tekstu: Skorosze
-- [zapytanie-205](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-205) — nocnych hałasów z zajezdni Mobilis
-- [interpelacja-614](https://bip.warszawa.pl/web/ursus/-/kurzynska-magdalena-interpelacja-nr-614) — wymiana wiaty przystankowej na przystanku Królowej Bony 02
-- [interpelacja-610](https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-610) — naprawy nawierzchni boiska piłkarskiego przy placu zabaw Hasanki
-- [interpelacja-608](https://bip.warszawa.pl/web/ursus/-/smereczynski-pawel-interpelacja-nr-608) — dostępności do cmentarza parafii Gołąbki w dniu Wszystkich Świętych — obszar z tekstu: Gołąbki
 - [interpelacja-605](https://bip.warszawa.pl/web/ursus/-/sowinska-karolina-interpelacja-nr-605) — utworzenia dostępnych komfortek w placówkach publicznych
-- [zapytanie-192](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-192) — zbiornika z substancjami ropopochodnymi na terenie budowy Ursus Classic
 - [zapytanie-188](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-188) — programu "Działamy w Dzielnicy"
 - [zapytanie-181](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-181) — porozumienia w sprawie terenów GDDKiA
-- [zapytanie-180](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-180) — interwencji Straży Miejskiej na wjazdach na posesję
-- [zapytanie-177](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-177) — usuwanie kontenerów w dzielnicy Ursus
-- [zapytanie-176](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-176) — komunikacja z cmentarzem w Jawczycach
 - [interpelacja-602](https://bip.warszawa.pl/web/ursus/-/kurzynska-magdalena-interpelacja-nr-602) — rozbieżności pomiędzy odpowiedzią Zarządu Dróg Miejskich na interpelację dotyczącą możliwości montażu gniazdek na latarn
-- [interpelacja-600](https://bip.warszawa.pl/web/ursus/-/kurzynska-magdalena-interpelacja-nr-600) — przywrócenia nocnej i świątecznej opieki zdrowotnej zdrowotnej z udziałem lekarzem pediatry w Dzielnicy Ursus
-- [interpelacja-597](https://bip.warszawa.pl/web/ursus/-/puchalski-grzegorz-interpelacja-nr-597) — zadbania o istniejącą zieleń i nasadzenie nowych kwiatów i krzewów na terenie przynależnym do tężni solankowej oraz regu
-- [interpelacja-594](https://bip.warszawa.pl/web/ursus/-/grylak-dariusz-interpelacja-nr-594) — schronu znajdującego się pod halą przemysłową po dawnych zakładach Ursus
-- [zapytanie-164](https://bip.warszawa.pl/web/ursus/-/kurzynska-magdalena-zapytanie-nr-164) — placu miejskiego Herbu Oksza/Silnikowa
-- [zapytanie-159](https://bip.warszawa.pl/web/ursus/-/sowinska-karolina-zapytanie-nr-159) — syreny alarmowej na Szamotach i rozmieszczenia w dzielnicy — obszar z tekstu: Szamoty
-- [zapytanie-158](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-158) — przetargu na projekt nowego Bazarku Ursus
-- [zapytanie-155](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-155) — przestrzeni poświęconej historii lokalnej w inwestycji Fabrica Ursus
-- [interpelacja-593](https://bip.warszawa.pl/web/ursus/-/sowinska-karolina-interpelacja-nr-593) — drzew w Ekoparku
-- [zapytanie-149](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-149) — sprzątania ulic na Szamotach w miesiącu sierpniu 2026 — obszar z tekstu: Szamoty
-- [zapytanie-148](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-148) — projektowania skweru 54KPP
-- [zapytanie-147](https://bip.warszawa.pl/web/ursus/-/pelka-piotr-zapytanie-nr-147) — projektowanej drogi 1-KD-G (Orłów Piastowskich / Nowo-Gierdziejewskiego)
-- [interpelacja-592](https://bip.warszawa.pl/web/ursus/-/chmielewski-adam-interpelacja-nr-592) — przeglądu i oczyszczenia rowów odwodnieniowych na terenie Dzielnicy Ursus
 - [interpelacja-590](https://bip.warszawa.pl/web/ursus/-/sowinska-karolina-interpelacja-nr-590) — usuwanych placów zabaw
 - [interpelacja-588](https://bip.warszawa.pl/web/ursus/-/laczykowska-magdalena-interpelacja-nr-588) — organizacji wakacyjnych dyżurów przedszkoli publicznych oraz godzin funkcjonowania przedszkoli w kontekście potrzeb dzie
-- [interpelacja-587](https://bip.warszawa.pl/web/ursus/-/laczykowska-magdalena-interpelacja-nr-587) — naruszenia standardów obsługi kandydata podczas rekrutacji uzupełniającej do LXX Liceum Ogólnokształcącego im. Aleksandr
 - [zapytanie-146](https://bip.warszawa.pl/web/ursus/-/bakowski-karol-zapytanie-nr-146) — opieki medycznej pediatry na terenie Ursusa
 - [zapytanie-141](https://bip.warszawa.pl/web/ursus/-/kurzynska-magdalena-zapytanie-nr-141) — działania NPL w Ursusie
-- [zapytanie-139](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-139) — handlu ulicznego na Szamotach — obszar z tekstu: Szamoty
 - [zapytanie-138](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-138) — statusu działki 172/15 z obrębu 2-11-08
-- [zapytanie-134](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-134) — podlewania drzew podczas deszczu
-- [interpelacja-585](https://bip.warszawa.pl/web/ursus/-/sowinska-karolina-interpelacja-nr-585) — pielęgnacji drzew z terenu nowego domu kultury
-- [interpelacja-583](https://bip.warszawa.pl/web/ursus/-/sowinska-karolina-interpelacja-nr-583) — pielęgnacji młodych drzew w parkach
-- [interpelacja-582](https://bip.warszawa.pl/web/ursus/-/sowinska-karolina-interpelacja-nr-582) — poprawy tymczasowej organizacji ruchu podczas przebudowy sieci ciepłowniczej
-- [interpelacja-580](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-interpelacja-nr-580) — dłuższych kursów porannych składów SKM
-- [zapytanie-130](https://bip.warszawa.pl/web/ursus/-/kurzynska-magdalena-zapytanie-nr-130) — uzgodnień dotyczących wprowadzenia strefy Tempo 30 na osiedlu Gołąbki — obszar z tekstu: Gołąbki
-- [interpelacja-575](https://bip.warszawa.pl/web/ursus/-/grylak-dariusz-interpelacja-nr-575) — wybudowania drogi odprowadzającej ruch kołowy z wiaduktu przy trasie S8
 - [interpelacja-574](https://bip.warszawa.pl/web/ursus/-/kurzynska-magdalena-interpelacja-nr-574) — zapewnienia podstawowych warunków higienicznych dla mieszkańców korzystających z Punktów Selektywnego Zbierania Odpadów 
-- [interpelacja-571](https://bip.warszawa.pl/web/ursus/-/kurzynska-magdalena-interpelacja-nr-571) — braku odpowiedzi na interpelację nr 480 dotyczącą przeniesienia słupa telekomunikacyjnego przy przystanku autobusowym Bo
-- [zapytanie-125](https://bip.warszawa.pl/web/ursus/-/krasniewicz-dariusz-zapytanie-nr-125) — oświetlenia przejścia pieszego przy przedszkolu "Niezapominajka"
-- [zapytanie-123](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-123) — stalowych osłon na drzewa
 - [zapytanie-121](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-121) — fontanny na Pl. Tysiąclecia
 - [zapytanie-119](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-119) — uschniętych nowych nasadzeń
 - [zapytanie-118](https://bip.warszawa.pl/web/ursus/-/smereczynski-pawel-zapytanie-nr-118) — zasłonięcia znaków drogowych przez zieleń
