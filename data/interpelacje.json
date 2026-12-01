@@ -103,7 +103,7 @@
   ],
   "tematy": [
    "drogi i chodniki",
-   "bezpieczeństwo"
+   "mieszkania"
   ],
   "lok_wzmianki": [
    {
@@ -128,7 +128,7 @@
   "lok_gazetteer": "2026-11-28",
   "updated": "2026-12-01",
   "obszary_tekst": [],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "msi": [
    "Szamoty"
   ],
@@ -169,7 +169,7 @@
   ],
   "tematy": [
    "drogi i chodniki",
-   "planowanie i inwestycje"
+   "mieszkania"
   ],
   "lok_wzmianki": [
    {
@@ -200,7 +200,7 @@
   "lok_gazetteer": "2026-11-28",
   "updated": "2026-12-01",
   "obszary_tekst": [],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "msi": [
    "Szamoty"
   ],
@@ -1041,11 +1041,11 @@
   ],
   "obszary_tekst": [],
   "tematy": [
-   "porządek i czystość",
-   "planowanie i inwestycje",
-   "transport publiczny"
+   "drogi i chodniki",
+   "kultura",
+   "mieszkania"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Szamoty"
   ],
@@ -1396,10 +1396,11 @@
   ],
   "obszary_tekst": [],
   "tematy": [
-   "porządek i czystość",
-   "transport publiczny"
+   "drogi i chodniki",
+   "mieszkania",
+   "zieleń i drzewa"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [],
   "lok_wzmianki": [],
   "lok_wzmianki_zrodlo": "llm",
@@ -1834,10 +1835,9 @@
   ],
   "obszary_tekst": [],
   "tematy": [
-   "porządek i czystość",
-   "planowanie i inwestycje"
+   "transport publiczny"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Szamoty"
   ],
@@ -2372,11 +2372,9 @@
   ],
   "obszary_tekst": [],
   "tematy": [
-   "transport publiczny",
-   "drogi i chodniki",
-   "planowanie i inwestycje"
+   "drogi i chodniki"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Gołąbki"
   ],
@@ -2717,10 +2715,9 @@
   ],
   "obszary_tekst": [],
   "tematy": [
-   "planowanie i inwestycje",
-   "porządek i czystość"
+   "bezpieczeństwo"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Szamoty"
   ],
@@ -2785,7 +2782,7 @@
    "drogi i chodniki",
    "planowanie i inwestycje"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Szamoty"
   ],
@@ -2856,11 +2853,11 @@
    "Niedźwiadek"
   ],
   "tematy": [
-   "planowanie i inwestycje",
+   "drogi i chodniki",
    "mieszkania",
-   "bezpieczeństwo"
+   "zieleń i drzewa"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Skorosze"
   ],
@@ -3020,10 +3017,11 @@
    "Skorosze"
   ],
   "tematy": [
-   "zieleń i drzewa",
-   "planowanie i inwestycje"
+   "mieszkania",
+   "planowanie i inwestycje",
+   "zieleń i drzewa"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Skorosze"
   ],
@@ -3522,10 +3520,10 @@
   "obszary_tekst": [],
   "tematy": [
    "bezpieczeństwo",
-   "transport publiczny",
-   "planowanie i inwestycje"
+   "drogi i chodniki",
+   "oświata"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Skorosze"
   ],
@@ -4443,11 +4441,11 @@
   ],
   "obszary_tekst": [],
   "tematy": [
+   "bezpieczeństwo",
    "drogi i chodniki",
-   "planowanie i inwestycje",
-   "bezpieczeństwo"
+   "mieszkania"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Szamoty"
   ],
@@ -6175,10 +6173,9 @@
   ],
   "obszary_tekst": [],
   "tematy": [
-   "planowanie i inwestycje",
-   "sprawy komunalne"
+   "inne"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [],
   "lok_wzmianki": [],
   "lok_wzmianki_zrodlo": "llm",
@@ -6291,10 +6288,9 @@
   ],
   "obszary_tekst": [],
   "tematy": [
-   "drogi i chodniki",
-   "sprawy komunalne"
+   "inne"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Szamoty"
   ],
@@ -7186,10 +7182,11 @@
   ],
   "obszary_tekst": [],
   "tematy": [
-   "planowanie i inwestycje",
-   "transport publiczny"
+   "bezpieczeństwo",
+   "drogi i chodniki",
+   "mieszkania"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [],
   "lok_wzmianki": [],
   "lok_wzmianki_zrodlo": "llm",
@@ -7236,9 +7233,9 @@
   "tematy": [
    "bezpieczeństwo",
    "drogi i chodniki",
-   "planowanie i inwestycje"
+   "mieszkania"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Niedźwiadek"
   ],
@@ -7802,10 +7799,11 @@
   ],
   "obszary_tekst": [],
   "tematy": [
-   "porządek i czystość",
-   "planowanie i inwestycje"
+   "bezpieczeństwo",
+   "mieszkania",
+   "oświata"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Szamoty"
   ],
@@ -9869,10 +9867,11 @@
   ],
   "obszary_tekst": [],
   "tematy": [
+   "bezpieczeństwo",
    "drogi i chodniki",
-   "planowanie i inwestycje"
+   "mieszkania"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Szamoty"
   ],
@@ -12018,11 +12017,11 @@
   ],
   "obszary_tekst": [],
   "tematy": [
-   "drogi i chodniki",
    "bezpieczeństwo",
-   "oświata"
+   "drogi i chodniki",
+   "mieszkania"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Niedźwiadek"
   ],
@@ -12736,10 +12735,10 @@
   "obszary_tekst": [],
   "tematy": [
    "bezpieczeństwo",
-   "transport publiczny",
+   "drogi i chodniki",
    "planowanie i inwestycje"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Gołąbki"
   ],
@@ -15627,9 +15626,10 @@
   "obszary_tekst": [],
   "tematy": [
    "bezpieczeństwo",
-   "porządek i czystość"
+   "mieszkania",
+   "oświata"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Niedźwiadek"
   ],
@@ -20210,10 +20210,9 @@
   ],
   "obszary_tekst": [],
   "tematy": [
-   "porządek i czystość",
-   "sprawy komunalne"
+   "porządek i czystość"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Szamoty"
   ],
@@ -20396,10 +20395,9 @@
   ],
   "obszary_tekst": [],
   "tematy": [
-   "porządek i czystość",
-   "bezpieczeństwo"
+   "transport publiczny"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Czechowice"
   ],
@@ -24581,7 +24579,7 @@
    "drogi i chodniki",
    "transport publiczny"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Gołąbki"
   ],
@@ -25751,10 +25749,11 @@
    "Szamoty"
   ],
   "tematy": [
-   "planowanie i inwestycje",
-   "sprawy komunalne"
+   "mieszkania",
+   "oświata",
+   "sport i rekreacja"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Szamoty"
   ],
@@ -28424,9 +28423,10 @@
   "obszary_tekst": [],
   "tematy": [
    "drogi i chodniki",
+   "mieszkania",
    "planowanie i inwestycje"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Czechowice"
   ],
@@ -32467,7 +32467,7 @@
   "ocr_odpowiedz_quality": 0.82,
   "tematy_llm_proba": true,
   "podsumowanie_pismo": "Zarząd Dzielnicy Ursus przekazuje dane kontaktowe osoby odpowiedzialnej za nadzór nad pracami: Aneta Tchórzewska, tel. 22 443 61 57, e-mail: atchorzewska@um.warszawa.pl.",
-  "podsumowanie_odpowiedz": "",
+  "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus informuje, że przedstawiciele Wydziału Ochrony Środowiska zapoznali firmę realizującą umowę z zakresem niezbędnych prac dotyczących pielęgnacji szaty roślinnej i regularnego sprzątania na przedmiotowym terenie. Osobą do kontaktu jest Aneta Tchórzewska z Wydziału Ochrony Środowiska.",
   "podsumowanie_auto": true
  },
  {
@@ -40555,11 +40555,11 @@
   ],
   "obszary_tekst": [],
   "tematy": [
+   "bezpieczeństwo",
    "drogi i chodniki",
-   "planowanie i inwestycje",
-   "bezpieczeństwo"
+   "mieszkania"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [],
   "lok_wzmianki": [],
   "lok_wzmianki_zrodlo": "llm",
@@ -41963,10 +41963,9 @@
   ],
   "obszary_tekst": [],
   "tematy": [
-   "drogi i chodniki",
-   "planowanie i inwestycje"
+   "drogi i chodniki"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Szamoty"
   ],
@@ -46952,10 +46951,11 @@
   ],
   "obszary_tekst": [],
   "tematy": [
+   "bezpieczeństwo",
    "drogi i chodniki",
-   "bezpieczeństwo"
+   "mieszkania"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Gołąbki"
   ],
@@ -47017,10 +47017,11 @@
   ],
   "obszary_tekst": [],
   "tematy": [
+   "bezpieczeństwo",
    "drogi i chodniki",
-   "bezpieczeństwo"
+   "mieszkania"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [
    "Gołąbki"
   ],
@@ -55287,10 +55288,11 @@
   ],
   "obszary_tekst": [],
   "tematy": [
+   "bezpieczeństwo",
    "drogi i chodniki",
-   "porządek i czystość"
+   "zieleń i drzewa"
   ],
-  "tematy_zrodlo": "llm",
+  "tematy_zrodlo": "slownik",
   "obszary": [],
   "lok_wzmianki": [
    {
