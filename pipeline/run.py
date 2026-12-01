@@ -38,10 +38,10 @@ def _detail_needed(document, full_scan: bool) -> bool:
         return True
     if document.get("status") != "udzielono":
         return True  # odpowiedz moga wlasnie nadplynac
-    if not document.get("tresc") and document.get("pdf_pismo_url"):
-        return True
-    if not document.get("tresc_odpowiedzi") and document.get("pdf_odpowiedz_url"):
-        return True
+    # brak tekstu z OCR nie wymaga ponownego pobrania strony: linki do PDF są już w bazie,
+    # OCR je weźmie (wcześniej każdy przebieg pobierał na nowo setki stron - ~20 min)
+    if document.get("status") == "udzielono" and not document.get("pdf_odpowiedz_url"):
+        return True  # odpowiedź oznaczona, ale bez linku - spróbujmy go dociągnąć
     return False
 
 

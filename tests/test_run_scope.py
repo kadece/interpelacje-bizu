@@ -73,3 +73,11 @@ def test_clean_summary_strips_signature_and_title():
                          "Radny pyta o analizę.") == "Radny pyta o analizę."
     assert clean_summary("Radna pyta o oświetlenie. Zarząd odpowiada.") == "Radna pyta o oświetlenie. Zarząd odpowiada."
     assert clean_summary("27.10.2026 Urząd Dzielnicy informuje, że...") == "Urząd Dzielnicy informuje, że..."
+
+
+def test_detail_page_not_refetched_just_for_missing_ocr():
+    answered = {"status": "udzielono", "pdf_pismo_url": "p", "pdf_odpowiedz_url": "o"}
+    assert run._detail_needed(answered, False) is False          # OCR weźmie linki z bazy
+    assert run._detail_needed({"status": "w toku"}, False) is True  # odpowiedź może nadpłynąć
+    assert run._detail_needed({"status": "udzielono", "pdf_pismo_url": "p"}, False) is True
+    assert run._detail_needed(None, False) is True
