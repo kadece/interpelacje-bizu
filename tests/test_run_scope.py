@@ -81,3 +81,19 @@ def test_detail_page_not_refetched_just_for_missing_ocr():
     assert run._detail_needed({"status": "w toku"}, False) is True  # odpowiedź może nadpłynąć
     assert run._detail_needed({"status": "udzielono", "pdf_pismo_url": "p"}, False) is True
     assert run._detail_needed(None, False) is True
+
+
+def test_refetch_keeps_llm_categories():
+    llm_doc = {"id": "a", "tematy": ["drogi i chodniki"], "tematy_zrodlo": "llm", "tematy_llm_proba": True, "tresc": "x"}
+    assert run.needs_classify(llm_doc, {"a"}, paid=False) is False
+    assert run.needs_classify(llm_doc, {"a"}, paid=True) is False
+    plain = {"id": "b", "tematy": ["inne"], "tematy_zrodlo": "slownik", "tresc": "x"}
+    assert run.needs_classify(plain, {"b"}, paid=False) is True
+    assert run.needs_classify(plain, set(), paid=True) is True      # raz z modelem
+    assert run.needs_classify({"id": "c"}, set(), paid=False) is True
+
+
+def test_new_pdf_resets_llm_category_flag():
+    existing = {"pdf_pismo_url": "old", "tresc": "t", "tematy_llm_proba": True}
+    run._merge(existing, {"pdf_pismo_url": "new"}, "2026-12-01")
+    assert existing["tresc"] is None and existing["tematy_llm_proba"] is False

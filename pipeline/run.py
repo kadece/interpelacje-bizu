@@ -53,6 +53,7 @@ def _merge(existing, fields: dict, today: str) -> dict:
         return document
     if existing.get("pdf_pismo_url") != fields.get("pdf_pismo_url"):
         existing["tresc"] = None
+        existing["tematy_llm_proba"] = False  # nowa treść -> kategorie z modelu od nowa
     if existing.get("pdf_odpowiedz_url") != fields.get("pdf_odpowiedz_url"):
         existing["tresc_odpowiedzi"] = None
         existing["podsumowanie_odpowiedz"] = None
@@ -110,6 +111,19 @@ def paid_plan(documents: list, paid_ids: set) -> dict:
         "ocr_odpowiedzi": sum(1 for d in chosen if _needs_ocr_odpowiedz(d)),
         "do_modelu": sum(1 for d in chosen if _needs_paid_work(d)),
     }
+
+
+def needs_classify(document: dict, refreshed_ids, paid: bool) -> bool:
+    """Kategorie: nowe pisma oraz (raz) pisma sklasyfikowane wcześniej bez modelu.
+
+    Ponowne pobranie strony (pisma czekające na odpowiedź) nie zmienia treści pisma,
+    więc nie nadpisuje kategorii z modelu słownikiem.
+    """
+    if not document.get("tematy"):
+        return True
+    if paid and document.get("tresc") and not document.get("tematy_llm_proba"):
+        return True
+    return document["id"] in refreshed_ids and document.get("tematy_zrodlo") != "llm"
 
 
 def _ocr_documents(catalog: dict, paid_ids: set, checkpoint=None) -> None:
@@ -352,9 +366,7 @@ def _main() -> None:
 
     for document in documents:
         paid = use_llm and document["id"] in paid_ids
-        # kategorie z OCR: nowe/zmienione pisma oraz (raz) pisma sklasyfikowane wcześniej bez modelu
-        upgrade = paid and document.get("tresc") and not document.get("tematy_llm_proba")
-        if not document.get("tematy") or document["id"] in refreshed_ids or upgrade:
+        if needs_classify(document, refreshed_ids, paid):
             classify.classify(document, taxonomy, use_llm=paid)
 
     _locate_documents(documents, gaz, use_llm, paid_ids)
