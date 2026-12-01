@@ -71,6 +71,16 @@ def street_key(name: str) -> str:
     return " ".join(tokens)
 
 
+def _inflected(key: str) -> list:
+    """Dopełniacz/miejscownik ulic przymiotnikowych: 'giserska' -> 'giserskiej', 'kolorowa' -> 'kolorowej'."""
+    tokens = key.split()
+    if not tokens or len(tokens[-1]) < 5 or not tokens[-1].endswith("a"):
+        return []
+    head, last = tokens[:-1], tokens[-1]
+    ending = "iej" if last.endswith(("ka", "ga")) else "ej"
+    return [" ".join(head + [last[:-1] + ending])]
+
+
 def token_match(text_token: str, name_token: str) -> bool:
     """Słowo z pisma pasuje do słowa nazwy mimo odmiany ("Regulskiej" ~ "Regulska")."""
     if text_token == name_token:
@@ -173,8 +183,15 @@ class Gazetteer:
             tokens = key.split()
             stripped = [t for index, t in enumerate(tokens) if not (0 < index < len(tokens) - 1 and t in _ROMAN)]
             self._match_tokens[key] = stripped
+        # formy odmienione do dopasowania przybliżonego: pisma piszą "ul. Gieserskiej" (literówka
+        # w dopełniaczu), a OSM ma "Giserska" - porównujemy literówkę z "giserskiej", nie z "giserska"
+        self._fuzzy_forms = {}
+        for key in self._street_keys:
+            self._fuzzy_forms.setdefault(key, key)
+            for form in _inflected(key):
+                self._fuzzy_forms.setdefault(form, key)
 
-        self.addresses = {}        # (klucz ulicy, numer) -> (x, y)
+        self.addresses = {}       # (klucz ulicy, numer) -> (x, y)
         self.numbers = {}          # klucz ulicy -> [(int, numer, (x, y))]
         for address in data.get("adresy") or []:
             key = street_key(address["ulica"])
@@ -341,10 +358,16 @@ class Gazetteer:
             found = self._tail_match(tokens[-1:])  # "gen. Sosnkowskiego" -> "Sosnkowskiego"
         if found is not None:
             return found
-        close = difflib.get_close_matches(key, self._street_keys, n=2, cutoff=0.84)
-        if len(close) == 1 or (len(close) == 2 and difflib.SequenceMatcher(None, key, close[0]).ratio()
-                               - difflib.SequenceMatcher(None, key, close[1]).ratio() > 0.05):
-            return close[0]
+        # przybliżone: najlepsza forma (mianownik albo odmiana) dla każdej ulicy, potem jak dotąd:
+        # jedna kandydatka albo wyraźnie lepsza od drugiej
+        best = {}
+        for form in difflib.get_close_matches(key, list(self._fuzzy_forms), n=6, cutoff=0.84):
+            street = self._fuzzy_forms[form]
+            ratio = difflib.SequenceMatcher(None, key, form).ratio()
+            best[street] = max(ratio, best.get(street, 0.0))
+        ranked = sorted(best.items(), key=lambda item: item[1], reverse=True)
+        if len(ranked) == 1 or (len(ranked) >= 2 and ranked[0][1] - ranked[1][1] > 0.05):
+            return ranked[0][0]
         return None
 
     def _tail_match(self, tokens: list):

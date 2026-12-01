@@ -63,3 +63,13 @@ def test_summary_tolerates_nested_json(monkeypatch):
     summarize.summarize(document)
     assert document["podsumowanie_pismo"] == "Radny pyta o chodnik."
     assert document["podsumowanie_odpowiedz"] == "Zarząd odpowiada."
+
+
+def test_clean_summary_strips_signature_and_title():
+    from pipeline.summarize import clean_summary
+    assert clean_summary("UD-XI-WOR.0003.115.2026 14.10.2026 Nasadzenia drzew przy ul. Kolorowej 17 "
+                         "Radny pyta o stan drzew.") == "Radny pyta o stan drzew."
+    assert clean_summary("14.10.2026 UD-XI-WOR.0003.114.2026 zapytanie połączenie do metra Karolin "
+                         "Radny pyta o analizę.") == "Radny pyta o analizę."
+    assert clean_summary("Radna pyta o oświetlenie. Zarząd odpowiada.") == "Radna pyta o oświetlenie. Zarząd odpowiada."
+    assert clean_summary("27.10.2026 Urząd Dzielnicy informuje, że...") == "Urząd Dzielnicy informuje, że..."

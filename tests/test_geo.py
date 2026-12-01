@@ -218,3 +218,25 @@ def test_kind_with_polish_letters_is_intersection(gaz):
     point, problem = geo.resolve_mention(
         {"rodzaj": "skrzyżowanie", "ulica": "Regulska", "ulica2": "Henryka Brodatego"}, gaz, "llm")
     assert problem is None and point["precyzja"] == "skrzyzowanie"
+
+
+def _mini_gaz(*names):
+    data = dict(FAKE_MINI)
+    data["ulice"] = {name: [[[20.87 + 0.002 * i, 52.19], [20.875 + 0.002 * i, 52.19]]] for i, name in enumerate(names)}
+    return geo.Gazetteer(data, {})
+
+
+FAKE_MINI = {"wersja": "t", "granica": [[[20.86, 52.18], [20.92, 52.18], [20.92, 52.21], [20.86, 52.21], [20.86, 52.18]]],
+             "adresy": [], "obiekty": [], "osiedla": []}
+
+
+def test_typo_in_genitive_matches_adjective_street():
+    gaz = _mini_gaz("Giserska", "Kolorowa", "Herbu Oksza")
+    assert gaz.match_street("Gieserskiej") == "giserska"
+    assert gaz.match_street("Kolorowej") == "kolorowa"
+    assert gaz.match_street("Gierdziejewskiego") is None  # nic podobnego - bez zgadywania
+
+
+def test_fuzzy_stays_ambiguous_between_similar_streets():
+    gaz = _mini_gaz("Dzieci Warszawy", "Warszawska")
+    assert gaz.match_street("Warszawskiej") == "warszawska"
