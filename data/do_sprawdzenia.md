@@ -1,6 +1,6 @@
-# Do sprawdzenia (stan na 2026-11-28)
+# Do sprawdzenia (stan na 2026-12-01)
 
-Dokumentów: 830 · na mapie: 531 · bez miejsca: 295 · nierozpoznane: 4
+Dokumentów: 830 · na mapie: 533 · bez miejsca: 291 · nierozpoznane: 6
 
 Kluby: BiZU 360, KO 300, PiS 91, SOwU 79
 
@@ -8,6 +8,8 @@ Poprawki wpisuj w `overrides.yml` (pole `lokalizacje`) albo dopisz miejsce do `c
 
 ## Nierozpoznane miejsca
 
+- [zapytanie-228](https://bip.warszawa.pl/web/ursus/-/chmielewski-adam-zapytanie-nr-228) — połączenie komunikacji miejskiej do stacji metra Karolin — pominięty adres (nagłówek/urząd): Plac Czerwca 1976 roku 1
+- [zapytanie-224](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-224) — otwarcia połączenia ul. Prystora z Alejami Jerozolimskimi — brak skrzyżowania Aleksandra Prystora / Aleje Jerozolimskie
 - [interpelacja-573](https://bip.warszawa.pl/web/ursus/-/kurzynska-magdalena-interpelacja-nr-573) — ponownej analizy możliwości zastosowania zielonych strzałek na skrzyżowaniu ulic Połczyńskiej i Lazurowej — ulica Połczyńska nie leży w Ursusie
 - [interpelacja-521](https://bip.warszawa.pl/web/ursus/-/kurzynska-magdalena-interpelacja-nr-521) — analizy organizacji ruchu na skrzyżowaniu ul. Połczyńskiej i ul. Nowolazurowej — ulica Połczyńska nie leży w Ursusie
 - [interpelacja-348](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-interpelacja-nr-348) — zmiany oznakowania poziomego na skrzyżowaniu Spisaka i Al. Jerozolimskich — brak skrzyżowania Michała Spisaka / Aleje Jerozolimskie
@@ -15,6 +17,11 @@ Poprawki wpisuj w `overrides.yml` (pole `lokalizacje`) albo dopisz miejsce do `c
 
 ## Na mapie, ale część wzmianek odrzucona
 
+- [zapytanie-234](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-234) — brak skrzyżowania Herbu Oksza / Hennela
+- [zapytanie-232](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-232) — brak skrzyżowania Posag 7 Panien / Warszawska
+- [interpelacja-634](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-interpelacja-nr-634) — nieznany obiekt: Eko Park
+- [interpelacja-629](https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-629) — nieznany obiekt: Przedszkole Niezapominajka
+- [interpelacja-628](https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-628) — nieznany obiekt: boisko do koszykówki
 - [interpelacja-429](https://bip.warszawa.pl/web/ursus/-/sowinska-karolina-interpelacja-nr-429) — brak skrzyżowania Traktorzystów / Świerszcza
 - [interpelacja-249](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-interpelacja-nr-249) — ulica Połczyńska nie leży w Ursusie
 - [interpelacja-209](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-interpelacja-nr-209) — ulica Świerszcza nie leży w Ursusie
@@ -23,15 +30,11 @@ Poprawki wpisuj w `overrides.yml` (pole `lokalizacje`) albo dopisz miejsce do `c
 ## Bez miejsca (pismo nie wymienia ulicy ani obiektu - do przejrzenia)
 
 - [zapytanie-230](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-230) — ankiety dotyczącej sposobów docierania do szkoły
-- [interpelacja-634](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-interpelacja-nr-634) — nieużywania geowłókniny przy inwestycjach dzielnicowych
 - [interpelacja-632](https://bip.warszawa.pl/web/ursus/-/markowski-kazimierz-interpelacja-nr-632) — istotnych różnic w wysokości środków na zadania bieżące spoza zakresu edukacji przypadających na jednego mieszkańca posz
-- [zapytanie-228](https://bip.warszawa.pl/web/ursus/-/chmielewski-adam-zapytanie-nr-228) — połączenie komunikacji miejskiej do stacji metra Karolin
 - [zapytanie-226](https://bip.warszawa.pl/web/ursus/-/markowski-kazimierz-zapytanie-nr-226) — pisma o tym, że płot przekracza granicę działki
-- [zapytanie-221](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-221) — wind należących do PKP PLK
 - [interpelacja-630](https://bip.warszawa.pl/web/ursus/-/dratkiewicz-stanislaw-interpelacja-nr-630) — wyznaczenia wirtualnych stref parkingowych dla wypożyczanych hulajnóg
 - [zapytanie-218](https://bip.warszawa.pl/web/ursus/-/kurzynska-magdalena-zapytanie-nr-218) — przycięcia trzcin i roślinności ograniczającej widoczności przy drogach publicznych
 - [interpelacja-626](https://bip.warszawa.pl/web/ursus/-/laczykowska-magdalena-interpelacja-nr-626) — planowanych zmian w funkcjonowaniu linii autobusowych 187 i 194 na terenie dzielnicy Ursus
-- [interpelacja-621](https://bip.warszawa.pl/web/ursus/-/kurzynska-magdalena-interpelacja-nr-621) — brak odpowiedzi na interpelację z października 2025r. Dotyczącą utworzenia placówki pocztowej na osiedlu Szamoty — obszar z tekstu: Szamoty
 - [zapytanie-211](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-211) — urządzenia placu miejskiego 53KPP
 - [interpelacja-620](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-interpelacja-nr-620) — możliwości budowy schronów na terenach spółdzielni mieszkaniowej
 - [interpelacja-619](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-interpelacja-nr-619) — możliwości budowy parkingów podziemnych pod planowanymi inwestycjami na dawnych terenach Veolii w Ursusie
