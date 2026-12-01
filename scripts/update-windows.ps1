@@ -13,6 +13,8 @@ param(
 )
 
 $ErrorActionPreference = "Continue"
+# Python pisze UTF-8 (PYTHONIOENCODING niżej) - bez tego log ma krzaki zamiast polskich znaków
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Repo = Split-Path -Parent $PSScriptRoot
 Set-Location $Repo
 
