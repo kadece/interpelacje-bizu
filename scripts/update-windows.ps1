@@ -49,8 +49,9 @@ try {
     Write-Log "== start (MaxProcess=$MaxProcess) =="
 
     # --- git: przenośny git (systemowy GCM potrafi zawisnąć); bez okien logowania w tle
-    $candidates = @($GitCmd, $env:INTERPELACJE_GIT_CMD, (Join-Path $HOME ".vibe\work\portable\git\cmd")) |
-        Where-Object { $_ -and (Test-Path (Join-Path $_ "git.exe")) }
+    # @() - przy jednym trafieniu Where-Object zwraca napis, a [0] dałoby jego pierwszą literę
+    $candidates = @(@($GitCmd, $env:INTERPELACJE_GIT_CMD, (Join-Path $HOME ".vibe\work\portable\git\cmd")) |
+        Where-Object { $_ -and (Test-Path (Join-Path $_ "git.exe")) })
     if ($candidates) { $env:PATH = "$($candidates[0]);$env:PATH" }
     $env:GIT_TERMINAL_PROMPT = "0"
     $env:GCM_INTERACTIVE = "never"
