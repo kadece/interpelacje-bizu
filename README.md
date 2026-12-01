@@ -79,6 +79,19 @@ python -m tests.demo_build /tmp/demo                # podgląd mapy na danych sy
 
 Po każdym przebiegu plik `data/do_sprawdzenia.md` zawiera listę pism z nierozpoznanym miejscem oraz pism bez żadnego miejsca (z linkami do BIP). Poprawki wpisuje się w `overrides.yml` albo `config/miejsca.yml`.
 
+## Windows: cotygodniowa aktualizacja (Harmonogram zadań)
+
+```powershell
+python -m venv .venv; .venv\Scripts\pip install -r pipeline\requirements.txt
+# secrets.env jak wyżej; git musi umieć pushować bez pytania o hasło
+powershell -ExecutionPolicy Bypass -File deploy\windows\register-task.ps1            # poniedziałek 5:17
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\update-windows.ps1 -NoPush  # próba ręczna bez publikacji
+Start-ScheduledTask Interpelacje-BiZU-Update                                         # przebieg od razu
+Get-Content $env:LOCALAPPDATA\interpelacje-bizu\update.log -Tail 40                  # log
+```
+
+Zadanie `Interpelacje-BiZU-Update` uruchamia `deploy\windows\run-hidden.vbs`, który bez okna odpala `scripts\update-windows.ps1`. Ten robi `git pull`, przebieg pipeline'u z `--max-process 60` (limit płatnego OCR i modelu na przebieg), a potem commit i push `data/` i `docs/`. Blokada `.update.lock` nie pozwala uruchomić dwóch przebiegów naraz. Termin przegapiony przy wyłączonym komputerze nadrabia się po włączeniu. Git działa bez okien logowania (`GCM_INTERACTIVE=never`), więc wygasły token kończy się błędem w logu, a nie zawieszeniem. Przenośnego gita wskazuje parametr `-GitCmd` albo zmienna `INTERPELACJE_GIT_CMD`.
+
 ## Serwer domowy: comiesięczna aktualizacja (systemd)
 
 ```bash
