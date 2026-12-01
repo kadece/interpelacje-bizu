@@ -43,6 +43,8 @@ WAF portalu BIP odrzuca żądania z serwerów chmurowych (np. GitHub Actions dos
 - Punkt **musi leżeć w Ursusie**. Wyjątek to ulice z `STREETS_OUTSIDE_OK` w `pipeline/config.py` (Połczyńska, Gierdziejewskiego), dopuszczone do 400 m za granicą. U nich „połowa ulicy” liczy się dla odcinka przy granicy.
 - **Pismo bez adresu i bez miejsca nie trafia na mapę.** Na liście obok mapy jest widoczne po zaznaczeniu „pokaż także pisma bez miejsca”.
 
+Uwaga na koszty: `--relocate` bez `--no-llm` wysyła do modelu każde pismo, którego miejsca pochodzą ze słownika. Pełny przebieg zapisuje stan co 10 pism, więc można go przerwać i wznowić bez utraty opłaconego OCR.
+
 Model wywołuje się raz na pismo, a wynik zapisuje się w `lok_wzmianki`. Zamiana wzmianek na współrzędne liczy się na nowo przy każdym przebiegu, więc poprawki słowników działają od razu (`--relocate`).
 
 ## Konfiguracja
@@ -63,9 +65,11 @@ Szacunkowy koszt Mistrala dla całej rady (OCR 4 USD/1000 stron): pierwsze zape�
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r pipeline/requirements.txt
-.venv/bin/python -m pipeline.run --refresh-geo --max-pages 1 --max-docs 5   # próbka
+.venv/bin/python -m pipeline.run --refresh-geo --max-pages 1 --max-docs 5   # próbka (OCR i model tylko dla tych 5 pism)
+.venv/bin/python -m pipeline.run --plan             # bez kosztów: ile PDF-ów do OCR i pism do modelu
+.venv/bin/python -m pipeline.run --max-process 100  # porcja: płatny OCR/model dla najwyżej 100 pism (najnowsze najpierw)
 .venv/bin/python -m pipeline.run                    # pełna aktualizacja (przyrostowa)
-.venv/bin/python -m pipeline.run --relocate         # bez BIP: przelicz punkty i przebuduj strony
+.venv/bin/python -m pipeline.run --relocate --no-llm  # bez BIP i bez kosztów: przelicz punkty i przebuduj strony
 .venv/bin/python -m pipeline.run --build-only       # tylko przebudowa stron
 .venv/bin/python -m pipeline.run --probe-kluby      # ID klubów w wyszukiwarce BIP (gdyby były potrzebne)
 .venv/bin/pip install -r requirements-dev.txt      # pytest (tylko do testów)

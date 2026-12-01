@@ -669,7 +669,8 @@ def _point(xy, name, precision, source):
 
 def resolve_mention(mention: dict, gaz: Gazetteer, source: str):
     """Zwraca (punkt albo None, problem albo None)."""
-    kind = mention.get("rodzaj") or ("adres" if mention.get("numer") else "ulica")
+    # model bywa niekonsekwentny: "skrzyżowanie"/"Skrzyzowanie" -> "skrzyzowanie"
+    kind = normalize(mention.get("rodzaj") or "") or ("adres" if mention.get("numer") else "ulica")
     street = gaz.match_street(mention["ulica"]) if mention.get("ulica") else None
     street2 = gaz.match_street(mention["ulica2"]) if mention.get("ulica2") else None
     label_street = gaz.streets[street]["nazwa"] if street else mention.get("ulica")

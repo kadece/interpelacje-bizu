@@ -14,6 +14,19 @@ PROMPT = (
 )
 
 
+def _as_text(value) -> str:
+    """Model czasem zwraca w polu obiekt albo listę zamiast zdania - sklejamy tekst."""
+    if value is None:
+        return ""
+    if isinstance(value, str):
+        return value.strip()
+    if isinstance(value, dict):
+        return " ".join(_as_text(v) for v in value.values()).strip()
+    if isinstance(value, (list, tuple)):
+        return " ".join(_as_text(v) for v in value).strip()
+    return str(value).strip()
+
+
 def summarize(document: dict) -> None:
     """Uzupelnia document o podsumowanie_pismo / podsumowanie_odpowiedz (auto)."""
     if not llm.available():
@@ -32,7 +45,7 @@ def summarize(document: dict) -> None:
             document["podsumowanie_odpowiedz"] = ""
         return
     if not document.get("podsumowanie_pismo"):
-        document["podsumowanie_pismo"] = (parsed.get("pismo") or "").strip() or None
+        document["podsumowanie_pismo"] = _as_text(parsed.get("pismo")) or None
     if not document.get("podsumowanie_odpowiedz"):
-        document["podsumowanie_odpowiedz"] = (parsed.get("odpowiedz") or "").strip() or ""
+        document["podsumowanie_odpowiedz"] = _as_text(parsed.get("odpowiedz"))
     document["podsumowanie_auto"] = True

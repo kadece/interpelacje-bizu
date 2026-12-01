@@ -212,3 +212,9 @@ def test_school_numbers_never_fuzzy_matched():
     gaz = geo.Gazetteer(data)
     assert gaz.match_object("Szkoła Podstawowa nr 4") is None
     assert gaz.match_object("SP 14") is not None
+
+
+def test_kind_with_polish_letters_is_intersection(gaz):
+    point, problem = geo.resolve_mention(
+        {"rodzaj": "skrzyżowanie", "ulica": "Regulska", "ulica2": "Henryka Brodatego"}, gaz, "llm")
+    assert problem is None and point["precyzja"] == "skrzyzowanie"

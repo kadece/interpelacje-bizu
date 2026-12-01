@@ -68,8 +68,10 @@ def _llm_topics(document: dict, allowed: list) -> list:
     )
     try:
         parsed = llm.chat_json(prompt, timeout=120)
-    except Exception:  # noqa: BLE001 - bledy klasyfikacji nie blokuja pipeline'u
-        return []
+    except Exception as error:  # noqa: BLE001 - bledy klasyfikacji nie blokuja pipeline'u
+        # None = model nie odpowiedział (np. limit zapytań) -> ponowimy w następnym przebiegu
+        print("  ! kategorie LLM %s: %s" % (document.get("id"), str(error)[:120]))
+        return None
     labels = parsed.get("kategorie") or parsed.get("etykiety") or []
     result = []
     for label in labels if isinstance(labels, list) else []:
@@ -85,7 +87,9 @@ def classify(document: dict, taxonomy: dict, *, use_llm: bool = True) -> None:
     topics, source = [], "slownik"
     if use_llm and llm.available() and (document.get("tresc") or document.get("temat")):
         topics = _llm_topics(document, allowed)
-        document["tematy_llm_proba"] = True
+        if topics is not None:
+            document["tematy_llm_proba"] = True
+        topics = topics or []
         source = "llm" if topics else "slownik"
     if not topics:
         topics = sorted(set(_match_labels(text, taxonomy.get("tematy", {}))))[:3]

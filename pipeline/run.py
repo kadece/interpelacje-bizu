@@ -66,9 +66,63 @@ def _merge(existing, fields: dict, today: str) -> dict:
     return existing
 
 
-def _ocr_documents(catalog: dict) -> None:
+CHECKPOINT_EVERY = 10
+
+
+def _needs_ocr_pismo(document: dict) -> bool:
+    return bool(not document.get("tresc") and document.get("pdf_pismo_url"))
+
+
+def _needs_ocr_odpowiedz(document: dict) -> bool:
+    return bool(document.get("status") == "udzielono" and not document.get("tresc_odpowiedzi")
+                and document.get("pdf_odpowiedz_url"))
+
+
+def _needs_paid_work(document: dict) -> bool:
+    """Czy pismo czeka na płatny etap (OCR albo model)."""
+    return (_needs_ocr_pismo(document) or _needs_ocr_odpowiedz(document)
+            or not document.get("tematy_llm_proba")
+            or document.get("lok_wzmianki_zrodlo") != "llm"
+            or document.get("podsumowanie_pismo") is None
+            or (document.get("status") == "udzielono" and not document.get("podsumowanie_odpowiedz")))
+
+
+def select_paid(documents: list, scope_ids=None, max_process=None) -> set:
+    """ID pism, dla których w tym przebiegu wolno wołać OCR i model (płatne).
+
+    scope_ids  - tylko te pisma (np. próbka z --max-docs); None = cała baza,
+    max_process - najwyżej tyle pism (najnowsze najpierw) spośród czekających na płatny etap.
+    Pozostałe pisma przechodzą tylko darmowe etapy (słowniki, przeliczenie punktów).
+    """
+    candidates = [d for d in documents if scope_ids is None or d["id"] in scope_ids]
+    candidates.sort(key=lambda d: (kluby.iso_date(d.get("data")) or "", d.get("id") or ""), reverse=True)
+    if max_process is not None:
+        candidates = [d for d in candidates if _needs_paid_work(d)][:max_process]
+    return {d["id"] for d in candidates}
+
+
+def paid_plan(documents: list, paid_ids: set) -> dict:
+    """Szacunek płatnej pracy: liczba PDF-ów do OCR i pism do modelu."""
+    chosen = [d for d in documents if d["id"] in paid_ids]
+    return {
+        "pisma": len(chosen),
+        "ocr_pism": sum(1 for d in chosen if _needs_ocr_pismo(d)),
+        "ocr_odpowiedzi": sum(1 for d in chosen if _needs_ocr_odpowiedz(d)),
+        "do_modelu": sum(1 for d in chosen if _needs_paid_work(d)),
+    }
+
+
+def _ocr_documents(catalog: dict, paid_ids: set, checkpoint=None) -> None:
+    done = 0
     for document in catalog.values():
-        if not document.get("tresc") and document.get("pdf_pismo_url"):
+        if document["id"] not in paid_ids:
+            continue
+        if not (_needs_ocr_pismo(document) or _needs_ocr_odpowiedz(document)):
+            continue
+        done += 1
+        if checkpoint and done % CHECKPOINT_EVERY == 0:
+            checkpoint()
+        if _needs_ocr_pismo(document):
             try:
                 text, engine, quality = ocr.ocr_pdf(document["pdf_pismo_url"])
             except RuntimeError as error:
@@ -78,8 +132,7 @@ def _ocr_documents(catalog: dict) -> None:
                 document["tresc"] = text
                 document["ocr_engine"] = engine
                 document["ocr_quality"] = quality
-        if (document.get("status") == "udzielono" and not document.get("tresc_odpowiedzi")
-                and document.get("pdf_odpowiedz_url")):
+        if _needs_ocr_odpowiedz(document):
             try:
                 text, engine, quality = ocr.ocr_pdf(document["pdf_odpowiedz_url"])
             except RuntimeError as error:
@@ -91,21 +144,29 @@ def _ocr_documents(catalog: dict) -> None:
                 document["ocr_odpowiedz_quality"] = quality
 
 
-def _locate_documents(documents: list, gaz, use_llm: bool) -> None:
+def _locate_documents(documents: list, gaz, use_llm: bool, paid_ids=None) -> None:
+    """paid_ids=None: model dla wszystkich (gdy use_llm); inaczej tylko dla tych pism."""
     if gaz is None:
         print("  ! Brak data/geo/gazetteer.json - pomijam lokalizacje (uruchom z --refresh-geo)")
         return
     for document in documents:
-        geo.locate(document, gaz, use_llm=use_llm)
+        allowed = use_llm and (paid_ids is None or document["id"] in paid_ids)
+        geo.locate(document, gaz, use_llm=allowed)
 
 
-def _summaries(documents: list) -> None:
+def _summaries(documents: list, paid_ids=None, checkpoint=None) -> None:
+    done = 0
     for document in documents:
+        if paid_ids is not None and document["id"] not in paid_ids:
+            continue
         need = document.get("podsumowanie_pismo") is None and document.get("tresc")
         if document.get("status") == "udzielono" and document.get("tresc_odpowiedzi"):
             need = need or not document.get("podsumowanie_odpowiedz")
         if need:
             summarize.summarize(document)
+            done += 1
+            if checkpoint and done % CHECKPOINT_EVERY == 0:
+                checkpoint()
 
 
 def write_review(documents: list, today: str, failed: list = None) -> str:
@@ -177,21 +238,19 @@ def _main() -> None:
     parser.add_argument("--no-ocr", action="store_true", help="pomin OCR skanow")
     parser.add_argument("--no-llm", action="store_true", help="pomin model jezykowy (tagi, miejsca, podsumowania)")
     parser.add_argument("--max-pages", type=int, default=None, help="limit stron listy (testy)")
-    parser.add_argument("--max-docs", type=int, default=None, help="limit dokumentow (testy)")
+    parser.add_argument("--max-docs", type=int, default=None,
+                        help="limit dokumentow z BIP (proba); OCR i model tylko dla nich")
+    parser.add_argument("--max-process", type=int, default=None,
+                        help="najwyzej tyle pism z platnym OCR/modelem w tym przebiegu (reszta w kolejnych)")
+    parser.add_argument("--plan", action="store_true",
+                        help="tylko pokaz, ile PDF-ow pojdzie do OCR i ile pism do modelu (bez kosztow)")
     parser.add_argument("--build-only", action="store_true", help="tylko przebudowa stron (bez BIP)")
     parser.add_argument("--relocate", action="store_true", help="bez BIP: ponowna lokalizacja i przebudowa stron")
     parser.add_argument("--refresh-geo", action="store_true", help="pobierz na nowo granice/ulice/adresy z OSM")
     parser.add_argument("--probe-kluby", action="store_true", help="wypisz ID kategorii klubow z wyszukiwarki BIP")
-    parser.add_argument("--sprawdz-filtr", action="store_true", help="porownaj liczbe wynikow BIP: wszystkie kluby vs BiZU")
     args = parser.parse_args()
     config.load_secrets()
     today = dt.date.today().isoformat()
-
-    if args.sprawdz_filtr:
-        for label, info in fetch.compare_filters().items():
-            print("%-10s razem: %s, na stronie: %d, pierwsze: %s" % (
-                label, info["razem"], info["na_stronie"], ", ".join(info["pierwsze"])))
-        return
 
     if args.probe_kluby:
         for category_id, label in fetch.probe_club_categories():
@@ -215,7 +274,8 @@ def _main() -> None:
         for document in documents:
             kluby.assign(document, clubs_cfg, radni_cfg)
         if args.relocate:
-            _locate_documents(documents, gaz, use_llm)
+            paid_ids = select_paid(documents, None, args.max_process) if args.max_process else None
+            _locate_documents(documents, gaz, use_llm, paid_ids)
         classify.apply_overrides(documents, classify.load_overrides())
         if args.relocate:
             save_documents(documents)
@@ -231,6 +291,19 @@ def _main() -> None:
     if args.max_docs:
         listing = listing[:args.max_docs]
     print("BIP: %d dokumentow (w bazie: %d)" % (len(listing), len(catalog)))
+
+    # zakres płatnej pracy: próbka (--max-docs) -> tylko pisma z próbki
+    scope_ids = {entry["id"] for entry in listing} if args.max_docs else None
+
+    if args.plan:
+        known = list(catalog.values())
+        new = [e for e in listing if e["id"] not in catalog]
+        plan = paid_plan(known, select_paid(known, scope_ids, args.max_process))
+        print("PLAN (bez kosztow): nowych pism z BIP: %d (ich PDF-y dojda do OCR)" % len(new))
+        print("  z bazy: pism z platnym etapem: %(pisma)d, OCR pism: %(ocr_pism)d, "
+              "OCR odpowiedzi: %(ocr_odpowiedzi)d, do modelu: %(do_modelu)d" % plan)
+        print("  model: %s" % (llm.provider() if use_llm else "wylaczony"))
+        return
 
     taxonomy = classify.load_taxonomy()
     refreshed_ids = []
@@ -263,18 +336,31 @@ def _main() -> None:
     for document in documents:
         kluby.assign(document, clubs_cfg, radni_cfg)
 
+    paid_ids = select_paid(documents, scope_ids, args.max_process)
+    plan = paid_plan(documents, paid_ids)
+    print("Platny etap: %(pisma)d pism, OCR pism: %(ocr_pism)d, OCR odpowiedzi: %(ocr_odpowiedzi)d, "
+          "do modelu: %(do_modelu)d" % plan, flush=True)
+
+    def checkpoint():
+        # zapis w trakcie: przerwany przebieg nie traci opłaconego OCR/modelu
+        save_documents(list(catalog.values()))
+        print("  (zapisano stan)", flush=True)
+
     if not args.no_ocr:
-        _ocr_documents(catalog)
+        _ocr_documents(catalog, paid_ids, checkpoint)
+        checkpoint()
 
     for document in documents:
+        paid = use_llm and document["id"] in paid_ids
         # kategorie z OCR: nowe/zmienione pisma oraz (raz) pisma sklasyfikowane wcześniej bez modelu
-        upgrade = use_llm and document.get("tresc") and not document.get("tematy_llm_proba")
+        upgrade = paid and document.get("tresc") and not document.get("tematy_llm_proba")
         if not document.get("tematy") or document["id"] in refreshed_ids or upgrade:
-            classify.classify(document, taxonomy, use_llm=use_llm)
+            classify.classify(document, taxonomy, use_llm=paid)
 
-    _locate_documents(documents, gaz, use_llm)
+    _locate_documents(documents, gaz, use_llm, paid_ids)
+    checkpoint()
     if use_llm:
-        _summaries(documents)
+        _summaries(documents, paid_ids, checkpoint)
 
     classify.apply_overrides(documents, classify.load_overrides())
     save_documents(documents)
