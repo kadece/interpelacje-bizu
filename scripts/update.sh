@@ -17,6 +17,16 @@ if [ -z "$PY" ]; then
 fi
 
 git pull --rebase --autostash -q
+
+# Odswiezenie jednostek systemd z repo (m.in. harmonogram timera) - zmiany
+# z repo wchodza same po kazdym przebiegu. Nie moze zepsuc samego update'u.
+if [ -d "$HOME/.config/systemd/user" ] && [ -f deploy/interpelacje-update.timer ]; then
+  cp deploy/interpelacje-update.* "$HOME/.config/systemd/user/" && \
+    systemctl --user daemon-reload && \
+    systemctl --user restart interpelacje-update.timer || \
+    echo "UWAGA: nie udalo sie odswiezyc jednostek systemd" >&2
+fi
+
 "$PY" -m pipeline.run "$@"
 
 git add data docs

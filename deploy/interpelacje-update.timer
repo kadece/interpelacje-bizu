@@ -1,10 +1,10 @@
-# Raz w miesiącu, 1. dnia o 4:17 (czas lokalny serwera). Persistent=true nadrabia
-# przebieg, jeśli serwer był wtedy wyłączony.
+# Raz w tygodniu, w poniedziałki o 4:17 (czas lokalny serwera). Persistent=true
+# nadrabia przebieg, jeśli serwer był wtedy wyłączony.
 [Unit]
-Description=Comiesięczna aktualizacja interpelacji Rady Dzielnicy Ursus
+Description=Tygodniowa aktualizacja interpelacji Rady Dzielnicy Ursus
 
 [Timer]
-OnCalendar=*-*-01 04:17:00
+OnCalendar=Mon *-*-* 04:17:00
 Persistent=true
 RandomizedDelaySec=20min
 
