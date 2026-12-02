@@ -48,6 +48,10 @@ a { color: #1d4ed8; }
 }
 .chip:hover { border-color: #9aa3af; }
 .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* "Ogólne" w filtrach MSI - pisma bez przypisanego obszaru, wyróżnione kolorem */
+.chip.msi-ogolne { border-style: dashed; border-color: #c4b5fd; color: #6d28d9; }
+.chip.msi-ogolne:hover { border-color: #7c3aed; }
+.chip.msi-ogolne.active { background: #7c3aed; border-color: #7c3aed; border-style: solid; color: #fff; }
 .club-chip .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
 .club-chip.active { background: var(--c); border-color: var(--c); }
 .club-chip.active .dot { background: #fff; }
@@ -103,6 +107,8 @@ a { color: #1d4ed8; }
 /* znaczniki */
 .mk { background: none; border: 0; }
 .mk svg { display: block; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35)); }
+/* wszystkie punkty jednego pisma po otwarciu okienka */
+.mk-hl svg { filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.9)) drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35)); }
 .cl { background: none; border: 0; }
 .cl div {
   width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center;
@@ -145,15 +151,16 @@ a { color: #1d4ed8; }
 .urzad { background: none; border: 0; }
 .urzad-pin {
   position: relative; width: 40px; height: 40px; margin: 2px; border-radius: 10px;
-  background: #1e2430; color: #fff; display: flex; align-items: center; justify-content: center;
-  border: 2px solid #fff; box-shadow: 0 0 0 2px #1e2430, 0 2px 6px rgba(0,0,0,.35);
+  background: #fff; color: #fff; display: flex; align-items: center; justify-content: center;
+  border: 2px solid #1e2430; box-shadow: 0 2px 6px rgba(0,0,0,.35);
 }
+.urzad-pin img { display: block; border-radius: 4px; }
 .urzad-n {
   position: absolute; top: -10px; right: -12px; min-width: 22px; height: 20px; padding: 0 5px; border-radius: 10px;
   background: #fff; color: #1e2430; border: 2px solid #1e2430; font-size: 11px; font-weight: 700;
   display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums;
 }
-.legend .urzad-key { width: 11px; height: 11px; border-radius: 3px; background: #1e2430; display: inline-block; }
+.legend .urzad-key { width: 12px; height: 12px; border-radius: 3px; background: #fff url("herb-ursus.png") center/cover no-repeat; border: 1px solid #1e2430; display: inline-block; }
 .pop-nomap { font-size: 11.5px; color: #fff; background: #1e2430; border-radius: 5px; padding: 2px 7px; margin-bottom: 6px; display: inline-block; }
 .pop-list { margin: 4px 0 6px; padding-left: 18px; font-size: 12.5px; }
 .pop-list li { margin: 2px 0; }
@@ -186,6 +193,7 @@ a { color: #1d4ed8; }
 .bar-row:hover { background: #f1f3f6; color: var(--ink); }
 .bar-row[aria-pressed="true"] { background: #e6ebf1; color: var(--ink); font-weight: 600; }
 .bar-row .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-row .radny-club { font-weight: 700; }
 .bar-row .track { height: 10px; }
 .bar-row .fill { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--bar, var(--accent)); }
 .bar-row .val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }

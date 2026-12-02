@@ -153,7 +153,8 @@ def map_filters(documents: list) -> dict:
         topics = []
     used = {t for d in documents for t in d.get("tematy") or []}
     topics = [t for t in topics if t in used] + sorted(used - set(topics) - {"inne"})
-    return {"msi": list(config.MSI_ORDER), "kategorie": topics}
+    # "Ogólne" na końcu: pisma bez przypisanego obszaru MSI (cała dzielnica / sprawy ogólne)
+    return {"msi": list(config.MSI_ORDER) + ["Ogólne"], "kategorie": topics}
 
 
 def build_map(documents: list, clubs_cfg: dict, gaz_data, env: Environment) -> None:
@@ -181,8 +182,10 @@ def build_map(documents: list, clubs_cfg: dict, gaz_data, env: Environment) -> N
             msi=filters["msi"], kategorie=filters["kategorie"])),
         encoding="utf-8",
     )
-    for name in ("mapa.js", "mapa.css"):
-        (config.MAP_DIR / name).write_bytes((config.STATIC_DIR / name).read_bytes())
+    for name in ("mapa.js", "mapa.css", "herb-ursus.png"):
+        source = config.STATIC_DIR / name
+        if source.exists():   # herb jest opcjonalny
+            (config.MAP_DIR / name).write_bytes(source.read_bytes())
 
 
 def build_site(documents: list, radni: list, clubs_cfg: dict = None, gaz_data=None) -> None:

@@ -13,6 +13,15 @@
   var urzadMarker = null, noPlaceNow = [];
   var state = emptyState();
   var msiLayers = {};
+
+  // Pismo bez obszaru MSI (cała dzielnica / sprawy ogólne) trafia do filtra "Ogólne".
+  var MSI_OGOLNE = "Ogólne";
+  var OGOLNE_COLOR = "#7C3AED";
+  // radny -> dominujący klub (do kolorowania na wykresie i w selektorze)
+  var RADNY_KLUB = {};
+  // id aktualnie podświetlanego pisma (wiele punktów na mapie)
+  var highlightedId = null;
+
   var map, cluster, markers = {};
   var LIST_STEP = 200;
   function popupWidth() { return Math.max(220, Math.min(340, window.innerWidth - 70)); }
@@ -59,6 +68,7 @@
     return Math.max(0, Math.round((Date.now() - then.getTime()) / 86400000));
   }
   function clubColor(code) { return (CLUBS[code] || CLUBS.inne || { kolor: "#888" }).kolor; }
+  function msiValues(doc) { var m = doc.msi || []; return m.length ? m : [MSI_OGOLNE]; }
   function clubLabel(code) { return code === "inne" ? "inni" : code; }
   function typeOf(doc) { return TYPES.indexOf(doc.typ) >= 0 ? doc.typ : "interpelacja"; }
   function cap(text) { text = String(text || ""); return text.charAt(0).toUpperCase() + text.slice(1); }
@@ -72,7 +82,7 @@
     return '<circle cx="12" cy="12" r="9" ' + attrs + "/>";
   }
 
-  function markerHtml(doc, approx) {
+  function markerHtml(doc, approx, hl) {
     var colors = doc.kluby.map(clubColor);
     var fill = colors[0];
     var defs = "";
@@ -90,11 +100,29 @@
     var attrs = approx
       ? 'fill="' + fill + '" fill-opacity="0.35" stroke="' + colors[0] + '" stroke-width="2" stroke-dasharray="3 2"'
       : 'fill="' + fill + '" stroke="#fff" stroke-width="2"';
-    return '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">' + defs + shapeSvg(typeOf(doc), attrs) + "</svg>";
+    // podświetlenie: wszystkie punkty tego samego pisma dostają obwódkę
+    var ring = hl ? '<circle cx="12" cy="12" r="11" fill="none" stroke="#f59e0b" stroke-width="2.2"/>' : "";
+    return '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">' + ring + defs + shapeSvg(typeOf(doc), attrs) + "</svg>";
   }
 
-  function makeIcon(doc, approx) {
-    return L.divIcon({ className: "mk", html: markerHtml(doc, approx), iconSize: [24, 24], iconAnchor: [12, 12], popupAnchor: [0, -10] });
+  function makeIcon(doc, approx, hl) {
+    return L.divIcon({ className: "mk" + (hl ? " mk-hl" : ""), html: markerHtml(doc, approx, hl), iconSize: [24, 24], iconAnchor: [12, 12], popupAnchor: [0, -10] });
+  }
+
+  // Jedno pismo może mieć kilka punktów na mapie - przy otwarciu okienka
+  // podświetlamy wszystkie jego znaczniki.
+  function setHighlight(docId) {
+    if (highlightedId === docId) return;
+    var prev = highlightedId;
+    highlightedId = docId;
+    [prev, docId].forEach(function (id) {
+      if (!id || !markers[id]) return;
+      var doc = byId[id];
+      markers[id].forEach(function (m) {
+        m.setIcon(makeIcon(doc, m.options.approx, id === highlightedId));
+        m.setZIndexOffset(id === highlightedId ? 1000 : 0);
+      });
+    });
   }
 
   function clusterIcon(group) {
@@ -165,7 +193,7 @@
 
   function statValues(doc, key) {
     if (key === "klub") return doc.kluby;
-    if (key === "msi") return doc.msi || [];
+    if (key === "msi") return msiValues(doc);
     if (key === "kat") return doc.tem || [];
     if (key === "radny") return doc.radni || [];
     if (key === "miejsca") {
@@ -195,11 +223,21 @@
       var share = Math.round(100 * entry[1] / total);
       var color = key === "klub" ? ' style="--bar:' + clubColor(entry[0]) + '"' : "";
       var full = key === "klub" && CLUBS[entry[0]] ? CLUBS[entry[0]].nazwa : label;
+      var labelHtml = esc(label);
+      if (key === "msi" && entry[0] === MSI_OGOLNE) color = ' style="--bar:' + OGOLNE_COLOR + '"';
+      if (key === "radny") {
+        var club = RADNY_KLUB[entry[0]];
+        if (club) {
+          color = ' style="--bar:' + clubColor(club) + '"';
+          labelHtml = esc(entry[0]) + ' <b class="radny-club" style="color:' + clubColor(club) + '">(' + esc(clubLabel(club)) + ")</b>";
+          full = entry[0] + " (" + ((CLUBS[club] || {}).nazwa || clubLabel(club)) + ")";
+        }
+      }
       return '<button type="button" class="bar-row" data-key="' + key + '" data-value="' + esc(entry[0]) + '"' +
         (key !== "miejsca" ? ' aria-pressed="' + isActive(key, entry[0]) + '"' : "") +
         ' aria-label="' + esc(full + ": " + entry[1] + " pism (" + share + "%)") + '"' +
         ' data-tip="' + esc("<b>" + esc(full) + "</b><br>" + entry[1] + " pism · " + share + "% wybranych") + '">' +
-        '<span class="name">' + esc(label) + "</span>" +
+        '<span class="name">' + labelHtml + "</span>" +
         '<span class="track"><span class="fill"' + color + ' data-w="' + (100 * entry[1] / max).toFixed(1) + '"></span></span>' +
         '<span class="val">' + entry[1] + "</span></button>";
     }).join("");
@@ -309,7 +347,7 @@
 
   function matches(doc, skip) {
     if (skip !== "klub" && state.klub.length && !doc.kluby.some(function (c) { return state.klub.indexOf(c) >= 0; })) return false;
-    if (skip !== "msi" && state.msi.length && !(doc.msi || []).some(function (m) { return state.msi.indexOf(m) >= 0; })) return false;
+    if (skip !== "msi" && state.msi.length && !msiValues(doc).some(function (m) { return state.msi.indexOf(m) >= 0; })) return false;
     if (skip !== "kat" && state.kat.length && !(doc.tem || []).some(function (k) { return state.kat.indexOf(k) >= 0; })) return false;
     if (state.typ.length && state.typ.indexOf(typeOf(doc)) < 0) return false;
     if (state.status.length) {
@@ -358,7 +396,7 @@
       var tally = {};
       docs.forEach(function (d) {
         if (!matches(d, pair[0])) return;
-        (d[pair[1]] || []).forEach(function (v) { tally[v] = (tally[v] || 0) + 1; });
+        statValues(d, pair[0]).forEach(function (v) { tally[v] = (tally[v] || 0) + 1; });
       });
       Array.prototype.forEach.call(document.querySelectorAll("[data-count-" + pair[0] + "]"), function (el) {
         el.textContent = tally[el.getAttribute("data-count-" + pair[0])] || 0;
@@ -413,8 +451,7 @@
   function urzadIcon(n) {
     return L.divIcon({
       className: "urzad",
-      html: '<div class="urzad-pin" title="Pisma bez wskazanego miejsca"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">' +
-        '<path d="M12 2 2 7v2h20V7L12 2Zm-7 9v7H3v3h18v-3h-2v-7h-3v7h-2.5v-7h-3v7H8v-7H5Z" fill="currentColor"/></svg>' +
+      html: '<div class="urzad-pin" title="Pisma bez wskazanego miejsca — Urząd Dzielnicy Ursus"><img src="herb-ursus.png" alt="Herb Ursusa" width="24" height="28">' +
         '<span class="urzad-n">' + n + "</span></div>",
       iconSize: [44, 44], iconAnchor: [22, 22], popupAnchor: [0, -20]
     });
@@ -567,6 +604,19 @@
     });
   }
 
+  function buildRadnyKluby() {
+    var tally = {};
+    docs.forEach(function (d) {
+      (d.radni || []).forEach(function (name) {
+        var clubs = tally[name] = tally[name] || {};
+        d.kluby.forEach(function (c) { clubs[c] = (clubs[c] || 0) + 1; });
+      });
+    });
+    Object.keys(tally).forEach(function (name) {
+      RADNY_KLUB[name] = Object.keys(tally[name]).sort(function (a, b) { return tally[name][b] - tally[name][a]; })[0];
+    });
+  }
+
   function fillRadni() {
     var counts = {};
     docs.forEach(function (d) { (d.radni || []).forEach(function (name) { counts[name] = (counts[name] || 0) + 1; }); });
@@ -575,7 +625,8 @@
     Object.keys(counts).sort(collator.compare).forEach(function (name) {
       var option = document.createElement("option");
       option.value = name;
-      option.textContent = name + " (" + counts[name] + ")";
+      var club = RADNY_KLUB[name];
+      option.textContent = name + (club ? " (" + clubLabel(club) + ")" : "") + " · " + counts[name];
       select.appendChild(option);
     });
   }
@@ -585,16 +636,19 @@
       markers[doc.id] = doc.pts.map(function (point, index) {
         var marker = L.marker([point[0], point[1]], {
           icon: makeIcon(doc, point[2] === "obszar"),
+          approx: point[2] === "obszar",
           clubs: doc.kluby,
           title: cap(doc.typ) + " nr " + doc.nr + " — " + (doc.temat || ""),
           keyboard: true
         });
         marker.bindPopup(function () { return popupHtml(doc, index); }, { maxWidth: popupWidth(), autoPanPadding: [12, 12] });
         marker.on("popupopen", function () {
+          setHighlight(doc.id);
           var item = document.querySelector('.item[data-id="' + doc.id + '"]');
           Array.prototype.forEach.call(document.querySelectorAll(".item.focus"), function (el) { el.classList.remove("focus"); });
           if (item) { item.classList.add("focus"); item.scrollIntoView({ block: "nearest" }); }
         });
+        marker.on("popupclose", function () { setHighlight(null); });
         return marker;
       });
     });
@@ -672,6 +726,7 @@
       ORDER = DATA.kolejnosc || Object.keys(CLUBS);
       docs = (DATA.dokumenty || []).slice();
       docs.forEach(prepare);
+      buildRadnyKluby();
       docs.sort(function (a, b) { return (b.data || "").localeCompare(a.data || "") || String(b.id).localeCompare(String(a.id)); });
       docs.forEach(function (d) { byId[d.id] = d; });
       document.getElementById("stan").textContent = DATA.stan ? "stan na " + fmtDate(DATA.stan) : "";
