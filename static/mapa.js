@@ -451,7 +451,7 @@
   function urzadIcon(n) {
     return L.divIcon({
       className: "urzad",
-      html: '<div class="urzad-pin" title="Pisma bez wskazanego miejsca — Urząd Dzielnicy Ursus"><img src="herb-ursus.png" alt="Herb Ursusa" width="24" height="28">' +
+      html: '<div class="urzad-pin" title="Pisma bez wskazanego miejsca — Urząd Dzielnicy Ursus"><img src="herb-ursus.png" alt="Herb Ursusa" width="30" height="36">' +
         '<span class="urzad-n">' + n + "</span></div>",
       iconSize: [44, 44], iconAnchor: [22, 22], popupAnchor: [0, -20]
     });
