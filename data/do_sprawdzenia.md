@@ -1,13 +1,15 @@
-# Do sprawdzenia (stan na 2026-12-01)
+# Do sprawdzenia (stan na 2026-12-08)
 
-Dokumentów: 830 · na mapie: 715 · bez miejsca: 68 · nierozpoznane: 47
+Dokumentów: 870 · na mapie: 752 · bez miejsca: 69 · nierozpoznane: 49
 
-Kluby: BiZU 360, KO 300, PiS 91, SOwU 79
+Kluby: BiZU 375, KO 315, PiS 98, SOwU 82
 
 Poprawki wpisuj w `overrides.yml` (pole `lokalizacje`) albo dopisz miejsce do `config/miejsca.yml`.
 
 ## Nierozpoznane miejsca
 
+- [zapytanie-252](https://bip.warszawa.pl/web/ursus/-/bakowski-karol-zapytanie-nr-252) — rozwoju działalności Centrum Kultury Ursus oraz rotacji pracowników w jej ramach — pominięty adres (nagłówek/urząd): Plac Czerwca 1976 roku 1
+- [interpelacja-636](https://bip.warszawa.pl/web/ursus/-/bakowski-karol-interpelacja-nr-636) — kosztów najmu boiska na terenie Ośrodka Sportu i Rekreacji w Dzielnicy Ursus — pominięty adres (nagłówek/urząd): Plac Czerwca 1976 roku 1
 - [zapytanie-228](https://bip.warszawa.pl/web/ursus/-/chmielewski-adam-zapytanie-nr-228) — połączenie komunikacji miejskiej do stacji metra Karolin — pominięty adres (nagłówek/urząd): Plac Czerwca 1976 roku 1
 - [zapytanie-224](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-224) — otwarcia połączenia ul. Prystora z Alejami Jerozolimskimi — brak skrzyżowania Aleksandra Prystora / Aleje Jerozolimskie
 - [zapytanie-200](https://bip.warszawa.pl/web/ursus/-/markowski-kazimierz-zapytanie-nr-200) — połączenia ul. Aleksandra Prystora z Alejami Jerozolimskimi — brak skrzyżowania Aleksandra Prystora / Aleje Jerozolimskie
@@ -58,6 +60,8 @@ Poprawki wpisuj w `overrides.yml` (pole `lokalizacje`) albo dopisz miejsce do `c
 
 ## Na mapie, ale część wzmianek odrzucona
 
+- [zapytanie-240](https://bip.warszawa.pl/web/ursus/-/chmielewski-adam-zapytanie-nr-240) — nieznana ulica (spoza Ursusa?): Grzybowcówki
+- [zapytanie-239](https://bip.warszawa.pl/web/ursus/-/chmielewski-adam-zapytanie-nr-239) — nieznany obiekt: Stacja metra Karolin
 - [zapytanie-234](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-234) — brak skrzyżowania Herbu Oksza / Hennela
 - [zapytanie-232](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-232) — brak skrzyżowania Posag 7 Panien / Warszawska
 - [interpelacja-634](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-interpelacja-nr-634) — nieznany obiekt: Eko Park
@@ -166,6 +170,7 @@ Poprawki wpisuj w `overrides.yml` (pole `lokalizacje`) albo dopisz miejsce do `c
 
 ## Bez miejsca (pismo nie wymienia ulicy ani obiektu - do przejrzenia)
 
+- [interpelacja-641](https://bip.warszawa.pl/web/ursus/-/puchalski-grzegorz-interpelacja-nr-641) — zakupienia i zamontowania uchwytów do wywieszania flag na słupach oświetleniowych na terenie dzielnicy Ursus m. st. Wars
 - [zapytanie-230](https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-zapytanie-nr-230) — ankiety dotyczącej sposobów docierania do szkoły
 - [interpelacja-632](https://bip.warszawa.pl/web/ursus/-/markowski-kazimierz-interpelacja-nr-632) — istotnych różnic w wysokości środków na zadania bieżące spoza zakresu edukacji przypadających na jednego mieszkańca posz
 - [zapytanie-226](https://bip.warszawa.pl/web/ursus/-/markowski-kazimierz-zapytanie-nr-226) — pisma o tym, że płot przekracza granicę działki
