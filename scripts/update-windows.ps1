@@ -37,6 +37,16 @@ function Invoke-Logged([string]$Exe, [string[]]$Arguments) {
     return $LASTEXITCODE
 }
 
+function Repair-Unmerged([string]$Stage) {
+    # Pliki w konflikcie (np. po nieudanym "Applied autostash") blokują pull i commit.
+    # Bierzemy wersję z repo (HEAD); lokalne zmiany zostają w "git stash list" - nic nie ginie.
+    $unmerged = @(& $Git diff --name-only --diff-filter=U 2>$null | Where-Object { $_ })
+    if ($unmerged.Count -eq 0) { return }
+    Write-Log ("UWAGA ($Stage): pliki w konflikcie - przywracam wersje z repo: " + ($unmerged -join ", "))
+    Invoke-Logged $Git (@("checkout", "HEAD", "--") + $unmerged) | Out-Null
+    Write-Log "    lokalne zmiany zachowane w schowku (git stash list)"
+}
+
 # --- blokada: dwa przebiegi naraz psułyby data/interpelacje.json
 $LockPath = Join-Path $Repo ".update.lock"
 try {
@@ -64,7 +74,9 @@ try {
     if (-not (Test-Path $Py)) { throw "Brak .venv - utworz: python -m venv .venv; .venv\Scripts\pip install -r pipeline\requirements.txt" }
     if (-not (Test-Path (Join-Path $Repo "secrets.env"))) { Write-Log "UWAGA: brak secrets.env - przebieg bez Mistrala (tylko slowniki)" }
 
+    Repair-Unmerged "przed pull"
     if ((Invoke-Logged $Git @("pull", "--rebase", "--autostash", "-q")) -ne 0) { throw "git pull nie powiodl sie" }
+    Repair-Unmerged "po pull"
 
     $env:PYTHONIOENCODING = "utf-8"
     $env:PYTHONUNBUFFERED = "1"
