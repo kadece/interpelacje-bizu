@@ -153,17 +153,17 @@ a { color: #1d4ed8; }
 .urzad { background: none; border: 0; }
 .urzad-pin {
   position: relative; width: 40px; height: 40px; margin: 2px; border-radius: 10px;
-  background: #fff; color: #fff; display: flex; align-items: center; justify-content: center;
-  border: 2px solid #1e2430; box-shadow: 0 2px 6px rgba(0,0,0,.35);
+  background: #008f61; color: #fff; display: flex; align-items: center; justify-content: center;
+  border: 2px solid #fff; box-shadow: 0 0 0 2px #00663f, 0 2px 6px rgba(0,0,0,.35);
 }
-.urzad-pin img { display: block; width: 30px !important; height: 36px; border-radius: 4px; }
+.urzad-pin img { display: block; width: 17px !important; height: 32px; }
 .urzad-n {
   position: absolute; top: -10px; right: -12px; min-width: 22px; height: 20px; padding: 0 5px; border-radius: 10px;
   background: #fff; color: #1e2430; border: 2px solid #1e2430; font-size: 11px; font-weight: 700;
   display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums;
 }
-.legend .urzad-key { width: 12px; height: 12px; border-radius: 3px; background: #fff url("herb-ursus-pin@2x.png") center/contain no-repeat; border: 1px solid #1e2430; display: inline-block; }
-.pop-nomap { font-size: 11.5px; color: #fff; background: #1e2430; border-radius: 5px; padding: 2px 7px; margin-bottom: 6px; display: inline-block; }
+.legend .urzad-key { width: 12px; height: 12px; border-radius: 3px; background: #008f61 url("niedzwiadek.png") center/auto 10px no-repeat; display: inline-block; }
+.pop-nomap { font-size: 11.5px; color: #fff; background: #008f61; border-radius: 5px; padding: 2px 7px; margin-bottom: 6px; display: inline-block; }
 .pop-list { margin: 4px 0 6px; padding-left: 18px; font-size: 12.5px; }
 .pop-list li { margin: 2px 0; }
 .only-bez { margin: -4px 18px 8px; font-size: 0.8rem; color: var(--ink); background: #eef0f3; border-radius: 7px; padding: 5px 9px; }
