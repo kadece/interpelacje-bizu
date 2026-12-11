@@ -1,0 +1,330 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Daukszu WWW",
+    "version": "3.0",
+    "description": "WordPress REST API daukszu.pl. Wersja 3.0: uploadMedia wymaga naglowka Content-Disposition, a body to surowe bajty pliku (bez kodowania base64 - poprawka bledu rest_upload_sideload_error)."
+  },
+  "servers": [
+    {
+      "url": "https://daukszu.pl/wp-json"
+    }
+  ],
+  "paths": {
+    "/wp/v2/posts": {
+      "get": {
+        "operationId": "listPosts",
+        "summary": "Listposts",
+        "description": "Lista wpisow",
+        "parameters": [
+          {
+            "name": "per_page",
+            "in": "query",
+            "description": "Ile wpisow zwrocic (max 100)",
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Szukana fraza",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createPost",
+        "summary": "Createpost",
+        "description": "Tworzy nowy wpis na daukszu.pl",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "description": "Tytul wpisu"
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "Tresc wpisu w formacie HTML"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": ["draft", "publish", "pending", "private"],
+                    "description": "draft (szkic) lub publish (publikacja)"
+                  },
+                  "date": {
+                    "type": "string",
+                    "description": "Data publikacji ISO 8601, np. 2026-12-04T09:00:00+01:00"
+                  },
+                  "excerpt": {
+                    "type": "string",
+                    "description": "Zajawka wpisu (opcjonalna)"
+                  },
+                  "categories": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "Lista ID kategorii"
+                  },
+                  "featured_media": {
+                    "type": "integer",
+                    "description": "ID obrazka wyróżniającego (wgranego przez uploadMedia)"
+                  }
+                },
+                "required": ["title", "content"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "201": {
+            "description": "Utworzono"
+          }
+        }
+      }
+    },
+    "/wp/v2/posts/{id}": {
+      "get": {
+        "operationId": "getPost",
+        "summary": "Getpost",
+        "description": "Pobierz wpis po ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "operationId": "updatePost",
+        "summary": "Updatepost",
+        "description": "Aktualizuje istniejacy wpis o danym ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "description": "Nowy tytul wpisu"
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "Nowa tresc wpisu w formacie HTML"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": ["draft", "publish", "pending", "private"],
+                    "description": "Nowy status wpisu"
+                  },
+                  "date": {
+                    "type": "string",
+                    "description": "Data publikacji ISO 8601"
+                  },
+                  "excerpt": {
+                    "type": "string",
+                    "description": "Nowa zajawka"
+                  },
+                  "categories": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "Nowa lista ID kategorii"
+                  },
+                  "featured_media": {
+                    "type": "integer",
+                    "description": "Nowe ID obrazka wyróżniającego"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deletePost",
+        "summary": "Deletepost",
+        "description": "Usuwa wpis o danym ID (wrzuca do kosza)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "force",
+            "in": "query",
+            "description": "true = usun trwale, bez kosza",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/wp/v2/media": {
+      "get": {
+        "operationId": "listMedia",
+        "summary": "Listmedia",
+        "description": "Lista mediow (zdjec)",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Szukana fraza",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "operationId": "uploadMedia",
+        "summary": "Uploadmedia",
+        "description": "Wgrywa zdjecie do biblioteki mediow; zwraca obiekt z polem id do uzycia jako featured_media",
+        "parameters": [
+          {
+            "name": "title",
+            "in": "query",
+            "description": "Tytul pliku",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "alt_text",
+            "in": "query",
+            "description": "Tekst alternatywny",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Content-Disposition",
+            "in": "header",
+            "required": true,
+            "description": "Wymagany przez WordPress przy wgrywaniu pliku; musi zawierac nazwe pliku, np. attachment; filename=\"zdjecie-giserska.jpg\"",
+            "schema": {
+              "type": "string",
+              "default": "attachment; filename=\"wgrane-zdjecie.jpg\""
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "maxLength": 4128768
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "201": {
+            "description": "Utworzono"
+          }
+        }
+      }
+    },
+    "/wp/v2/categories": {
+      "get": {
+        "operationId": "listCategories",
+        "summary": "Listcategories",
+        "description": "Lista kategorii",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  }
+}
