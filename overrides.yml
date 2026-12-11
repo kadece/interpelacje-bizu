@@ -14,3 +14,10 @@
 #
 # wniosek-45:                    # świadomie bez mapy
 #   lokalizacje: []
+
+# Interpelacja 410: działka nr 26 obrębu 2-11-15 (teren Oriflame) ma adres
+# Bohaterów Warszawy 2 (02-495 Warszawa), a nie "Posag 7 Panien 26" (MSI: Skorosze).
+interpelacja-410:
+  obszary: ["Skorosze"]
+  lokalizacje:
+    - {nazwa: "Bohaterów Warszawy 2", lat: 52.190176, lon: 20.898304, precyzja: "adres"}
