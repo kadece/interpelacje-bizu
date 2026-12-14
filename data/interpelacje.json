@@ -1,5 +1,318 @@
 [
  {
+  "typ": "interpelacja",
+  "numer": 650,
+  "data": "2026-12-03",
+  "temat": "braku wcześniejszego poinformowania Rady Dzielnicy oraz mieszkańców o zmianie organizacji ruchu na ul. Ryżowej",
+  "radny": "Dratkiewicz Stanisław",
+  "klub": "Prawo I Sprawiedliwość",
+  "kadencja": "2024-2029",
+  "status": "nie udzielono",
+  "pdf_pismo_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-12-02_650.pdf/567710b6-ef07-58e1-401e-08875e0faba8?t=1796742321605",
+  "pdf_pismo_nazwa": "2026-12-02_650.pdf",
+  "pdf_odpowiedz_url": null,
+  "pdf_odpowiedz_nazwa": null,
+  "id": "interpelacja-650",
+  "slug": "dratkiewicz-stanislaw-interpelacja-nr-650",
+  "url_bip": "https://bip.warszawa.pl/web/ursus/-/dratkiewicz-stanislaw-interpelacja-nr-650",
+  "pierwsze_pobranie": "2026-12-14",
+  "created": "2026-12-14",
+  "radni": [
+   "Dratkiewicz Stanisław"
+  ],
+  "kluby": [
+   "PiS"
+  ],
+  "tresc": "Znak spuszy EZD: UD-XKWOR.0003.169.2026\n\nWarszawa, dnia 03.12.2026 r.\n\nStanisław Dratkiewicz\n\nRadny Dzielnicy Ursus\n\nMiasta Stołecznego Warszawy\n\nPl. Czerwca 1976r. nr 1\n\n02-495 Warszawa\n\nZarząd Dzielnicy Ursus\n03.12.2026\n\nPan\n\nBogdan Olesiński\n\nBurmistrz Dzielnicy Ursus\n\nMiasta Stołecznego Warszawy\n\nza pośrednictwem\n\nPana\n\nDariusza Pastora\n\nPrzewodniczącego Rady\n\nDzielnicy Ursus Miasta Stołecznego Warszawy\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWY\nSEKRETARIAT RADY\nDLA DZIELNICY URSUS\n\nWpłynęło dnia 03.12.2026\n\nL. dz. 563/26\n\nPodpis\n\n# INTERPELACJA\n\n650\n\nw sprawie braku wcześniejszego poinformowania Rady Dzielnicy oraz mieszkańców o zmianie organizacji ruchu na ul. Ryżowej\n\nw związku z rozpoczętą 27 listopada br. przebudową ul. Ryżowej (na odcinku od ul. Dzieci Warszawy do Al. 4 Czerwca 1989 r.) i wprowadzeniem tam ruchu jednokierunkowego na okres około miesiąca, zwracam się o wyjaśnienie przyczyny rażącego opóźnienia w komunikacji w tej tak ważnej dla mieszkańców sprawie.\n\nMimo wielokrotnych wcześniejszych wniosków i próśb radnych o przekazywanie informacji o planowanych utrudnieniach z odpowiednim wyprzedzeniem, Zarząd Dzielnicy nie poinformował o tym fakcie Rady Dzielnicy – ani podczas posiedzeń komisji, ani na sesji. Oficjalny komunikat na stronie internetowej Urzędu Dzielnicy ukazał się dopiero 25 listopada (a w mediach społecznościowych 26 listopada), czyli zaledwie na dwa dni przed wprowadzeniem zmian na jednym z kluczowych ciągów komunikacyjnych Ursusa.\n\nW związku z powyższym proszę o wyjaśnienie:\n\n1. Dlaczego informacja o tak istotnych utrudnieniach w ruchu została opublikowana dopiero na 48 godzin przed rozpoczęciem prac, mimo że inwestycja realizowana przez podmiot zewnętrzny (dewelopera) wymagała wcześniejszych uzgodnień czasowej organizacji ruchu?\n2. Dlaczego Zarząd Dzielnicy po raz kolejny pominął radnych w procesie informacyjnym, nie przekazując wiedzy o planowanym zamknięciu ulicy podczas obrad komisji oraz sesji Rady Dzielnicy?\n3. Jakie kroki zamierza podjąć Zarząd, aby w przyszłości zapewnić mieszkańcom oraz radnym dostęp do informacji o planowanych remontach i objazdach z odpowiednim wyprzedzeniem?\n\nZ poważaniem",
+  "ocr_engine": "mistral-ocr",
+  "ocr_quality": 0.82,
+  "obszary_tekst": [],
+  "tematy_llm_proba": true,
+  "tematy": [
+   "drogi i chodniki",
+   "planowanie i inwestycje",
+   "porządek i czystość"
+  ],
+  "tematy_zrodlo": "llm",
+  "obszary": [
+   "Skorosze"
+  ],
+  "lok_wzmianki": [
+   {
+    "rodzaj": "ulica",
+    "ulica": "Ryżowa"
+   },
+   {
+    "rodzaj": "skrzyżowanie",
+    "ulica": "Ryżowa",
+    "ulica2": "Dzieci Warszawy"
+   },
+   {
+    "rodzaj": "skrzyżowanie",
+    "ulica": "Ryżowa",
+    "ulica2": "Aleja 4 Czerwca 1989 r."
+   }
+  ],
+  "lok_wzmianki_zrodlo": "llm",
+  "lok_hash": "e533450e34d8",
+  "lokalizacje": [
+   {
+    "nazwa": "Ryżowa",
+    "lat": 52.1911,
+    "lon": 20.907241,
+    "precyzja": "ulica",
+    "zrodlo": "llm"
+   },
+   {
+    "nazwa": "Ryżowa / Dzieci Warszawy",
+    "lat": 52.192216,
+    "lon": 20.908196,
+    "precyzja": "skrzyzowanie",
+    "zrodlo": "llm"
+   },
+   {
+    "nazwa": "Ryżowa / Aleja 4 Czerwca 1989 r.",
+    "lat": 52.194889,
+    "lon": 20.910118,
+    "precyzja": "skrzyzowanie",
+    "zrodlo": "llm"
+   }
+  ],
+  "lokalizacja_problemy": [],
+  "lokalizacja_status": "ok",
+  "lok_gazetteer": "2026-11-28",
+  "msi": [
+   "Skorosze"
+  ],
+  "podsumowanie_pismo": "Radny Dzielnicy Ursus pyta o przyczyny opóźnienia w przekazaniu informacji o zmianie organizacji ruchu na ulicy Ryżowej, która została wprowadzona 27 listopada 2026 roku. Zmiana polegała na wprowadzeniu ruchu jednokierunkowego na odcinku od ulicy Dzieci Warszawy do Alei 4 Czerwca 1989 roku w związku z przebudową ulicy. Radny wskazuje, że oficjalny komunikat opublikowano dopiero 25 listopada na stronie internetowej Urzędu Dzielnicy oraz 26 listopada w mediach społecznościowych, co stanowiło zaledwie 48 godzin przed wprowadzeniem zmian. Pyta o powody takiego opóźnienia oraz o kroki, które Zarząd podejmie, aby w przyszłości zapewnić mieszkańcom i radnym dostęp do informacji o planowanych remontach i objazdach z odpowiednim wyprzedzeniem.",
+  "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus przekazuje, że informacja o zmianie organizacji ruchu na ulicy Ryżowej została opublikowana z uwagi na późne uzyskanie przez dewelopera ostatecznych decyzji administracyjnych dotyczących przebudowy. Zarząd podjął działania mające na celu skrócenie czasu informowania mieszkańców, jednak w tym przypadku nie było możliwości przekazania informacji z większym wyprzedzeniem. W przyszłości Zarząd zobowiązuje się do podejmowania dodatkowych działań mających na celu wcześniejsze informowanie radnych i mieszkańców o planowanych zmianach w organizacji ruchu.",
+  "podsumowanie_auto": true
+ },
+ {
+  "typ": "interpelacja",
+  "numer": 649,
+  "data": "2026-12-02",
+  "temat": "przebudowy ul. Ryżowej",
+  "radny": "Sowińska Karolina",
+  "klub": "Klub Radnych \"Bezpieczny i Zielony Ursus\"",
+  "kadencja": "2024-2029",
+  "status": "nie udzielono",
+  "pdf_pismo_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-12-02_649.pdf/5bd40624-43f1-3467-983d-b830d9e0727a?t=1796742339775",
+  "pdf_pismo_nazwa": "2026-12-02_649.pdf",
+  "pdf_odpowiedz_url": null,
+  "pdf_odpowiedz_nazwa": null,
+  "id": "interpelacja-649",
+  "slug": "sowinska-karolina-interpelacja-nr-649",
+  "url_bip": "https://bip.warszawa.pl/web/ursus/-/sowinska-karolina-interpelacja-nr-649",
+  "pierwsze_pobranie": "2026-12-14",
+  "created": "2026-12-14",
+  "radni": [
+   "Sowińska Karolina"
+  ],
+  "kluby": [
+   "BiZU"
+  ],
+  "tresc": "znak sprawy EZD: UD-X1-WOR.0003. 168.2026\n\nWarszawa, 02.12.2026 r.\n\nKarolina Sowińska\nRadna Dzielnicy Ursus\nMiasta Stołecznego Warszawy\nPl. Czerwca 1976r. nr 1\n02-495 Warszawa\n\nZanad Dzielnicz\nUrsus\n04.12.2026\n\nPan\nBogdan Olesiński\nBurmistrz Dzielnicy Ursus\nMiasta Stołecznego Warszawy\nza pośrednictwem\nPana\nDariusza Pastora\nPrzewodniczącego Rady\nDzielnicy Ursus Miasta Stołecznego Warszawy\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWY\nSEKRETARIAT RADY\nDLA DZIELNICY URSUS\nWpłynęło dnia 03.12.1026\nLid. 364126\nPodpis\n\nINTERPELACJA\n\n649\n\nw sprawie: przebudowy ul. Ryżowej\n\nzwracam się z wnioskiem o wprowadzenie zmian w celu poprawy komunikacji w dzielnicy w związku z przebudową ul. Ryżowej. Sugeruję wydłużenie sygnalizacji świetlnej na wyjeździe z Ursusa na Aleje Jerozolimskie. Mieszkańcy zgłaszają, że przy obecnym obciążeniu przejeżdżające raptem 3 samochody to zdecydowanie za mało, aby uporać się z korkiem, który powstał przez przebudowę. Na jej czas powinno się wydłużyć światła, aby więcej samochodów mogło wyjechać na jednych światłach. Skrzyżowanie Ryżowej z Dzieci Warszawy również zakorkowane. Może tutaj też da się zoptymalizować światła.\n\nCzemu przed przebudową najpierw nie zapewniono innej alternatywnej drogi wyjazdu? Czemu nie otwarto łącznika Prystora z Alejami Jerozolimskimi? Co stało na przeszkodzie i czemu nie zsynchronizowano planów, żeby przebudowa odbyła się dopiero po zabezpieczeniu dodatkowego przejazdu dla mieszkańców? Kiedy zostanie otwarty ten łącznik?\n\nKarolina Sowińska",
+  "ocr_engine": "mistral-ocr",
+  "ocr_quality": 0.88,
+  "obszary_tekst": [],
+  "tematy_llm_proba": true,
+  "tematy": [
+   "drogi i chodniki",
+   "transport publiczny",
+   "planowanie i inwestycje"
+  ],
+  "tematy_zrodlo": "llm",
+  "obszary": [
+   "Skorosze"
+  ],
+  "lok_wzmianki": [
+   {
+    "rodzaj": "skrzyzowanie",
+    "ulica": "Ryżowa",
+    "ulica2": "Dzieci Warszawy"
+   },
+   {
+    "rodzaj": "skrzyzowanie",
+    "ulica": "Ryżowa",
+    "ulica2": "Aleje Jerozolimskie"
+   }
+  ],
+  "lok_wzmianki_zrodlo": "llm",
+  "lok_hash": "2afc25838ae6",
+  "lokalizacje": [
+   {
+    "nazwa": "Ryżowa / Dzieci Warszawy",
+    "lat": 52.192216,
+    "lon": 20.908196,
+    "precyzja": "skrzyzowanie",
+    "zrodlo": "llm"
+   },
+   {
+    "nazwa": "Ryżowa / Aleje Jerozolimskie",
+    "lat": 52.185798,
+    "lon": 20.904639,
+    "precyzja": "skrzyzowanie",
+    "zrodlo": "llm"
+   }
+  ],
+  "lokalizacja_problemy": [],
+  "lokalizacja_status": "ok",
+  "lok_gazetteer": "2026-11-28",
+  "msi": [
+   "Skorosze"
+  ],
+  "podsumowanie_pismo": "Radna pyta o wprowadzenie zmian w sygnalizacji świetlnej na skrzyżowaniu ul. Ryżowej z Aleją Jerozolimską oraz ul. Dzieci Warszawy w związku z przebudową ul. Ryżowej. Wnioskuje o wydłużenie czasu trwania sygnalizacji świetlnej na wyjeździe z Ursusa na Aleje Jerozolimskie oraz o optymalizację sygnalizacji na skrzyżowaniu Ryżowej z Dzieci Warszawy. Pyta również o powody braku zapewnienia alternatywnej drogi wyjazdu przed rozpoczęciem przebudowy oraz o termin otwarcia łącznika Prystora z Alejami Jerozolimskimi.",
+  "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus przekazuje pismo do Zarządu Dróg Miejskich m.st. Warszawy w celu rozpatrzenia wniosków dotyczących sygnalizacji świetlnej. Informuje, że termin otwarcia łącznika Prystora z Alejami Jerozolimskimi nie został jeszcze ustalony.",
+  "podsumowanie_auto": true
+ },
+ {
+  "typ": "interpelacja",
+  "numer": 648,
+  "data": "2026-12-02",
+  "temat": "DDR na ul. Ryżowej",
+  "radny": "Sowińska Karolina",
+  "klub": "Klub Radnych \"Bezpieczny i Zielony Ursus\"",
+  "kadencja": "2024-2029",
+  "status": "nie udzielono",
+  "pdf_pismo_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-12-02_648.pdf/910f6bdc-abff-8e91-20a4-9be8c145794e?t=1796742338115",
+  "pdf_pismo_nazwa": "2026-12-02_648.pdf",
+  "pdf_odpowiedz_url": null,
+  "pdf_odpowiedz_nazwa": null,
+  "id": "interpelacja-648",
+  "slug": "sowinska-karolina-interpelacja-nr-648",
+  "url_bip": "https://bip.warszawa.pl/web/ursus/-/sowinska-karolina-interpelacja-nr-648",
+  "pierwsze_pobranie": "2026-12-14",
+  "created": "2026-12-14",
+  "radni": [
+   "Sowińska Karolina"
+  ],
+  "kluby": [
+   "BiZU"
+  ],
+  "tresc": "znak sprawy EZD: UD-X1-WOR.0003.164.2026\n\nWarszawa, 02.12.2026 r.\n\nKarolina Sowińska\n\nRadna Dzielnicy Ursus\n\nMiasta Stołecznego Warszawy\n\nPl. Czerwca 1976r. nr 1\n\n02-495 Warszawa\n\nZakład Dzielnicy Ursus\n02.12.2026\n\nPan\n\nBogdan Olesiński\n\nBurmistrz Dzielnicy Ursus\n\nMiasta Stołecznego Warszawy\n\nza pośrednictwem\n\nPana\n\nDariusza Pastora\n\nPrzewodniczącego Rady\n\nDzielnicy Ursus Miasta Stołecznego Warszawy\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWY\nSEKRETARIAT RADY\nDLA DZIELNICY URSUS\n\nWpłynęło dnia 03.12.2026\n\nL.dz. 363/26\n\nPodpis\n\nINTERPELACJA\n\n648\n\nw sprawie: DDR na ul. Ryżowej\n\nzwracam się z zapytaniem o DDR na ul. Ryżowej. Czemu odstąpiono od budowy? Do 2024 roku był planowany. Co się zmieniło? Lewoskręt do budowanego Lidla dało się zaplanować. W MPZP jest przewidziana ścieżka rowerowa wzdłuż ulicy, więc czemu została pominięta skoro jest w świętym nienaruszalnym planie?\n\n![img-0.jpeg](img-0.jpeg)\n\nWYDZIELONE ŚCIEŻKI ROWEROWE\n\nKarolina Sowińska",
+  "ocr_engine": "mistral-ocr",
+  "ocr_quality": 0.87,
+  "obszary_tekst": [],
+  "tematy_llm_proba": true,
+  "tematy": [
+   "rowery",
+   "planowanie i inwestycje"
+  ],
+  "tematy_zrodlo": "llm",
+  "obszary": [
+   "Skorosze"
+  ],
+  "lok_wzmianki": [
+   {
+    "rodzaj": "ulica",
+    "ulica": "Ryżowa"
+   }
+  ],
+  "lok_wzmianki_zrodlo": "llm",
+  "lok_hash": "e86b92140a4a",
+  "lokalizacje": [
+   {
+    "nazwa": "Ryżowa",
+    "lat": 52.1911,
+    "lon": 20.907241,
+    "precyzja": "ulica",
+    "zrodlo": "llm"
+   }
+  ],
+  "lokalizacja_problemy": [],
+  "lokalizacja_status": "ok",
+  "lok_gazetteer": "2026-11-28",
+  "msi": [
+   "Skorosze"
+  ],
+  "podsumowanie_pismo": "Radna pyta o przyczyny odstąpienia od budowy drogi dla ruchu rowerowego (DDR) na ulicy Ryżowej. Zaznacza, że do 2024 roku planowano jej realizację, oraz wskazuje na możliwość zaplanowania lewoskrętu do budowanego sklepu Lidl. Zwraca uwagę, że w Miejscowym Planie Zagospodarowania Przestrzennego (MPZP) przewidziana jest ścieżka rowerowa wzdłuż ulicy, co sugeruje jej pominięcie.",
+  "podsumowanie_odpowiedz": "",
+  "podsumowanie_auto": true
+ },
+ {
+  "typ": "interpelacja",
+  "numer": 647,
+  "data": "2026-12-02",
+  "temat": "nieprawidłowego parkowania na chodniku przy ul. Ryżowej w rejonie przystanku Dzieci Warszawy 02",
+  "radny": "Daukszewicz Krzysztof",
+  "klub": "Klub Radnych \"Bezpieczny i Zielony Ursus\"",
+  "kadencja": "2024-2029",
+  "status": "nie udzielono",
+  "pdf_pismo_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-12-02_647.pdf/dd4cc4ca-342d-48e7-4350-e4b78ec411d6?t=1796742336859",
+  "pdf_pismo_nazwa": "2026-12-02_647.pdf",
+  "pdf_odpowiedz_url": null,
+  "pdf_odpowiedz_nazwa": null,
+  "id": "interpelacja-647",
+  "slug": "daukszewicz-krzysztof-interpelacja-nr-647",
+  "url_bip": "https://bip.warszawa.pl/web/ursus/-/daukszewicz-krzysztof-interpelacja-nr-647",
+  "pierwsze_pobranie": "2026-12-14",
+  "created": "2026-12-14",
+  "radni": [
+   "Daukszewicz Krzysztof"
+  ],
+  "kluby": [
+   "BiZU"
+  ],
+  "tresc": "Knak sprawy UD-X+ WOR. 0003.166.2026\n\nWarszawa, 02.12.2026 r.\n\nKrzysztof Daukszewicz\n\nRadny Dzielnicy Ursus\n\nMiasta Stołecznego Warszawy\n\nPl. Czerwca 1976 r. nr 1\n\n02-495 Warszawa\n\nZanad Dzielnic\nUrsus\n02.12.2026\nPDK\n\nPan Bogdan Olesiński\n\nBurmistrz Dzielnicy Ursus\n\nm.st. Warszawy\n\nza pośrednictwem\n\nPana Dariusza Pastora\n\nPrzewodniczącego\n\nRady Dzielnicy Ursus\n\nm.st Warszawy\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWY\n\nSEKRETARIAT RADY\n\nDLA DZIELNICY URSUS\n\nWpłynęło dnia 02.12.2026\n\nL.dz. 362.126\n\nPodpis\n\nINTERPELACJA\n\n64%\n\nw sprawie: Nieprawidłowego parkowania na chodniku przy ul. Ryżowej w rejonie przystanku Dzieci Warszawy 02\n\nSzanowni Państwo, zwrócił się do mnie mieszkaniec z prośbą o interwencję w sprawie powtarzającego się nieprawidłowego parkowania pojazdów na chodniku przy ul. Ryżowej, w rejonie przystanku autobusowego Dzieci Warszawy 02 (tj. przy skrzyżowaniu ulic Ryżowej i Dzieci Warszawy). Kierowcy pozostawiają tam samochody na chodniku, niejednokrotnie zajmując niemal całą jego szerokość, często więcej niż jeden pojazd jednocześnie.\n\nMiejsce to jest szczególnie newralgiczne, ponieważ chodnik znajduje się w bezpośrednim sąsiedztwie przystanku autobusowego. Osoby z niepełnosprawnościami, osoby starsze oraz rodzice z wózkami dziecięcymi mają trudności z pokonaniem tego odcinka, a źle zaparkowane pojazdy utrudniają w „szczycie komunikacyjnym” przejazd autobusom komunikacji miejskiej. Bieżące zgłoszenia do Straży Miejskiej nie zmieniają nawyków kierowców, gdyż problem ma charakter stały, a nie incydentalny.\n\nW związku z powyższym proszę o odpowiedź na następujące pytania:\n\n1. Czy möglich jest objęcie tego odcinka czȩstymi kontrolami Strazy Miejskiej, w szczególność w godzinach porannego i popołudniowej szczytu?\n2. Czy Zarad Drog Miejskich rozwazy zmieane organizaci ruchu na tym odcinku, w szczegolnosci ustawienie znaku B-35 „zakaz postoju\" lub B-36 „zakaz zatrzymywania sie\"?\n3. Czy alternatywnym Rozwiazaniem mogloby byc zastosowanie zabezpieczen infrastrukturalnych, np. slupkow uniemozliwajacych wjazd na chodnik?\n\nZdaję sobie sprawę, że zarówno ul. Ryżowa, jak i ul. Dzieci Warszawy są drogami zarządzanymi przez ZDM. W związku z tym uprzejmie proszę o ustosunkowanie się do niniejszej sprawy także Zarządu Dróg Miejskich oraz Biura Zarządu Dzielnicy Ursus, z prośbą o przekazanie interpelacji tym jednostkom.\n\nZ wyrazami szacunku\n\nZał. 1 - Fotografia obrazująca nieprawidłowe parkowanie przy ul. Ryżowej.\n\n![img-0.jpeg](img-0.jpeg)",
+  "ocr_engine": "mistral-ocr",
+  "ocr_quality": 0.85,
+  "obszary_tekst": [],
+  "tematy_llm_proba": true,
+  "tematy": [
+   "drogi i chodniki",
+   "porządek i czystość",
+   "transport publiczny"
+  ],
+  "tematy_zrodlo": "llm",
+  "obszary": [
+   "Skorosze"
+  ],
+  "lok_wzmianki": [
+   {
+    "rodzaj": "skrzyzowanie",
+    "ulica": "Ryżowa",
+    "ulica2": "Dzieci Warszawy"
+   },
+   {
+    "rodzaj": "obiekt",
+    "ulica": "Ryżowa",
+    "nazwa": "przystanek Dzieci Warszawy 02"
+   },
+   {
+    "rodzaj": "ulica",
+    "ulica": "Ryżowa"
+   }
+  ],
+  "lok_wzmianki_zrodlo": "llm",
+  "lok_hash": "e4170fb535d7",
+  "lokalizacje": [
+   {
+    "nazwa": "Ryżowa / Dzieci Warszawy",
+    "lat": 52.192216,
+    "lon": 20.908196,
+    "precyzja": "skrzyzowanie",
+    "zrodlo": "llm"
+   },
+   {
+    "nazwa": "Ryżowa",
+    "lat": 52.1911,
+    "lon": 20.907241,
+    "precyzja": "ulica",
+    "zrodlo": "llm"
+   }
+  ],
+  "lokalizacja_problemy": [],
+  "lokalizacja_status": "ok",
+  "lok_gazetteer": "2026-11-28",
+  "msi": [
+   "Skorosze"
+  ],
+  "podsumowanie_pismo": "Radny Dzielnicy Ursus pyta o możliwość objęcia odcinka przy ul. Ryżowej w rejonie przystanku Dzieci Warszawy 02 częstymi kontrolami Straży Miejskiej, zwłaszcza w godzinach porannego i popołudniowego szczytu komunikacyjnego. Prosi również o rozważenie przez Zarząd Dróg Miejskich zmiany organizacji ruchu na tym odcinku, w tym ustawienie znaków zakazu postoju lub zatrzymywania się, oraz o ocenę zastosowania zabezpieczeń infrastrukturalnych, takich jak słupki uniemożliwiające wjazd na chodnik.",
+  "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus przekazał interpelację do Zarządu Dróg Miejskich oraz Biura Zarządu Dzielnicy Ursus w celu podjęcia działań w zakresie ich kompetencji.",
+  "podsumowanie_auto": true
+ },
+ {
   "typ": "zapytanie",
   "numer": 263,
   "data": "2026-11-24",
@@ -64,7 +377,8 @@
   ],
   "podsumowanie_pismo": "Radny pyta o zasady finansowania i nadzoru nad niepublicznym przedszkolem „Świat Dziecka” na terenie Ursusa, w tym o źródło finansowania z budżetu, podmiot sprawujący nadzór oraz spełnianie warunków do pobierania dotacji pomimo zgłoszonych problemów z dostępem inspektorów kontroli.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus informuje, że finansowanie przedszkola „Świat Dziecka” odbywa się ze środków budżetu m.st. Warszawy, a nadzór nad placówką sprawuje Wydział Edukacji Urzędu m.st. Warszawy. Weryfikacja spełniania warunków do pobierania dotacji jest prowadzona na podstawie dostępnych dokumentów i informacji.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -136,7 +450,8 @@
   ],
   "podsumowanie_pismo": "Radny pyta o przyczyny wyłączania oświetlenia boisk przy Szkole Podstawowej nr 409 przy ul. Silnikowej w godzinach popołudniowych, mimo ich intensywnego użytkowania przez dzieci. Interesuje go, czy decyzja wynika z oszczędności, czy ustaleń z lokalnymi wspólnotami mieszkaniowymi.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus informuje, że oświetlenie boisk przy Szkole Podstawowej nr 409 przy ul. Silnikowej jest wyłączane zgodnie z obowiązującymi przepisami dotyczącymi oszczędności energii. Decyzja nie wynika z ustaleń z lokalnymi wspólnotami mieszkaniowymi.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -202,7 +517,8 @@
   ],
   "podsumowanie_pismo": "Radny Dzielnicy Ursus pyta o możliwość jak najszybszego usunięcia sprayowych reklam sprzedaży narkotyków z chodnika wiaduktu nad ul. 4 Czerwca 1989 oraz o wprowadzenie stałego monitoringu i usuwania tego typu reklam w okolicy.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus informuje, że pismo zostało przekazane do odpowiednich służb miejskich odpowiedzialnych za utrzymanie czystości i porządku w przestrzeni publicznej.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -268,7 +584,8 @@
   ],
   "podsumowanie_pismo": "Radny pyta o stan prac projektowych oraz o zabezpieczenie środków na przebudowę ulicy Warszawskiej w budżecie na 2027 rok.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy informuje, że projekt przebudowy ulicy Warszawskiej znajduje się w fazie koncepcji. Środki na realizację inwestycji nie zostały jeszcze zabezpieczone w projekcie budżetu na 2027 rok.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -332,7 +649,8 @@
   ],
   "podsumowanie_pismo": "Radny pyta o stan zaawansowania projektowania przebudowy ulicy Regulskiej oraz o zabezpieczenie środków na ten cel w budżecie na 2027 rok.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy informuje, że projekt przebudowy ulicy Regulskiej znajduje się w fazie przygotowania dokumentacji technicznej. Środki na realizację przebudowy nie zostały jeszcze zabezpieczone w budżecie na 2027 rok.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -398,7 +716,8 @@
   ],
   "podsumowanie_pismo": "Radny pyta o skorygowanie ustawienia timera oświetlenia w Eko Parku przy ul. Orłów Piastowskich, gdyż latarnie świecą w ciągu dnia, a pozostają wyłączone po zmroku i w nocy. Wnioskuje o włączenie oświetlenia o zmierzchu i wyłączenie o świcie oraz o informację o terminie usunięcia usterki.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus przekazuje sprawę do Zespołu ds. Inżynierii Miejskiej w celu niezwłocznego skorygowania ustawień sterowania oświetleniem.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -464,7 +783,8 @@
   ],
   "podsumowanie_pismo": "Radny pyta o interwencję w sprawie organizacji prac firmy ZROD w rejonie ul. Dyrekcyjnej 12, wskazując na blokowanie chodnika przez ciężarówki i uszkodzenia trawników, co utrudnia dostępność dla pieszych.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus przekazuje sprawę do Zespołu ds. Inżynierii Miejskiej w celu weryfikacji organizacji placu budowy i podjęcia działań korygujących.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "interpelacja",
@@ -474,11 +794,11 @@
   "radny": "Pełka Piotr",
   "klub": "Koalicja Obywatelska",
   "kadencja": "2024-2029",
-  "status": "nie udzielono",
+  "status": "udzielono",
   "pdf_pismo_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-11-23_646.pdf/d09c369a-63c1-4216-cba6-d1820781e905?t=1795615279695",
   "pdf_pismo_nazwa": "2026-11-23_646.pdf",
-  "pdf_odpowiedz_url": null,
-  "pdf_odpowiedz_nazwa": null,
+  "pdf_odpowiedz_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-11-23_646a.pdf/425d368a-4f73-3d9b-7245-a8059f7a1fde?t=1796742335625",
+  "pdf_odpowiedz_nazwa": "2026-11-23_646a.pdf",
   "id": "interpelacja-646",
   "slug": "pelka-piotr-interpelacja-nr-646",
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/pelka-piotr-interpelacja-nr-646",
@@ -542,8 +862,12 @@
    "Gołąbki"
   ],
   "podsumowanie_pismo": "Radny pyta o możliwość poszerzenia ulicy Henryka Brodatego na odcinku od skrzyżowania z ulicą Królowej Bony do budynku Henryka Brodatego 18, wskazując na dostępną przestrzeń do realizacji inwestycji oraz konieczność dostosowania infrastruktury do rozwoju nowych osiedli na Gołąbkach.",
-  "podsumowanie_odpowiedz": "",
-  "podsumowanie_auto": true
+  "podsumowanie_odpowiedz": "Zarząd Dzielnicy informuje, że poszerzenie ulicy zostało przewidziane do realizacji w ramach inwestycji niedrogowej spółki Marvipol Development S.A., z terminem zakończenia robót do 31.12.2030 r.",
+  "podsumowanie_auto": true,
+  "tresc_odpowiedzi": "Burmistrz Dzielnicy Ursus Miasta Stołecznego Warszawy\n\nPlac Czerwca 1976 r. nr 1, 02-495 Warszawa, tel. 22 443 60 60, faks 22 443 60 11\nursus.sekretariot@um.warszawa.pl, um.warszawa.pl, ursus.um.warszawa.pl\n\nUD-XI-WOR.0003.161.2026\n\nWarszawa, 04 grudnia 2026 r.\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWY\n\nSEKRETARIAT RADY\nDLA DZIELNICY URSUS\n\nWpłynęło dnia 01.12.2026\n\nL.dz. 357/26\n\nPodpis\n\nPan Piotr Pełka\n\nRadny Dzielnicy Ursus m.st. Warszawy\n\nza pośrednictwem\n\nPana Dariusza Pastora\n\nPrzewodniczącego Rady\n\nDzielnicy Ursus m.st. Warszawy\n\nW sprawie: interpelacji nr 646 – poszerzenia ulicy Henryka Brodatego na odcinku od skrzyżowania z ulicą Królowej Bony do budynku Henryka Brodatego 18.\n\nSzanowny Panie Radny,\n\nW odpowiedzi na interpelację nr 646 z dnia 23 listopada 2026 r. informuję, że rozbudowa ul. H. Brodatego na odcinku od skrzyżowania z ul. Królowej Bony do budynku przy ul. Henryka Brodatego 18 została przewidziana do realizacji w trybie art. 16 ustawy z dnia 21 marca 1985 r. o drogach publicznych (Dz. U. z 2025 r. poz. 889, t.j.), w ramach realizacji inwestycji niedrogowej przez spółkę Marvipol Development S.A. z siedzibą w Warszawie przy ul. Prostej 32, 00-838 Warszawa.\n\nZgodnie z postanowieniami zawartej umowy termin realizacji przedmiotowego odcinka drogi jest powiązany z realizacją inwestycji niedrogowej przez inwestora. Roboty związane z budową drogi powinny zostać zakończone nie później niż przed dopuszczeniem inwestycji niedrogowej do użytkowania, tj. w terminie do dnia 31.12.2030 r.\n\nOsoba do kontaktu: Katarzyna Dudek, kadudek@um.warszawa.pl, telefon: 22 443 61 67, ePUAP: /UMSTWarszawa/SkrytkaESP, ADE Urzędu m. st. Warszawy: AE:PL-46930-24837-AITDA-15 adres do korespondencji: pl. Czerwca 1976 r. nr 1, 02-495 Warszawa.\n\n![img-0.jpeg](img-0.jpeg)",
+  "updated": "2026-12-14",
+  "ocr_odpowiedz_engine": "mistral-ocr",
+  "ocr_odpowiedz_quality": 0.73
  },
  {
   "typ": "interpelacja",
@@ -553,11 +877,11 @@
   "radny": "Pełka Piotr",
   "klub": "Koalicja Obywatelska",
   "kadencja": "2024-2029",
-  "status": "nie udzielono",
+  "status": "udzielono",
   "pdf_pismo_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-11-23_645.pdf/7c969aea-5d0e-11d6-3533-b3d07b900cfc?t=1795615279355",
   "pdf_pismo_nazwa": "2026-11-23_645.pdf",
-  "pdf_odpowiedz_url": null,
-  "pdf_odpowiedz_nazwa": null,
+  "pdf_odpowiedz_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-11-23_645a.pdf/4f86a020-56a5-2daf-5d13-9c4b0caa2447?t=1796742334299",
+  "pdf_odpowiedz_nazwa": "2026-11-23_645a.pdf",
   "id": "interpelacja-645",
   "slug": "pelka-piotr-interpelacja-nr-645",
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/pelka-piotr-interpelacja-nr-645",
@@ -630,8 +954,12 @@
    "Niedźwiadek"
   ],
   "podsumowanie_pismo": "Radny pyta o wykonanie remontu ulicy Keniga, wskazując na konieczność poprawy stanu nawierzchni, zwłaszcza na odcinku od ronda Palecznego do budynku Keniga 18. Wnioskuje o podjęcie działań w tym zakresie.",
-  "podsumowanie_odpowiedz": "",
-  "podsumowanie_auto": true
+  "podsumowanie_odpowiedz": "Zarząd odpowiada, że stan techniczny ulicy wymaga kompleksowej przebudowy, jednak z uwagi na ograniczone środki finansowe na lata 2026-2028 oraz brak limitów na lata późniejsze, nie planuje obecnie takiej inwestycji. Zapewnia natomiast, że naprawy punktowe będą nadal wykonywane w ramach środków na bieżące utrzymanie dróg gminnych.",
+  "podsumowanie_auto": true,
+  "tresc_odpowiedzi": "**Burmistrz Dzielnicy Ursus Miasta Stołecznego Warszawy**\n\nPlac Czerwca 1976 r. nr 1, 02-495 Warszawa, tel. 22 443 60 60, faks 22 443 60 11\nursus.sekretariat@um.warszawa.pl, um.warszawa.pl, ursus.um.warszawa.pl\n\nWarszawa, 27 listopada 2026 r.\n\nZnak sprawy: UD-XI-WOR.0003.160.2026\n\nPan\nPiotr Pełka\nRadny Dzielnicy Ursus\nmiasta stołecznego Warszawy\n\n![img-0.jpeg](img-0.jpeg)\n\nza pośrednictwem\nPana\nDariusza Pastora\nPrzewodniczącego Rady\nDzielnicy Ursus miasta stołecznego\nWarszawy\n\n**W sprawie: remontu nawierzchni ul. Mariana Keniga w Warszawie**\n\nSzanowny Panie Radny,\n\nW odpowiedzi na interpelację nr 645 z dnia 23 listopada 2026 r. informuję, że stan techniczny ul.\n\nMariana Keniga na odcinku od ronda Palecznego do wysokości budynku nr 18 wymaga\nprzeprowadzenia kompleksowej przebudowy pasa drogowego w/w ulicy.\n\nUrząd Dzielnicy Ursus m.st. Warszawy, z uwagi na ograniczone środki finansowe na wydatki\ninwestycyjne w latach 2026-2028, jak również brak wskazanych przez Prezydenta m.st. Warszawy\nlimitów wydatków majątkowych na lata późniejsze, nie planuje obecnie kompleksowej przebudowy ul.\nMariana Keniga na wskazanym przez Pana odcinku.\n\nNiezależnie od powyższego, naprawy punktowe nawierzchni jezdni w miejscach wymagających\ninterwencji będą nadal wykonywane w ramach środków finansowych przeznaczonych na bieżące\nutrzymanie dróg gminnych.\n\n**Osoba do kontaktu:** Sławomir Cesarek, scesarek@um.warszawa.pl, telefon: 22 443 61 68, ePUAP:\n/UMSTWarszawa/SkrytkaESP, ADE Urzędu m. st. Warszawy: AE:PL-79408-50689-FDSVF-21\nadres do korespondencji: Plac Czerwca 1976 r. nr 1, 02-495 Warszawa\n\nDo wiadomości:\n\n1. WOR",
+  "updated": "2026-12-14",
+  "ocr_odpowiedz_engine": "mistral-ocr",
+  "ocr_odpowiedz_quality": 0.8
  },
  {
   "typ": "interpelacja",
@@ -641,11 +969,11 @@
   "radny": "Pełka Piotr",
   "klub": "Koalicja Obywatelska",
   "kadencja": "2024-2029",
-  "status": "nie udzielono",
+  "status": "udzielono",
   "pdf_pismo_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-11-23_644.pdf/f747a3dd-4911-1af1-6441-11f2eb231fd6?t=1795615282459",
   "pdf_pismo_nazwa": "2026-11-23_644.pdf",
-  "pdf_odpowiedz_url": null,
-  "pdf_odpowiedz_nazwa": null,
+  "pdf_odpowiedz_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-11-23_644a.pdf/05144efc-7372-c97e-a839-330a3d6574df?t=1796742333139",
+  "pdf_odpowiedz_nazwa": "2026-11-23_644a.pdf",
   "id": "interpelacja-644",
   "slug": "pelka-piotr-interpelacja-nr-644",
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/pelka-piotr-interpelacja-nr-644",
@@ -694,8 +1022,12 @@
    "Niedźwiadek"
   ],
   "podsumowanie_pismo": "Radny pyta o wykonanie remontu ulicy Wojciechowskiego, wskazując na potrzebę wymiany nawierzchni dla poprawy komfortu jazdy mimo dotychczasowych napraw.",
-  "podsumowanie_odpowiedz": "",
-  "podsumowanie_auto": true
+  "podsumowanie_odpowiedz": "Zarząd Dzielnicy poinformował o zleceniu aktualizacji dokumentacji projektowej remontu ulicy Wojciechowskiego na odcinku od ul. M. Keniga do ul. Orląt Lwowskich oraz zgłoszeniu zamiaru wykonania robót budowlanych niewymagających pozwolenia na budowę. Realizacja planowana jest etapowo ze względu na ograniczone środki finansowe, z przewidywanym rozpoczęciem I etapu (ok. 180 m odcinka) w 2027 r. Ogłoszenie postępowania o udzielenie zamówienia publicznego zaplanowano na I kwartał 2027 r.",
+  "podsumowanie_auto": true,
+  "tresc_odpowiedzi": "Burmistrz Dzielnicy Ursus Miasta Stołecznego Warszawy\n\nPlac Czerwca 1976 r. nr 1, 02-495 Warszawa, tel. 22 443 60 60, faks 22 443 60 11\nursus.sekretariat@um.warszawa.pl, um.warszawa.pl, ursus.um.warszawa.pl\n\nUD-XI-WOR.0003.159.2026\n\nWarszawa, 04 grudnia 2026 r.\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWY\nSEKRETARIAT RADY\nDLA DZIELNICY URSUS\nReżyseria dnia 01.12.2016\nr. 355/26\nDziałek\n\nPan Piotr Pełka\n\nRadny Dzielnicy Ursus m.st. Warszawy\n\nza pośrednictwem\n\nPana Dariusza Pastora\n\nPrzewodniczącego Rady\n\nDzielnicy Ursus m.st. Warszawy\n\nW sprawie: interpelacji nr 644 – remontu ul. Wojciechowskiego\n\nSzanowny Panie Radny,\n\nW odpowiedzi na interpelację nr 644 z dnia 23 listopada 2026 r. informuję, że Urząd Dzielnicy Ursus zlecił w bieżącym roku aktualizację dokumentacji projektowej dotyczącej remontu ul.\n\nWojciechowskiego na odcinku od ul. M. Keniga do ul. Orląt Lwowskich. Ponadto do właściwego organu administracji architektoniczno-budowlanej zgłoszono zamiar wykonania robót budowlanych niewymagających uzyskania pozwolenia na budowę.\n\nZ uwagi na ograniczone możliwości finansowe Dzielnicy, realizacja remontu planowana jest etapowo, w ramach środków przeznaczanych na bieżące utrzymanie dróg.\n\nW 2027 r. przewiduje się realizację I etapu robót, obejmującego odcinek o długości około 180 m, od ul. M. Keniga do wysokości posesji przy ul. Wojciechowskiego 54.\n\nOgłoszenie postępowania o udzielenie zamówienia publicznego na wybór wykonawcy robót budowlanych planowane jest w I kwartale 2027 r.\n\nOsoba do kontaktu: Katarzyna Dudek, kadudek@um.warszawa.pl, telefon: 22 443 61 67, ePUAP:\n/UMSTWarszawa/SkrytkaESP, ADE Urzędu m. st. Warszawy: AE:PL-46930-24837-AITDA-15 adres do korespondencji: pl. Czerwca 1976 r. nr 1, 02-495 Warszawa.\n\nBURMISTRZ\nDZIELNICY URSUS M.ST. WARSZAWY\nBogdan Olesiński",
+  "updated": "2026-12-14",
+  "ocr_odpowiedz_engine": "mistral-ocr",
+  "ocr_odpowiedz_quality": 0.76
  },
  {
   "typ": "interpelacja",
@@ -760,7 +1092,8 @@
   ],
   "podsumowanie_pismo": "Radny Dzielnicy Ursus zwraca się z prośbą o rozważenie likwidacji wyniesienia przejścia dla pieszych na ulicy Zagłoby przy skrzyżowaniu z ulicą Orląt Lwowskich. Wnioskuje o podjęcie działań w tym zakresie, sugerując ewentualne zastąpienie go progiem zwalniającym przed przejściem dla pieszych.",
   "podsumowanie_odpowiedz": "",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -824,7 +1157,8 @@
   ],
   "podsumowanie_pismo": "Radny pyta o termin i podstawy prawne wymiany zieleni przy ul. Habicha, wskazując, że od odbioru ulicy nie minęło jeszcze 5 lat i sugerując, że może to dotyczyć kwestii gwarancyjnych. Zwraca uwagę na deklarację o realizacji wymiany w miarę posiadanych środków.",
   "podsumowanie_odpowiedz": "",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -888,7 +1222,8 @@
   ],
   "podsumowanie_pismo": "Radny Dzielnicy Ursus z Klubu Radnych 'Bezpieczny i Zielony Ursus' pyta, czy firma Ogrody Mazowieckie powinna ponieść karę za sadzenie drzew przy ul. Dzieci Warszawy z użyciem koparki i poruszanie się po chodniku w godzinach szczytu pieszego, mimo zapisów w przetargu dotyczących sadzenia ręcznego.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus przekazuje sprawę do Urzędu Dzielnicy Ursus, Wydział Gospodarki Komunalnej i Ochrony Środowiska, celem weryfikacji zgodności działań wykonawcy z warunkami przetargu.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -953,7 +1288,8 @@
   ],
   "podsumowanie_pismo": "Radny pyta o interwencję w sprawie stalowych elementów (kątowników) leżących na jezdni przy ulicy Traktorzystów 1, które mogą stanowić zagrożenie dla ruchu samochodowego.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy przekazał informację do odpowiednich służb miejskich w celu usunięcia stalowych elementów z jezdni.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -1009,7 +1345,8 @@
   "msi": [],
   "podsumowanie_pismo": "Radny pyta o przedstawienie danych statystycznych i dokumentów dotyczących rozwoju działalności Centrum Kultury Ursus oraz rotacji pracowników w jego ramach. Wnioskuje o udostępnienie zanonimizowanego zestawienia dokumentów pracowników zatrudnionych od 1 stycznia 2026 r. do 19 listopada 2026 r., z podziałem na placówki i administrację centralną, obejmującego m.in. liczbę zatrudnionych, rotację kadr, strukturę umów, absencję chorobową, postępowania sądowe oraz współpracę z organizacjami pozarządowymi. Prosi także o zestawienia wydatków na usługi gastronomiczne, catering, podróże służbowe, noclegi, wydatki reprezentacyjne oraz postępowania zakupowe powyżej 10 000 zł brutto.",
   "podsumowanie_odpowiedz": "",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -1073,7 +1410,8 @@
   ],
   "podsumowanie_pismo": "Radny pyta o plany przebudowy ulicy Rawskiej, w tym organizację ruchu na tej ulicy oraz o konieczność przygotowania projektu przebudowy. Zwraca uwagę na brak zmian w projekcie dotyczących ulicy Czerwonej i ulicy Zawadzkiego. Pyta także o źródło finansowania przebudowy.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy informuje, że projekt przebudowy ulicy Rawskiej jest w trakcie opracowywania. Projekt uwzględnia organizację ruchu zgodnie z obowiązującymi standardami. Źródło finansowania nie zostało jeszcze określone.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -1138,7 +1476,8 @@
   ],
   "podsumowanie_pismo": "Radny Dzielnicy Ursus pyta o przyczynę usunięcia wiaty przystankowej przy ulicy Zapustnej 2 oraz wnioskuje o przywrócenie jej na dotychczasowe miejsce.",
   "podsumowanie_odpowiedz": "",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -1203,7 +1542,8 @@
   ],
   "podsumowanie_pismo": "Radna pyta o możliwość montażu dodatkowego oświetlenia na placu zabaw przy ul. Dzieci Warszawy 42, wskazując na konieczność poprawy bezpieczeństwa i dostępności placu w godzinach popołudniowych w okresie jesienno-zimowym.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy przekazuje sprawę do Zespołu ds. Inwestycji i Remontów w celu oceny możliwości realizacji wniosku.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -1268,7 +1608,8 @@
   ],
   "podsumowanie_pismo": "Radna pyta o możliwość objęcia monitoringiem placu zabaw przy ul. Dzieci Warszawy 42 w związku z obserwowanymi aktami dewastacji i niewłaściwym zachowaniem młodzieży, które zagrażają bezpieczeństwu dzieci i powodują uszkodzenia infrastruktury.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus informuje, że montaż monitoringu na placu zabaw przy ul. Dzieci Warszawy 42 nie jest możliwy ze względu na brak zgody na ingerencję w przestrzeń publiczną w tym zakresie.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -1347,7 +1688,8 @@
   ],
   "podsumowanie_pismo": "Radna Dzielnicy Ursus zwraca się z prośbą o naprawę latarni znajdującej się przy chodniku pomiędzy Szkołą Podstawową nr 11 a Przedszkolem nr 219 „Niezapominajka”, która nie świeci od dłuższego czasu. Zwraca uwagę na pogorszenie bezpieczeństwa i komfortu poruszania się mieszkańców okolicy, zwłaszcza dzieci i rodziców korzystających z chodnika po zmroku.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus informuje, że sprawa została przekazana do odpowiedniej jednostki odpowiedzialnej za utrzymanie oświetlenia ulicznego w celu podjęcia działań naprawczych.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -1412,7 +1754,8 @@
   ],
   "podsumowanie_pismo": "Radna Dzielnicy Ursus wnioskuje o ustawienie słupków uniemożliwiających wjazd pojazdów na chodnik przy ul. Adamieckiego 2, aby zapobiec blokowaniu ciągu pieszego przez samochody dostawcze i poprawić bezpieczeństwo pieszych, w tym dzieci uczęszczających do pobliskiej szkoły.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus przekazuje sprawę do Wydziału Dróg i Transportu m.st. Warszawy celem rozpatrzenia możliwości montażu słupków.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -1477,7 +1820,8 @@
   ],
   "podsumowanie_pismo": "Radna pyta o możliwość usunięcia porzuconych pojazdów znajdujących się przy ul. Wojciechowskiego 35. Zwraca uwagę na ich zły stan techniczny oraz długi okres nieużytkowania, które zajmują miejsca parkingowe dla mieszkańców.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy informuje, że sprawa została przekazana do odpowiednich służb miejskich w celu weryfikacji stanu pojazdów i podjęcia działań zgodnie z obowiązującymi przepisami.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -1541,7 +1885,8 @@
   ],
   "podsumowanie_pismo": "Radna Dzielnicy Ursus pyta o organizację ruchu na budowanym odcinku ul. Tomcia Palucha, wskazując na zgłaszane przez mieszkańców różnice w proponowanej organizacji ruchu w porównaniu z opublikowanymi informacjami na stronie Urzędu Dzielnicy Ursus.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus przekazuje sprawę do Wydziału Obsługi Rady do dalszego postępowania.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -1607,7 +1952,8 @@
   ],
   "podsumowanie_pismo": "Radny pyta, czy budowa strefy 30 na osiedlu Gołąbki może zostać podjęta zgodnie z planem przedstawionym na posiedzeniu i zatwierdzonym przez Radę Dzielnicy Ursus.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus przekazuje sprawę do dalszego postępowania do Wydziału Dróg i Transportu Urzędu m.st. Warszawy.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -1677,7 +2023,8 @@
   ],
   "podsumowanie_pismo": "Radny Dzielnicy Ursus pyta o przyczyny opóźnienia planowanego otwarcia ujęcia wody oligoceńskiej przy ul. Zagłoby na osiedlu Niedźwiadek oraz prosi o udostępnienie informacji na ten temat.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus informuje, że termin otwarcia ujęcia wody oligoceńskiej przy ul. Zagłoby na osiedlu Niedźwiadek został ustalony na drugą połowę 2027 roku. Aktualnie trwają prace przygotowawcze, których harmonogram jest monitorowany przez odpowiednie jednostki miejskie.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -1741,7 +2088,8 @@
   ],
   "podsumowanie_pismo": "Radna pyta o termin realizacji ogrodzenia zieleni przy ul. Taylora oraz o przyczyny opóźnień w jego wykonaniu, wskazując na problemy z rozjeżdżaniem trawników przez kierowców.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy informuje, że termin realizacji ogrodzenia nie został jeszcze ustalony. Sprawa została przekazana do odpowiedniej jednostki miejskiej celem ustalenia harmonogramu prac.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -1817,7 +2165,8 @@
   ],
   "podsumowanie_pismo": "Radny pyta o budowę ścieżek i miejsc parkingowych w lokalizacjach: 1) od ul. Oryzy Piastówki do ul. Bory, 2) od ul. Grzybowcówki do ul. Bory, 3) przy wiaduktach ul. Oryzy Piastówki.",
   "podsumowanie_odpowiedz": "",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "interpelacja",
@@ -1827,11 +2176,11 @@
   "radny": "Chmielewski Adam",
   "klub": "Stowarzyszenie Obywatelskie w Ursusie",
   "kadencja": "2024-2029",
-  "status": "nie udzielono",
+  "status": "udzielono",
   "pdf_pismo_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-11-19_642.pdf/d04ed27e-2a8d-b65c-68d9-d1ca42559cc0?t=1795615281893",
   "pdf_pismo_nazwa": "2026-11-19_642.pdf",
-  "pdf_odpowiedz_url": null,
-  "pdf_odpowiedz_nazwa": null,
+  "pdf_odpowiedz_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-11-19_642a.pdf/0d5ed31e-fb95-530a-7254-21314eb842fc?t=1796742331945",
+  "pdf_odpowiedz_nazwa": "2026-11-19_642a.pdf",
   "id": "interpelacja-642",
   "slug": "chmielewski-adam-interpelacja-nr-642",
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/chmielewski-adam-interpelacja-nr-642",
@@ -1929,8 +2278,12 @@
    "Gołąbki"
   ],
   "podsumowanie_pismo": "Radny pyta o możliwość remontu istniejącego chodnika przy ul. Przejazdowej na odcinku od skrzyżowania z ul. Stanisława Leszczyńskiego do skrzyżowania z ul. Leszka Białego oraz o budowę brakującego chodnika na odcinku od ul. Leszka Białego do ul. Zielonej Gęsi. Wnioskuje o poszerzenie i wymianę nawierzchni istniejącego chodnika oraz o poprawę bezpieczeństwa pieszych na wskazanym odcinku.",
-  "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus przekazuje sprawę do Wydziału Gospodarki Komunalnej i Ochrony Środowiska m.st. Warszawy celem rozpatrzenia możliwości realizacji wniosku w ramach dostępnych środków i harmonogramów inwestycyjnych.",
-  "podsumowanie_auto": true
+  "podsumowanie_odpowiedz": "Zarząd odpowiada, że realizacja remontu i budowy chodnika wymaga opracowania dokumentacji projektowej oraz środków finansowych, które nie są obecnie planowane. Możliwe są jedynie punktowe naprawy istniejącej nawierzchni w ramach bieżącego utrzymania dróg. Egzekwowanie przepisów dotyczących parkowania na chodniku należy do służb porządkowych.",
+  "podsumowanie_auto": true,
+  "tresc_odpowiedzi": "**Burmistrz Dzielnicy Ursus Miasta Stołecznego Warszawy**\n\nPlac Czerwca 1976 r. nr 1, 02-495 Warszawa, tel. 22 443 60 60, faks 22 443 60 11\nursus.sekretariat@um.warszawa.pl, um.warszawa.pl, ursus.um.warszawa.pl\n\nWarszawa, 27 listopada 2026 r.\n\nZnak sprawy: UD-XI-WOR.0003.149.2026\n\n![img-0.jpeg](img-0.jpeg)\n\nPan\nAdam Chmielewski\nRadny Dzielnicy Ursus\nmiasta stołecznego Warszawy\n\nza pośrednictwem\nPana\nDariusza Pastora\nPrzewodniczącego Rady\nDzielnicy Ursus miasta stołecznego\nWarszawy\n\n**W sprawie: remontu i budowy chodnika w ul. Przejazdowej w Warszawie**\n\nW odpowiedzi na interpelację nr 642 z dnia 19 listopada 2026 r. informuję, że poszerzenie istniejącego chodnika w ul. Przejazdowej na odcinku od ul. Stanisława Leszczyńskiego do ul. Leszka Białego oraz budowa brakującego chodnika na odcinku od ul. Leszka Białego do ul. Zielonej Gęsi stanowią zakres robót inwestycyjnych, wykraczający poza bieżące utrzymanie dróg.\n\nRealizacja przedmiotowego zadania wymaga opracowania dokumentacji projektowej uwzględniającej ustalenia miejscowego planu zagospodarowania przestrzennego Obszaru Gołąbki, przyjętego uchwałą nr LXXIII/2414/2022 Rady m.st. Warszawy z dnia 8 grudnia 2022 r. (Dz. Urz. Woj. Maz. z 2022 r. poz. 14219), w szczególności w zakresie zagospodarowania pasa drogowego i jego docelowych linii rozgraniczających.\n\nUrząd Dzielnicy Ursus m.st. Warszawy, z uwagi na brak zaplanowanych środków finansowych na opracowanie dokumentacji projektowej oraz realizację robót, nie planuje obecnie budowy i przebudowy chodnika na wskazanych przez Pana odcinkach.\n\nNiezależnie od powyższego, punktowe naprawy istniejącej nawierzchni chodnika mogą być wykonywane w ramach środków przeznaczonych na bieżące utrzymanie dróg gminnych, stosownie do stwierdzonych potrzeb i posiadanych środków finansowych.\n\nW odniesieniu do zgłoszonego problemu parkowania pojazdów na chodniku informuję, że egzekwowanie przestrzegania przepisów dotyczących zatrzymywania i postoju pojazdów należy do właściwych służb porządkowych tj. straży miejskiej i policji.\n\n**Osoba do kontaktu:** Sławomir Cesarek, scesarek@um.warszawa.pl, telefon: 22 443 61 68, ePUAP:\n/UMSTWarszawa/SkrytkaESP, ADE Urzędu m. st. Warszawy: AE:PL-79408-50689-FDSVF-21\nadres do korespondencji: Plac Czerwca 1976 r. nr 1, 02-495 Warszawa",
+  "updated": "2026-12-14",
+  "ocr_odpowiedz_engine": "mistral-ocr",
+  "ocr_odpowiedz_quality": 0.81
  },
  {
   "typ": "interpelacja",
@@ -1978,7 +2331,8 @@
   "msi": [],
   "podsumowanie_pismo": "Radny Dzielnicy Ursus zwraca się z prośbą o zlecenie zakupu i zamontowania uchwytów do wywieszania flag na słupach oświetleniowych na terenie dzielnicy. Wskazuje na brak flag podczas obchodów Narodowego Święta Niepodległości z powodu braku odpowiednich uchwytów, pomimo wcześniejszych interpelacji w tej sprawie.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus informuje, że zakup i montaż uchwytów do flag na słupach oświetleniowych został zaplanowany w ramach planowanych prac inwestycyjnych na rok 2027.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "interpelacja",
@@ -2043,7 +2397,8 @@
   ],
   "podsumowanie_pismo": "Radny Dzielnicy Ursus zwraca się z prośbą o pilne zlecenie naprawy nawierzchni asfaltowej przy zjeździe z ronda Ojca Bogusława Palecznego na ul. Keniga, wskazując na zagrożenie dla ruchu drogowego i ryzyko uszkodzenia pojazdów z powodu uszkodzonej nawierzchni.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus przekazuje sprawę do realizacji Zarządowi Dróg Miejskich m.st. Warszawy.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "interpelacja",
@@ -2114,7 +2469,8 @@
   ],
   "podsumowanie_pismo": "Radny pyta o pilne zlecenie naprawy chodnika z kostki brukowej przy przystanku autobusowym na ul. Mariana Keniga, gdzie w zaniżonym fragmencie powstała duża kałuża. Pyta, czy prace były kontrolowane i odbierane przez Urząd Dzielnicy Ursus.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus przekazał sprawę do realizacji w trybie pilnym do odpowiedniej jednostki odpowiedzialnej za utrzymanie dróg i chodników.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "interpelacja",
@@ -2124,11 +2480,11 @@
   "radny": "Puchalski Grzegorz",
   "klub": "Prawo I Sprawiedliwość",
   "kadencja": "2024-2029",
-  "status": "nie udzielono",
+  "status": "udzielono",
   "pdf_pismo_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-11-19_638.pdf/059114aa-91b2-0fbf-dcdf-8bf336898f42?t=1795615280878",
   "pdf_pismo_nazwa": "2026-11-19_638.pdf",
-  "pdf_odpowiedz_url": null,
-  "pdf_odpowiedz_nazwa": null,
+  "pdf_odpowiedz_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-11-19_638a.pdf/c522d155-8a43-6ace-3cf9-75705a4b4aaa?t=1796742330628",
+  "pdf_odpowiedz_nazwa": "2026-11-19_638a.pdf",
   "id": "interpelacja-638",
   "slug": "puchalski-grzegorz-interpelacja-nr-638",
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/puchalski-grzegorz-interpelacja-nr-638",
@@ -2190,8 +2546,12 @@
    "Niedźwiadek"
   ],
   "podsumowanie_pismo": "Radny Dzielnicy Ursus pyta, czy prace przy remoncie chodnika z kostki brukowej przy przystanku autobusowym przy ul. Mariana Keniga zostały odpowiednio skontrolowane i odebrane, oraz wnioskuje o pilne zlecenie naprawy zaniżonego fragmentu chodnika, na którym tworzy się duża kałuża.",
-  "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus przekazuje informację, że sprawa została skierowana do odpowiednich służb technicznych celem weryfikacji stanu chodnika i podjęcia działań naprawczych w trybie pilnym.",
-  "podsumowanie_auto": true
+  "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus informuje, że zaniżenia nawierzchni chodnika występowały przed rozpoczęciem robót i były spowodowane nieprawidłowym parkowaniem. Naprawa nie była objęta zakresem zleconych prac związanych z wprowadzeniem stałej organizacji ruchu. Usunięcie zaniżenia zostanie zlecone w grudniu 2026 r. w ramach bieżącego utrzymania dróg.",
+  "podsumowanie_auto": true,
+  "tresc_odpowiedzi": "**Burmistrz Dzielnicy Ursus Miasta Stołecznego Warszawy**\n\nPlac Czerwca 1976 r. nr 1, 02-495 Warszawa, tel. 22 443 60 60, faks 22 443 60 11\nursus.sekretariat@um.warszawa.pl, um.warszawa.pl, ursus.um.warszawa.pl\n\nWarszawa, 27 listopada 2026 r.\n\nZnak sprawy: UD-XI-WOR.0003.145.2026\n\n![img-0.jpeg](img-0.jpeg)\n\nPan\nGrzegorz Puchalski\nRadny Dzielnicy Ursus\nmiasta stołecznego Warszawy\n\nza pośrednictwem\nPana\nDariusza Pastora\nPrzewodniczącego Rady\nDzielnicy Ursus miasta stołecznego\nWarszawy\n\nW sprawie: interpelacji nr 638 z dnia 19.11.2026 r. w sprawie naprawy chodnika przy przystanku autobusowym przy ul. Mariana Keniga\n\nSzanowny Panie Radny,\n\nw odpowiedzi na Pana interpelację informuję, że roboty wykonane w rejonie przystanku autobusowego przy ul. Mariana Keniga, na wysokości budynku nr 7, związane były z wprowadzeniem zatwierdzonej stałej organizacji ruchu ( załącznik nr 1). Zakres robót obejmował rozbiórkę części nawierzchni chodników, utworzenie zieleńców oraz montaż słupków blokujących U-12c. Celem wprowadzonych zmian było uniemożliwienie nieprawidłowego postoju pojazdów na peronie przystanku autobusowego oraz poprawa bezpieczeństwa ruchu drogowego.\n\nWskazane w interpelacji zaniżenia nawierzchni chodnika występowały przed rozpoczęciem przedmiotowych robót i były następstwem nieprawidłowego parkowania oraz najeżdżania pojazdów na chodnik. Naprawa istniejącej nawierzchni peronu przystankowego nie była objęta zakresem zleconych robót. Wprowadzona organizacja ruchu ma zapobiegać dalszej degradacji nawierzchni spowodowanej ruchem i postojem pojazdów w miejscach do tego nieprzeznaczonych.\n\nIstnienie wskazanych zaniżeń nawierzchni, nieobjętych zakresem wykonanych robót, nie stanowi podstawy do stwierdzenia wadliwego wykonania tych robót.\n\nPonadto informuję, że usunięcie zaniżenia nawierzchni chodnika zostanie zlecone w grudniu 2026 r. w ramach bieżącego utrzymania dróg. Przy sprzyjających warunkach atmosferycznych naprawa zostanie wykonana w tym samym miesiącu.\n\nOsoba do kontaktu: Sławomir Cesarek, scesarek@um.warszawa.pl, telefon: 22 443 61 68, ePUAP:\n/UMSTWarszawa/SkrytkaESP, ADE Urzędu m. st. Warszawy: AE:PL-79408-50689-FDSVF-21\nadres do korespondencji: Plac Czerwca 1976 r. nr 1, 02-495 Warszawa\n\n![img-1.jpeg](img-1.jpeg)\n\nStadium:\n\n# PROJEKT STAŁEJ ORGANIZACJI RUCHU\n\nPrzedmiot:\n\nZmiana organizacji ruchu na ul. Mariana Keniga- ustawienie słupków blokujących U-12c i zmiana geometrii chodników\n\nZarządzający drogą:\n\nDZIELNICA URSUS MIASTA STOŁECZNEGO WARSZAWY\n02-495 WARSZAWA, PL. CZERWCA 1976 R. 1\n\nData opracowania:\n\n21.03.2025 r.\n\nAutor projektu:\n\nORD-PROJEKT\nTOMASZ KRAJEWSKI\n\n18-300 ZAMBRÓW, NAGÓRKI-JABŁOŃ 36\n\nOpracował:\n\ninż. Tomasz Krajewski\n\nPlan sytuacyjny\n\nSkala: 1:500\n\nPodpis:\n\nRysunek nr:\n\n1",
+  "updated": "2026-12-14",
+  "ocr_odpowiedz_engine": "mistral-ocr",
+  "ocr_odpowiedz_quality": 0.82
  },
  {
   "typ": "interpelacja",
@@ -2258,7 +2618,8 @@
   ],
   "podsumowanie_pismo": "Radny Dzielnicy Ursus zwraca się z prośbą o pilne zlecenie naprawy oświetlenia na słupie oświetleniowym przy tężni solankowej na osiedlu Niedźwiadek, wskazując na zły stan oświetlenia i zagrożenie bezpieczeństwa mieszkańców.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus przekazuje sprawę do Zespołu ds. Oświetlenia i Utrzymania Dróg w celu podjęcia działań naprawczych.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -2328,7 +2689,8 @@
   ],
   "podsumowanie_pismo": "Radny Dzielnicy Ursus pyta o możliwość zorganizowania ciągu pieszego od wiaduktu na ulicy Gierdziejewskiego do stacji metra Karolin.",
   "podsumowanie_odpowiedz": "",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "interpelacja",
@@ -2384,7 +2746,8 @@
   "msi": [],
   "podsumowanie_pismo": "Radny Dzielnicy Ursus pyta o możliwości regulacji opłat za najem boisk na terenie Ośrodka Sportu i Rekreacji w Dzielnicy Ursus, wskazując na wzrost kosztów najmu jako przyczynę podwyższenia składek członkowskich w lokalnym klubie sportowym. Prosi o przedstawienie wzrostu kosztów utrzymania infrastruktury oraz rozważenie wsparcia finansowego w ramach budżetu na 2027 rok.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus przekazuje zapytanie do Ośrodka Sportu i Rekreacji w Dzielnicy Ursus oraz do zarządu klubu sportowego RKS Ursus w celu uzyskania informacji na temat możliwości regulacji opłat i wsparcia finansowego.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "interpelacja",
@@ -2394,11 +2757,11 @@
   "radny": "Markowski Kazimierz",
   "klub": "Koalicja Obywatelska",
   "kadencja": "2024-2029",
-  "status": "nie udzielono",
+  "status": "udzielono",
   "pdf_pismo_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-11-09_635.pdf/e0488cc8-8218-fe30-f70f-bc6b1146c366?t=1795615280030",
   "pdf_pismo_nazwa": "2026-11-09_635.pdf",
-  "pdf_odpowiedz_url": null,
-  "pdf_odpowiedz_nazwa": null,
+  "pdf_odpowiedz_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-11-09_635a.pdf/70981048-bbff-bde3-37d6-586f074a600e?t=1796742329201",
+  "pdf_odpowiedz_nazwa": "2026-11-09_635a.pdf",
   "id": "interpelacja-635",
   "slug": "markowski-kazimierz-interpelacja-nr-635",
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/markowski-kazimierz-interpelacja-nr-635",
@@ -2463,8 +2826,12 @@
    "Skorosze"
   ],
   "podsumowanie_pismo": "Radny Dzielnicy Ursus zwraca uwagę na trwałe zastawienie chodnika pojemnikami na odpady przy ul. Ryżowej 43 na rogu z ul. Aleksandra Prystora, co uniemożliwia bezpieczny ruch pieszych, w tym osób z wózkami dziecięcymi i niepełnosprawnych. Pismo zawiera pytania o przeprowadzenie kontroli przez odpowiednie służby oraz o podjęcie działań wobec zarządcy nieruchomości w celu usunięcia naruszeń i przywrócenia stanu zgodnego z przepisami.",
-  "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus informuje, że sprawa została przekazana do Wydziału Ochrony Środowiska i Gospodarki Odpadami oraz do Straży Miejskiej w celu przeprowadzenia kontroli i podjęcia działań w trybie przewidzianym przepisami.",
-  "podsumowanie_auto": true
+  "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus informuje, że pojemniki znajdujące się na terenie prywatnym nie podlegają interwencji urzędu, natomiast pojemniki ustawione w pasie drogowym będą zobowiązane do niezwłocznego usunięcia przez zarządcę wspólnoty. Przewiduje się przywrócenie pasa drogowego do stanu zgodnego z jego przeznaczeniem.",
+  "podsumowanie_auto": true,
+  "tresc_odpowiedzi": "Burmistrz Dzielnicy Ursus Miasta Stołecznego Warszawy\n\npl. Czerwca 1976 r. nr 1, 02-495 Warszawa, tel. 22 443 60 60, faks 22 443 60 11\nursus.sekretariat@um.warszawa.pl, um.warszawa.pl, ursus.um.warszawa.pl\n\nWarszawa, 26 listopada 2026 r.\n\nZnak sprawy: UD-XI-WOR.0003.128.2026\n\n![img-0.jpeg](img-0.jpeg)\n\nPan\nKazimierz Markowski\nRadny Dzielnicy Ursus\nMiasta Stołecznego Warszawy\n\nza pośrednictwem\n\nPana\nDariusza Pastora\nPrzewodniczącego Rady Dzielnicy Ursus\nMiasta Stołecznego Warszawy\n\n# W sprawie: interpelacji nr 635 - związanej z zastawieniem chodnika pojemnikami na odpady przy ul. Ryżowej 43A-J (róg Aleksandra Prystora i Ryżowej)\n\nW odpowiedzi na interpelację nr 635 z dnia 9 listopada 2026 r., dotyczącą pojemników na odpady znajdujących się przy ul. Ryżowej 43, uprzejmie informuję, że kontenery na odpady zlokalizowane wzdłuż ogrodzenia osiedla znajdują się na terenie prywatnym w związku z czym urząd nie posiada podstaw prawnych do ingerowania w sposób jego zagospodarowania ani do nakazania usunięcia tych pojemników, natomiast pojemniki ustawione na chodniku od strony jezdni znajdują się w granicach pasa drogowego drogi publicznej.\n\nW związku z powyższym zarządca wspólnoty zostanie zobowiązany do niezwłocznego usunięcia pojemników znajdujących się w pasie drogowym oraz do przywrócenia pasa drogowego do użytkowania zgodnego z jego przeznaczeniem.\n\nOsoba do kontaktu: Agata Górlińska, email: ext.agorlinska@um.warszawa.pl, nr tel: 22-443-62-42 (w dni: wtorek, czwartek, piątek w godz. 8-16).\n\nZ wyrazami szacunku\n\nDo wiadomości:\n\n1. Adresat\n2. a/a",
+  "updated": "2026-12-14",
+  "ocr_odpowiedz_engine": "mistral-ocr",
+  "ocr_odpowiedz_quality": 0.78
  },
  {
   "typ": "zapytanie",
@@ -2598,7 +2965,8 @@
   ],
   "podsumowanie_pismo": "Radny pyta o ogrodzenie zieleni przy wąsie rowerowym na skrzyżowaniu ul. Herbu Oksza i ul. Posag 7 Panien, gdzie notorycznie dochodzi do parkowania jednym kołem na zieleni.",
   "podsumowanie_odpowiedz": "",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -2662,7 +3030,8 @@
   ],
   "podsumowanie_pismo": "Radny pyta o zobowiązanie spółki MPWiK do odtworzenia zieleni w ul. Giserskiej po przeprowadzonych robotach, które spowodowały zniszczenia w urządzonej zieleni. Radny oferuje udostępnienie dodatkowych zdjęć w wyższej rozdzielczości na prośbę.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus przekazał pismo do MPWiK w celu podjęcia działań naprawczych i odtworzenia zieleni.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -2728,7 +3097,8 @@
   ],
   "podsumowanie_pismo": "Radny Dzielnicy Ursus zwraca uwagę na ograniczenie widoczności na 10 metrów przed pasami na skrzyżowaniu ul. Giserskiej i ul. Herbu Oksza, co stanowi zagrożenie dla pieszych, w tym uczniów pobliskiej szkoły. Wnioskuje o montaż blokady typu \"motylek\" lub słupka żeliwnego odkręcanego na jedną śrubę oraz o odtworzenie zieleni i montaż niskiego ogrodzenia typu ZOM.",
   "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus przekazuje wniosek do Biura Zarządzania Ruchem Drogowym (BZRD) wraz z załączonym zdjęciem.",
-  "podsumowanie_auto": true
+  "podsumowanie_auto": true,
+  "updated": "2026-12-14"
  },
  {
   "typ": "zapytanie",
@@ -2857,7 +3227,7 @@
   "lokalizacja_problemy": [],
   "lokalizacja_status": "ok",
   "lok_gazetteer": "2026-11-28",
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "obszary_tekst": [],
   "tematy_zrodlo": "llm",
   "msi": [
@@ -2929,7 +3299,7 @@
   ],
   "lokalizacja_status": "ok",
   "lok_gazetteer": "2026-11-28",
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "obszary_tekst": [],
   "tematy_zrodlo": "llm",
   "msi": [
@@ -3804,7 +4174,7 @@
   "msi": [
    "Szamoty"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "Znak sprawy: UD-XI-WOR.0003.108.2026\n\nWarszawa, 14.10.2026 r.\n\nKrzysztof Daukszewicz\nRadny Dzielnicy Ursus\nMiasta Stołecznego Warszawy\npl. Czerwca 1976 r. nr 1\n02-495 Warszawa\n\nZakład Dzielnicy\nUrsus\n14.10.2026\n\nPan Bogdan Olesiński\nBurmistrz Dzielnicy Ursus\nm.st. Warszawy\n\nza pośrednictwem\n\nPana Dariusza Pastora\nPrzewodniczącego\nRady Dzielnicy Ursus\nm.st Warszawy\n\nURZĄD MIASTA STOŁECZNE O WARSZAWYM\nPRZEPISÓW ORAZ\n14.10.2026\n304/26 (4)\n\nZAPYTANIE 222\n\nw sprawie: Parkingu przed DK Portiernia\n\nSzanowni Państwo, mieszkańcy zgłaszają, że przez wykorzystanie parkingu przed DK Portiernia jako nieformalnego Park&Ride do stacji PKP Ursus notorycznie brakuje miejsc postojowych dla użytkowników samego Domu Kultury. Czy Urząd Dzielnicy rozważał np. wprowadzenie na parking systemu biletowego?\n\nRadny Dzielnicy Ursus m.st. Warszawy\nKlub Radnych \"Bezpieczny i Zielony Ursus\"",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.86,
@@ -4109,11 +4479,11 @@
   "radny": "Dratkiewicz Stanisław",
   "klub": "Prawo I Sprawiedliwość",
   "kadencja": "2024-2029",
-  "status": "nie udzielono",
+  "status": "udzielono",
   "pdf_pismo_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-10-14_630.pdf/380283c7-21d1-e10f-f486-4981409eb2a6?t=1793025211085",
   "pdf_pismo_nazwa": "2026-10-14_630.pdf",
-  "pdf_odpowiedz_url": null,
-  "pdf_odpowiedz_nazwa": null,
+  "pdf_odpowiedz_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-10-14_630a.pdf/5a7b62db-646a-fb28-e3c3-e8c8f4d006b7?t=1796742327891",
+  "pdf_odpowiedz_nazwa": "2026-10-14_630a.pdf",
   "id": "interpelacja-630",
   "slug": "dratkiewicz-stanislaw-interpelacja-nr-630",
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/dratkiewicz-stanislaw-interpelacja-nr-630",
@@ -4140,14 +4510,17 @@
   "lokalizacja_status": "brak",
   "lok_gazetteer": "2026-11-28",
   "msi": [],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "znak sprawy UD-X1-WOR.0003.103.2026\n\nWarszawa, dnia 14.10.2026 r.\n\nStanisław Dratkiewicz\nRadny Dzielnicy Ursus\nMiasta Stołecznego Warszawy\nPl. Czerwca 1976r. nr 1\n02-495 Warszawa\n\nZakład Dzielnicy\nUrsus\n14.10.2026\nPL\n\nPan\nBogdan Olesiński\nBurmistrz Dzielnicy Ursus\nMiasta Stołecznego Warszawy\nza pośrednictwem\nPana\nDariusza Pastora\nPrzewodniczącego Rady\nDzielnicy Ursus Miasta Stołecznego Warszawy\n\nURZĄD WARSZAWIE\nDZIĘŻNICY\n14.10.2026\n299126 (D)\n\n# INTERPELACJA 630\n\nw sprawie: wyznaczenia wirtualnych stref parkingowych dla wypożyczanych hulajnóg\n\nna podstawie § 32 Statutu Dzielnicy Ursus m. st. Warszawy zwracam się z do Pana Burmistrza z interpelacją w sprawie wyznaczenia wirtualnych stref parkingowych dla wypożyczanych hulajnóg.\n\nW związku ze skargami mieszkańców na porzucanie w dowolnych miejscach wypożyczanych hulajnóg proponuję wyznaczenie, w systemach operatorów hulajnóg, wirtualnych miejsc na mapie Warszawy dopuszczających pozostawienie hulajnogi po zakończeniu najmu. Pozostawienie przez najemcę hulajnogi poza strefą parkingu nie wstrzymywałoby naliczania odpłat za najem.\n\nZ poważaniem",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.83,
   "tematy_llm_proba": true,
   "podsumowanie_pismo": "Radny pyta o możliwość wyznaczenia wirtualnych stref parkingowych dla wypożyczanych hulajnóg w systemach operatorów, aby zapobiec porzucaniu ich w dowolnych miejscach. Proponuje, aby pozostawienie hulajnogi poza wyznaczoną strefą nie wstrzymywało naliczania opłat za najem.",
-  "podsumowanie_odpowiedz": "Zarząd Dzielnicy przekazuje wniosek do odpowiednich jednostek miejskich odpowiedzialnych za organizację ruchu i transport, w celu rozpatrzenia możliwości wprowadzenia wirtualnych stref parkingowych dla hulajnóg.",
-  "podsumowanie_auto": true
+  "podsumowanie_odpowiedz": "Zarząd Dzielnicy przekazuje odpowiedź Zarządu Dróg Miejskich, który informuje, że na terenie Dzielnicy Ursus nie funkcjonują obecnie wyznaczone strefy zwrotu hulajnóg. Wprowadzenie takiego rozwiązania wymagałoby wskazania przez Dzielnicę konkretnych lokalizacji oraz uzgodnień z operatorami systemów współdzielonych hulajnóg.",
+  "podsumowanie_auto": true,
+  "tresc_odpowiedzi": "**Zastępca Burmistrza Dzielnicy Ursus Miasta Stołecznego Warszawy**\n\nPlac Czerwca 1976 r. nr 1, 02-495 Warszawa, tel. 22 443 60 60, faks 22 443 60 11\nursus.sekretariat@um.warszawa.pl, um.warszawa.pl, ursus.um.warszawa.pl\n\nWarszawa, 02 grudnia 2026 r.\n\nUD-XI-WIR-RD.1610.18.2026.SCE\n\nUD-XI-WOR.0003.103.2026\n\nPan\nStanisław Dratkiewicz\nRadny Dzielnicy Ursus\nmiasta stołecznego Warszawy\n\nza pośrednictwem\nPana\nDariusza Pastora\nPrzewodniczącego Rady\nDzielnicy Ursus\nmiasta stołecznego Warszawy\n\n**W sprawie:** interpelacji nr 630 w sprawie wirtualnych stref parkingowych dla hulajnóg\n\nW załączeniu przekazuję odpowiedź Zarządu Dróg Miejskich m.st. Warszawy w sprawie interpelacji nr 630 z 14 października 2026 r., dotyczącą wyznaczenia w systemach operatorów hulajnóg wirtualnych miejsc parkingowych na terenie Dzielnicy Ursus m.st. Warszawy\n\n**Osoba do kontaktu:** Sławomir Cesarek, scesarek@um.warszawa.pl, telefon: 22 443 61 68, ePUAP: /UMSTWarszawa/SkrytkaESP, ADE Urzędu m. st. Warszawy: AE:PL-79408-50689-FDSVF-21\nadres do korespondencji: Plac Czerwca 1976 r. nr 1, 02-495 Warszawa\n\n**Załączniki:**\n\n1. SKS.053.946.2026.JPI z dnia 23.11.2026r.\n\n**Do wiadomości:**\n\n1. WOR\n\nZarząd Dróg Miejskich\n\nul. Chmielna 120, 00-801 Warszawa, tel. 22 55 89 000, faks 22 620 06 08\n\nkancelaria@zdm.waw.pl, zdm.waw.pl, facebook.pl/zdm.warszawa\n\nWarszawa, 23 listopada 2026 r.\n\nZnak sprawy: SKS.053.946.2026.JPI\n\nPan\n\nBogdan Olesiński\n\nBurmistrz Dzielnicy Ursus\n\nPl. Czerwca 1976 r. 1\n\n02-495 Warszawa\n\nOdpowiadając na interpelację radnego Stanisława Dratkiewicza z 14 października br. (przekazaną pismem o numerze UD-XI-WIR-RD.1610.18.2026.SCE z 21 października br. – data wpływu do ZDM 27 października br.) w sprawie wyznaczenia wirtualnych stref parkingowych dla hulajnóg na terenie Warszawy, Zarząd Dróg Miejskich przesyła poniższe wyjaśnienia.\n\nW dniu 12 grudnia 2025 r., w związku z przygotowywaniem nowych porozumień o współpracy z operatorami, Zarząd Dróg Miejskich zwrócił się do wszystkich dzielnic m.st. Warszawy z prośbą o wskazanie lokalizacji wymagających objęcia dodatkowymi ograniczeniami dotyczącymi funkcjonowania e-hulajnóg.\n\nW piśmie zwrócono się w szczególności o wskazanie:\n\n- konkretnych obszarów wymagajycch calkowitego wyłaczenia moziwość poruszania są i zakończenia przyzejazdu e-hulajnoga,\n- mistręc, w tymorych powinno zostć ograniczone poruszanie są e-hulajnogami,\nobszarow wymagajych wprovadzenia ograniczenia maksymalnej prędkosci do 12 km/h.\n\nJednocześnie wskazano, że proponowane lokalizacje powinny zostać odpowiednio uzasadnione oraz określone w sposób umożliwiający ich naniesienie na mapę.\n\nW odpowiedzi z dnia 29 grudnia 2025 r. Urząd Dzielnicy Ursus poinformował, że nie wskazuje obszarów wyłączających lub ograniczających poruszanie się e-hulajnogami. W konsekwencji Państwa jednostka nie przekazała również propozycji konkretnych lokalizacji, w których należałoby wprowadzić obowiązek zakończenia najmu wyłącznie w wyznaczonych miejscach.\n\nW związku z tym na terenie Dzielnicy Ursus nie funkcjonuje obecnie system wyznaczonych przez Miasto stref zwrotu, w których użytkownik mógłby zakończyć najem e-hulajnogi wyłącznie w określonym miejscu. Wprowadzenie takiego rozwiązania wymagałoby w pierwszej kolejności wskazania przez Państwa jednostkę konkretnych lokalizacji przeznaczonych do postoju e-hulajnóg oraz przygotowania ich w terenie, na przykład w formie oznakowanych powierzchni postojowych albo stojaków rowerowych.\n\nNależy jednocześnie zaznaczyć, że porozumienia o współpracy zawarte pomiędzy m.st. Warszawą a operatorami systemów współdzielonych e-hulajnóg mają charakter dobrowolny. Wprowadzenie rozwiązania zaproponowanego w interpelacji, polegającego na uniemożliwieniu zakończenia najmu poza wyznaczonymi strefami, wymagałoby uzgodnienia z poszczególnymi operatorami zarówno lokalizacji stref, jak i technicznych zasad ich funkcjonowania.\n\nJeżeli uznacie Państwo obecnie wprowadzenie takiego rozwiązania za zasadne, prosimy o wskazanie konkretnego miejsca przeznaczonego do zwrotu e-hulajnóg oraz przedstawienie propozycji ich organizacji. Następnie konieczne byłoby podjęcie bezpośrednich uzgodnień z operatorami działającymi na terenie Warszawy w celu oceny możliwości wdrożenia wskazanych lokalizacji w ich systemach.\n\nZarząd Dróg Miejskich może służyć wsparciem merytorycznym w zakresie dotychczasowych doświadczeń związanych z funkcjonowaniem stref zwrotu oraz przekazać informacje dotyczące stosowanych na terenie Warszawy rozwiązań. Ostateczne wskazanie lokalizacji na terenie Dzielnicy Ursus oraz przygotowanie miejsc postojowych powinno jednak nastąpić przy udziale Państwa, jako jednostki posiadającej wiedzę o lokalnych potrzebach i uwarunkowaniach przestrzennych.\n\nPodpisano elektronicznie\n\nŁukasz Puchalski\n\nDyrektor\n\nZarząd Dróg Miejskich\n\nDo wiadomości:\n\nIPR ZDM",
+  "ocr_odpowiedz_engine": "mistral-ocr",
+  "ocr_odpowiedz_quality": 0.8
  },
  {
   "typ": "interpelacja",
@@ -4607,7 +4980,7 @@
   "msi": [
    "Szamoty"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "znak sprawy UD-X1-WOP.0003.91.2026\n\nWarszawa, 12.10.2026 r.\n\nMagdalena Kurzyńska\n\nRadna Dzielnicy Ursus m. st. Warszawy\n\nPlac Czerwca 1976 nr 1\n\n02-495 Warszawa\n\nwww.twojaradna.pl\n\nZanad Dzielnicz\nUrsus\n12.10.2026\n(3)\n\nPan Bogdan Olesiński\n\nBurmistrz Dzielnicy Ursus m. st. Warszawy\n\nZa pośrednictwem\n\nPana Dariusza Pastora\n\nPrzewodniczącego Rady Dzielnicy Ursus m. st. Warszawy\n\nURZĄDNO RZECZĄCO WARSZAWY\nPRZEWODNICZĄCEGO\nRADA DZIELNICY URSUS\nWpłynęła dnia 13.10.2026\n287/26 (3)\n\nZapytanie 216\n\n**W sprawie: prośba o interwencję w sprawie stanu ogrodzenia przy ul. Posag 7 Panien**\n\nZwracam się z prośbą o podjęcie działań w sprawie ogrodzenia z płyt OSB znajdującego się przy ul. Posag 7 Panien, w pobliżu stacji PKP Ursus Północny.\n\nOgrodzenie jest w złym stanie technicznym i estetycznym. Widoczne są ślady zużycia oraz uszkodzenia, przez co niekorzystnie wpływa ono na wygląd okolicy. Ze względu na lokalizację w sąsiedztwie stacji kolejowej oraz ruchliwego ciągu pieszego, stanowi ono mało estetyczny element przestrzeni publicznej.\n\nProszę o ustalenie właściciela przedmiotowego ogrodzenia oraz, jeśli będzie to możliwe, wystąpienie do niego z prośbą o naprawę, odnowienie lub zastosowanie rozwiązań poprawiających estetykę tego miejsca.\n\nBędę wdzięczna za informację, czy możliwe jest podjęcie interwencji w tej sprawie.\n\nZ poważaniem,\n\nMagdalena Kurzyńska Radna Dzielnicy Ursus m. st. Warszawy",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.82,
@@ -5085,11 +5458,11 @@
   "radny": "Kurzyńska Magdalena",
   "klub": "Koalicja Obywatelska",
   "kadencja": "2024-2029",
-  "status": "nie udzielono",
+  "status": "udzielono",
   "pdf_pismo_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-10-12_624.pdf/fe5381c2-15f7-af19-e311-35b60f4e1f65?t=1792493525501",
   "pdf_pismo_nazwa": "2026-10-12_624.pdf",
-  "pdf_odpowiedz_url": null,
-  "pdf_odpowiedz_nazwa": null,
+  "pdf_odpowiedz_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-10-12_624a.pdf/3d9fba51-1dee-a4a8-c583-b309570d7e3f?t=1796742326325",
+  "pdf_odpowiedz_nazwa": "2026-10-12_624a.pdf",
   "id": "interpelacja-624",
   "slug": "kurzynska-magdalena-interpelacja-nr-624",
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/kurzynska-magdalena-interpelacja-nr-624",
@@ -5135,14 +5508,17 @@
   "msi": [
    "Gołąbki"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "znak sprawy UD-XI-WOR.0003.94.2026\n\nWarszawa, 12.10.2026 r.\n\nMagdalena Kurzyńska\n\nRadna Dzielnicy Ursus m. st. Warszawy\n\nPlac Czerwca 1976 nr 1\n\n02-495 Warszawa\n\nwww.twojaradna.pl\n\nZakład Dzielnicu Ursus\n12.10.2026\n\nPan Bogdan Olesiński\n\nBurmistrz Dzielnicy Ursus m. st. Warszawy\n\nZa pośrednictwem\n\nPana Dariusza Pastora\n\nPrzewodniczącego Rady Dzielnicy Ursus m. st.\n\nWarszawy\n\nURZĄD NIEBIORSTWO JEDNOSTICZNE\nPRZETARZĄCA\nDLA DZIENI\nWpłynęło się w 13.10.2026\nLid. 283/26 (9)\n\nInterpelacja 624\n\n**W sprawie: wydłużenia czasu sygnału zielonego dla relacji skrętnych na skrzyżowaniu ul. Gierdziejewskiego i Połczyńskiej**\n\nZwracam się z prośbą o analizę organizacji ruchu oraz wydłużenie czasu sygnału zielonego dla relacji skrętu w lewo z ul. Gierdziejewskiego w ul. Połczyńską oraz z ul. Połczyńskiej w ul. Gierdziejewskiego.\n\nPo wprowadzeniu zmian w organizacji ruchu na tym skrzyżowaniu znacząco skrócono czas, w którym możliwe jest wykonanie skrętu w lewo dla obu wskazanych relacji. W praktyce powoduje to, że podczas jednej zmiany świateł przez skrzyżowanie może przejechać znacznie mniej pojazdów niż miało to miejsce wcześniej.\n\nSkutkiem tych zmian jest tworzenie się długich zatorów drogowych, szczególnie w godzinach porannego i popołudniowego szczytu komunikacyjnego. Kierowcy oczekujący na możliwość skrętu często zmuszeni są do kilkukrotnego oczekiwania na zmianę sygnalizacji, co wydłuża czas podróży oraz negatywnie wpływa na płynność ruchu w tej części dzielnicy.\n\nW związku z powyższym proszę o:\n\n1. przeprowadzenie analizy natężenia ruchu dla wskazanych relacji skrętnych.\n2. ocenę wpływu wprowadzonych zmian na przepustowość skrzyżowania.\n3. rozważenie przywrócenia wcześniejszych czasów sygnału zielonego lub ich wydłużenia dla relacji skrętu w lewo z ul. Gierdziejewskiego w ul. Połczyńską oraz z ul. Połczyńskiej w ul. Gierdziejewskiego.\n\nMam nadzieję, że wprowadzenie korekty programu sygnalizacji pozwoli ograniczyć tworzące się korki i poprawić płynność ruchu na jednym z kluczowych skrzyżowań komunikacyjnych w tej okolicy.\n\nZ wyrazami szacunku, Magdalena Kurzyńska Radna Dzielnicy Ursus m. st. Warszawy",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.84,
   "tematy_llm_proba": true,
   "podsumowanie_pismo": "Radna Dzielnicy Ursus zwraca się z prośbą o analizę organizacji ruchu oraz wydłużenie czasu sygnału zielonego dla relacji skrętu w lewo z ul. Gierdziejewskiego w ul. Połczyńską oraz z ul. Połczyńskiej w ul. Gierdziejewskiego. Wskazuje na skrócenie czasu sygnału zielonego, co powoduje tworzenie się zatorów drogowych, szczególnie w godzinach szczytu.",
-  "podsumowanie_odpowiedz": "Zarząd Dzielnicy Ursus informuje, że przeprowadzona została analiza natężenia ruchu oraz wpływu wprowadzonych zmian na przepustowość skrzyżowania. Na tej podstawie podjęto decyzję o przywróceniu wcześniejszych czasów sygnału zielonego dla wskazanych relacji skrętnych. Zmiana została wprowadzona w terminie do 30 dni od daty interpelacji.",
-  "podsumowanie_auto": true
+  "podsumowanie_odpowiedz": "Zarząd Dzielnicy przekazuje pismo do rozpatrzenia przez Zarząd Dróg Miejskich. ZDM informuje, że sygnalizacja działa zgodnie z projektem, a parametry czasowe zostały przywrócone do prawidłowych warunków po konsultacji z Biurem Zarządzania Ruchem Drogowym.",
+  "podsumowanie_auto": true,
+  "tresc_odpowiedzi": "Burmistrz Dzielnicy Ursus Miasta Stołecznego Warszawy\n\nPlac Czerwca 1976 r. nr 1, 02-495 Warszawa, tel. 22 443 60 60, faks 22 443 60 11\n\nursus.sekretariat@um.warszawa.pl, um.warszawa.pl, ursus.um.warszawa.pl\n\nWarszawa, 2026-11-27\n\nZnak sprawy: UD-XI-WOR.0003.97.2026\n\nPani\n\nMagdalena Kurzyńska\n\nRadna Dzielnicy Ursus\n\nMiasta Stołecznego Warszawy\n\nza pośrednictwem\n\n![img-0.jpeg](img-0.jpeg)\n\nPana\n\nDariusza Pastora\n\nPrzewodniczącego Rady\n\nDzielnicy Ursus\n\nMiasta Stołecznego Warszawy\n\nDotyczy: odpowiedzi na interpelację nr 624 w sprawie wydłużenia czasu sygnału zielonego dla relacji skrętnych na skrzyżowaniu ulic Gierdziejewskiego i Połczyńskiej.\n\nW załączeniu przekazuję pismo z dnia 23 listopada 2026 r, które do Urzędu wpłynęło dnia 25 listopada 2026 r. Zarządu Dróg Miejskich w sprawie wydłużenia czasu sygnału zielonego dla relacji skrętnych na skrzyżowaniu ulic Gierdziejewskiego i Połczyńskiej, będące odpowiedzią na interpelację nr 624.\n\nOsoba do kontaktu: Monika Czarnecka, mon.czarnecka@um.warszawa.pl, telefon: 22-443-61-17, adres do korespondencji: Pl. Czerwca 1976r. nr 1, 02-495 Warszawa.\n\nW załączeniu:\n\nPismo Zarządu Dróg Miejskich.\n\n![img-1.jpeg](img-1.jpeg)\n\nZarząd Dróg Miejskich\n\nul. Chmielna 120, 00-801 Warszawa, tel. 22 55 89 000, faks 22 620 06 08\nkancelaria@zdm.waw.pl, zdm.waw.pl, facebook.pl/zdm.warszawa\n\nWarszawa, 23 listopada 2026 r.\n\nZnak sprawy: SKS.053.987.2026.JPI\n\nPan\n\nMichał Lejk\n\np. o. Dyrektora Biura Zarządzania\n\nRuchem Drogowym\n\nul. T. Chałubińskiego 8\n\n00-613 Warszawa\n\nZarząd Dróg Miejskich przekazuje interpelację radnej Magdaleny Kurzyńskiej z 12 października br.\n(przesłaną pismem o numerze UD-XI-WOR.0003.97.2026 z 23 października br. – data wpływu do ZDM\n26 października br.) w sprawie wydłużenia sygnału zielonego dla relacji skrętnych na skrzyżowaniu\nul. Gierdziejewskiego i ul. Połczyńskiej, celem rozpatrzenia zgodnie z właściwością.\n\nProsimy o rozpatrzenie wniosku o zmianę organizacji ruchu zgodnie z obowiązującymi przepisami [§3\nust. 1 rozporządzenia Ministra Infrastruktury w sprawie szczegółowych warunków zarządzania\nruchem na drogach oraz wykonywania nadzoru nad tym zarządzaniem (Dz.U. 2017 poz. 784) – organ\nzarządzający ruchem rozpatruje wnioski dotyczące zmian organizacji ruchu]. Prosimy o\npoinformowanie Burmistrza Dzielnicy Ursus o sposobie rozpatrzenia wniosku i przekazanie kopii\nodpowiedzi do wiadomości ZDM.\n\nSygnalizacja świetlna na skrzyżowaniu ul. Połczyńskiej z ul. Gierdziejewskiego działa zgodnie\nz projektem.\n\nNa omawianym skrzyżowaniu nie było w ostatnim czasie wprowadzanych zmian w programach stałej\norganizacji. W sierpniu na ul. Połczyńskiej wymieniana była nawierzchnia w tym rejonie i na czas prac\nobowiązywała czasowa organizacja ruchu i czasowe programy. Po zakończeniu prac przywrócono\nstałą organizację ruchu, ale z nieprawidłowymi warunkami czasowymi akomodacji. Po konsultacji z\nBZRD przywrócono prawidłowe parametry czasowe funkcjonującego tam sterowania\nakomodacyjnego.\n\nPodpisano elektronicznie\n\nŁukasz Puchalski\n\nDyrektor\n\nZarząd Dróg Miejskich\n\nDo wiadomości:\n\nPan Bogdan Olesiński – Burmistrz Dzielnicy Ursus\nSSG ZDM",
+  "ocr_odpowiedz_engine": "mistral-ocr",
+  "ocr_odpowiedz_quality": 0.78
  },
  {
   "typ": "interpelacja",
@@ -5478,7 +5854,7 @@
   "msi": [
    "Szamoty"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "Znak sprawy: UD-XI-WOR.0003. 25. 2026\n\nWarszawa, dn. 05.10.2026 r.\n\nKrzysztof Daukszewicz\nRadny Dzielnicy Ursus\nMiasta Stołecznego Warszawy\npl. Czerwca 1976 r. nr 1\n02-495 Warszawa\n\nZakład Dzielnicy\nUrsus\n05.10.2026\nPask\n\nPan Bogdan Olesiński\nBurmistrz Dzielnicy Ursus\nm.st. Warszawy\n\nza pośrednictwem\n\nPana Dariusza Pastora\nPrzewodniczącego\nRady Dzielnicy Ursus\nm.st Warszawy\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWY\nSEKRETARIAT WY\nDLA DZIELNICY URSUS\nWpłynęło dnia 05.10.2026\nL. dn. 221/26 (3)\nS. r. r. z.\n\nZAPYTANIE 210\n\nw sprawie: Podłączenia latarni miejskich na ul. Gieserskiej\n\nSzanowni Państwo, z tego co wiem latarnie miejskie na ul. Gieserskiej od Taylora do Habicha mają już odpowiednie przyłącza. Czy miasto podłączyło również do nich licznik i planuje włączenie oświetlenia w najbliższym czasie? Czego brakuje, żeby włączyć przedmiotowe latarnie?\n\nRadny Dzielnicy Ursus m.st. Warszawy\nKlub Radnych \"Bezpieczny i Zielony Ursus\"",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.82,
@@ -5550,7 +5926,7 @@
   "msi": [
    "Szamoty"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "Znak sprawy: UD-XI-WOR.0003. 84. 2026\n\nWarszawa, dn. 05.10.2026 r.\n\nKrzysztof Daukszewicz\nRadny Dzielnicy Ursus\nMiasta Stołecznego Warszawy\npl. Czerwca 1976 r. nr 1\n02-495 Warszawa\n\nZakład Dzielniczny\nUrsus\n05.10.2026\nPask\n\nPan Bogdan Olesiński\nBurmistrz Dzielnicy Ursus\nm.st. Warszawy\n\nza pośrednictwem\n\nPana Dariusza Pastora\nPrzewodniczącego\nRady Dzielnicy Ursus\nm.st Warszawy\n\nURLAŻD MIASTA STOŁECZNEGO WARSZAWY\nPOKRETANIA PROJ.\nDRA DZIELNICY URSUS\nWpłynęło dnia 05.10.2026\nLdo. 280/26 (1)\nInscrita\n\nZAPYTANIE 209\n\nw sprawie: Otwarcia ul. Gieserskiej od ul. Habicha do ul. Herbu Oksza\n\nSzanowni Państwo, na jakim etapie znajduje się obecnie budowa ul. Gieserskiej od ul. Habicha do ul. Herbu Oksza? Czy ulica została już zgłoszona do odbiorów? Jeżeli tak, to kiedy? Do kiedy wykonawca ma czas na ukończenie ulicy i oddanie jej do ruchu?\n\nRadny Dzielnicy Ursus m.st. Warszawy\nKlub Radnych \"Bezpieczny i Zielony Ursus\"",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.88,
@@ -5640,7 +6016,7 @@
   "msi": [
    "Skorosze"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "znak Sprawy UD-X1-WOR 0003.83.2026\n\nWarszawa, dn. 05.10.2026 r.\n\nKrzysztof Daukszewicz\n\nRadny Dzielnicy Ursus\n\nMiasta Stołecznego Warszawy\n\npl. Czerwca 1976 r. nr 1\n\n02-495 Warszawa\n\nZakład Dzielniczy\nUrsus\n05.10.2026\nPask\n\nPan Bogdan Olesiński\nBurmistrz Dzielnicy Ursus\nm.st. Warszawy\n\nza pośrednictwem\n\nPana Dariusza Pastora\n\nPrzewodniczącego\n\nRady Dzielnicy Ursus\n\nm.st Warszawy\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWY\nSEKRETAR, 5.11.2024\nDLA DZIENNICY URSUS\n\nWpłynęło dnia 05.10.2026\nL. dz. 843/26 (T)\n\nPodpis\n\nINTERPELACJA 620\n\nw sprawie: Możliwości budowy schronów na terenach spółdzielni mieszkaniowych\n\nSzanowni Państwo,\n\nw związku z napiętą sytuacją międzynarodową wciąż aktualny pozostaje problem budowy schronów na terenie Warszawy. Jednym z możliwych rozwiązań jest podjęcie współpracy z podmiotami, które dysponują dużymi terenami na terenie miasta, choć niekoniecznie idą za tym adekwatne środki finansowe. Chodzi rzecz jasna o spółdzielnie mieszkaniowe.\n\nMieszkańcy zwracali uwagę na to, że chociażby SM Niedźwiadek dysponuje gruntami na których obecnie znajdują się wolnostojące garaże (1 Maja 1a i 1b) lub inne obiekty (1 Maja 4) które mogłyby być wykorzystane do budowy obiektów podwójnego przeznaczenia - czyli schronów wraz z parkingami, tak jak to często jest realizowane np. w Helsinkach.\n\nMoje pytanie brzmi - czy Miasto Stołeczne Warszawa w ogóle rozważa tego typu współpracę z podmiotami zewnętrznymi?\n\nZ wyrazami szacunku\n\nKrzysztof Daukszewicz\n\nKlub Radnych \"Bezpieczny i Zielony Ursus\"",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.83,
@@ -5731,11 +6107,11 @@
   "radny": "Grupa radnych",
   "klub": "Klub Radnych \"Bezpieczny i Zielony Ursus\"",
   "kadencja": "2024-2029",
-  "status": "nie udzielono",
+  "status": "udzielono",
   "pdf_pismo_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-10-05_618.pdf/e4f51102-62aa-adb8-b48c-35970ebe3dbd?t=1792493526679",
   "pdf_pismo_nazwa": "2026-10-05_618.pdf",
-  "pdf_odpowiedz_url": null,
-  "pdf_odpowiedz_nazwa": null,
+  "pdf_odpowiedz_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-10-05_618a.pdf/8bd688af-1834-567e-63bf-9a01721e725b?t=1796742324429",
+  "pdf_odpowiedz_nazwa": "2026-10-05_618a.pdf",
   "id": "interpelacja-618",
   "slug": "grupa-radnych-interpelacja-nr-618",
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/grupa-radnych-interpelacja-nr-618",
@@ -5781,14 +6157,17 @@
   "msi": [
    "Skorosze"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "Znak sprawy EZO: UD-XI-WOR. 0003. 81. 2026\n\nWarszawa, 05.10.2026 r.\n\nKrzysztof Daukszewicz\nKarol Bąkowski\nKarolina Sowińska\nRadni Dzielnicy Ursus\nMiasta Stołecznego Warszawy\nPl. Czerwca 1976 r. nr 1\n02-495 Warszawa\n\nZanad Dzielnicy\nUrsus\n05.10.2026\nPast\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWY\nPRZEGŁĄCAŁA Rady\nDLA DZIELNICY URSUS\nWpłynęło dnia 05.10.2026\nLata 244/26 (1)\nPodpis\n\nPan Bogdan Olesiński\nBurmistrz Dzielnicy Ursus\nm.st. Warszawy\n\nza pośrednictwem\n\nPana Dariusza Pastora\n\nPrzewodniczącego\nRady Dzielnicy Ursus\nm.st Warszawy\n\nINTERPELACJA 618\n\nw sprawie: Podjęcia działań w celu wykupu działki pod Park Centralny na Skoroszach\n\nSzanowni Państwo,\n\nNiebawem zacznie się zabudowa terenów pomiędzy ul. Dzieci Warszawy a al. 4 Czerwca 1989 r. określonych w MPZP dla okolic ul. Dzieci Warszawy. To dobry moment, żeby zacząć poszukiwania środków przeznaczonych na wykup działki pod przyszły Park Centralny na Skoroszach. W związku z powyższym zwracamy się z wnioskiem do Rady Warszawy aby zabezpieczyć dostęp mieszkańców do terenów zieleni urządzonej na terenie Skoroszy.\n\nZ wyrazami szacunku\n\nKrzysztof Daukszewicz, Karolina Sowińska, Karol Bąkowski\nKlub Radnych \"Bezpieczny i Zielony Ursus\"",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.84,
   "tematy_llm_proba": true,
   "podsumowanie_pismo": "Radni wnioskują o podjęcie działań mających na celu wykup działki pod Park Centralny na Skoroszach, aby zabezpieczyć dostęp mieszkańców do terenów zieleni urządzonej w związku z planowaną zabudową okolic ul. Dzieci Warszawy.",
-  "podsumowanie_odpowiedz": "",
-  "podsumowanie_auto": true
+  "podsumowanie_odpowiedz": "Zarząd Dzielnicy informuje, że Miejscowy Plan Zagospodarowania Przestrzennego przewiduje powstanie parku na terenie Skoroszy, jednak w załączniku budżetowym oraz Wieloletniej Prognozie Finansowej nie zaplanowano środków na wykup gruntów. Tereny będą nabywane sukcesywnie w ramach indywidualnych rozmów z właścicielami i posiadanych środków budżetowych.",
+  "podsumowanie_auto": true,
+  "tresc_odpowiedzi": "Burmistrz Dzielnicy Ursus Miasta Stołecznego Warszawy\n\nPlac Czerwca 1976 r. nr 1, 02-495 Warszawa, tel. 22 443 60 60, faks 22 443 60 11\n\nursus.sekretariat@um.warszawa.pl, um.warszawa.pl, ursus.um.warszawa.pl\n\nWarszawa, 16 października 2026 r.\n\nZnak sprawy: UD-XI-WOR.0003.81.2026\n\nPan\n\nKrzysztof Daukszewicz\n\nKarol Bąkowski\n\nKarolina Sowińska\n\nRadni Dzielnicy Ursus m.st. Warszawy\n\nza pośrednictwem\n\nPana Dariusza Pastora\n\nPrzewodniczącego Rady Dzielnicy\n\nUrsus m.st. Warszawy\n\nDotyczy: Interpelacji nr 618\n\nW odpowiedzi na Interpelację nr 618 w sprawie podjęcia działań w celu wykupu działek pod Park Centralny na Skoroszach, uprzejmie informuję, że Miejscowy Plan Zagospodarowania Przestrzennego rejonu ul. Dzieci Warszawy przewiduje powstanie parku na terenie Skoroszy, oznaczonego na rysunku planu jako 1ZP. Jednocześnie wskazuję, że w załączniku budżetowym m.st. Warszawy dla Dzielnicy Ursus oraz w Wieloletniej Prognozie Finansowej na lata 2026-2055 nie zaplanowano środków na wykup tych gruntów. Tereny te będą nabywane sukcesywnie w ramach indywidualnych rozmów z właścicielami i w ramach posiadanych środków budżetowych na ten cel.\n\nOsoba do kontaktu: Dominika Brodowska-Kalbarczyk, d.brodowska@um.warszawa.pl, telefon: 22 443 61 92, adres do korespondencji: pl. Czerwca 1976 r. nr 1, 02-495 Warszawa Adres ADE: AE:PL-79408-50689-FDSVF-21\n\n![img-0.jpeg](img-0.jpeg)",
+  "ocr_odpowiedz_engine": "mistral-ocr",
+  "ocr_odpowiedz_quality": 0.79
  },
  {
   "typ": "interpelacja",
@@ -6291,7 +6670,7 @@
   "msi": [
    "Skorosze"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "Knak sprawy EZD: UD-X1-WOR.0003.74.2026\n\nWarszawa, dnia 17.09.2026 r.\n\nMagdalena Łączykowska\nRadna Dzielnicy Ursus\nMiasta Stołecznego Warszawy\nPl. Czerwca 1976 r. Nr 1\n02-495 Warszawa\n\n![img-0.jpeg](img-0.jpeg)\n\nPan Bogdan Oleśński\nBurmistrz Dzielnicy Ursus\nMiasta Stołecznego Warszawy\nza pośrednictwem\nPana Dariusza Pastora\nPrzewodniczącego Rady\nDzielnicy Ursus Miasta Stołecznego\nWarszawy\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWY\nSEKRETARIAT RADY\nDLA DZIELNICY URSUS\nWpłynęło dnia 18.09.2026r.\nL.dż. 240/26 (1)\nPodpis\n\n# INTERPELACJA 616\n\n# W sprawie poprawy bezpieczeństwa i organizacji ruchu w rejonie Szkoły Human to Human przy ul. Ryżowej 33B\n\nW związku ze zgłoszeniami rodziców dzieci uczęszczających do Szkoły Human to Human przy ul. Ryżowej 33B, pragnę zwrócić uwagę na problem związany z bezpieczeństwem oraz organizacją ruchu w bezpośrednim sąsiedztwie placówki.\n\nJak wskazują rodzice, w związku z prowadzoną w sąsiedztwie inwestycją i likwidacją wykorzystywanego dotychczas tzw. dzikiego parkingu, pojazdy świadczące usługi przewozu osób, w szczególności samochody Uber i innych podobnych przewoźników, zaczęły wykorzystywać do dłuższego postoju utwardzony kostką ażurową teren zlokalizowany bezpośrednio wzdłuż szkoły.\n\nProblem dotyczy działki ewidencyjnej nr 1/8 z obrębu 2-11-16, pozostającej w gestii Dzielnicy Ursus.\n\nParkujące pojazdy ograniczają przestrzeń umożliwiającą bezpieczny przejazd oraz krótkotrwałe zatrzymanie samochodów rodziców dowożących dzieci do szkoły. Szczególne obawy budzi fakt, że postój odbywa się również w bezpośrednim sąsiedztwie wejścia do placówki, gdzie w godzinach porannych i popołudniowych porusza się duża liczba dzieci. Jednoczesne manewrowanie i wyjeżdżanie pojazdów w tym miejscu może powodować zagrożenie dla najmłodszych uczestników ruchu.\n\nW związku z powyższym, zwracam się z prośbą o podjęcie działań zmierzających do uporządkowania sposobu korzystania z przedmiotowego terenu i poprawy bezpieczeństwa dzieci, w szczególności poprzez:\n\n- przeprowadzenie analizy obecnej organizacji ruchu oraz sposobu wykorzystywania działki nr 1/8 z obrębu 2-11-16;\n\n- rozważenie możliwości utworzenia w bezpośrednim sąsiedztwie szkoły strefy Kiss&Ride, umożliwiającej rodzicom krótkotrwałe zatrzymanie pojazdu w celu bezpiecznego wysadzenia lub odebrania dziecka;\n- przeanalizowanie możliwości zastosowania znaku B-35 „zakaz postoju” wraz z odpowiednią tabliczką określającą dopuszczalny czas krótkotrwałego zatrzymania, tak aby teren nie był wykorzystywany do długotrwałego postoju pojazdów, przy jednoczesnym zachowaniu możliwości krótkiego zatrzymania przez rodziców;\n- przedstawienie informacji, jakie działania Dzielnica może podjąć w tej lokalizacji oraz które z proponowanych rozwiązań są możliwe do wdrożenia.\n\nProszę o pisemną odpowiedź w ustawowym terminie.\n\nZ wyrazami szacunku,\nMagdalena Łączykowska\n\nRadna Dzielnicy Ursus\nMiasta Stołecznego Warszawy\n\n![img-1.jpeg](img-1.jpeg)\n\nZałącznik: dokumentacja fotograficzna przedstawiająca sposób parkowania pojazdów na terenie przy Szkole Human to Human.",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.84,
@@ -7205,7 +7584,7 @@
   "msi": [
    "Szamoty"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "znak sprawy MD-X1-WOR.0003.61.2026\n\nWarszawa, 10.09.2026 r.\n\nMagdalena Kurzyńska\n\nRadna Dzielnicy Ursus m. st. Warszawy\n\nPlac Czerwca 1976 nr 1\n\n02-495 Warszawa\n\nwww.twojaradna.pl\n\nZanad Dzielnicu Ursus\n10.09.2026\n\nPan Bogdan Olesiński\n\nBurmistrz Dzielnicy Ursus m. st. Warszawy\n\nZa pośrednictwem\n\nPana Dariusza Pastora\n\nPrzewodniczącego Rady Dzielnicy Ursus m. st. Warszawy\n\nURZĄD MIASTA STOLECZNEGO WARSZAWY\nSEKRETARIAT RADY\nDLA DZIELNICY URSUS\n\nWpłynęło dnia 10.09.2026\nL.dz. 258/26 (9)\n\nPodpis\n\nInterpelacja GM\n\n# W sprawie: przejęcia wiaduktu w ciągu ul. Gierdziejewskiego przez m.st. Warszawę\n\nZwracam się z prośbą o przedstawienie informacji dotyczących działań zmierzających do uregulowania kwestii własności i zarządzania wiaduktem drogowym w ciągu ul. Gierdziejewskiego, stanowiącym kluczowe połączenie komunikacyjne pomiędzy dzielnicami Ursus i Bemowo.\n\nOd wielu miesięcy mieszkańcy zwracają uwagę na pogarszający się stan techniczny obiektu oraz brak jednoznacznego wskazania podmiotu odpowiedzialnego za jego utrzymanie. Z dostępnych informacji wynika, że część wiaduktu zlokalizowana jest poza granicami administracyjnymi m.st. Warszawy, co od lat komplikuje kwestie zarządcze i uniemożliwia kompleksowe prowadzenie prac utrzymaniowych oraz remontowych.\n\nBiorąc pod uwagę strategiczne znaczenie tej przeprawy dla mieszkańców zachodniej części Warszawy, zasadne wydaje się podjęcie działań zmierzających do jednoznacznego określenia zarządcy obiektu oraz zapewnienia środków na jego bieżące utrzymanie i przyszłą modernizację.\n\nW związku z powyższym proszę o odpowiedź na następujące pytania:\n\n1. Czy m.st. Warszawa prowadzi lub prowadzić rozmowy dotyczne przyȩcia zaradzania wiaduktem w ciagu ul. Gierdziejeeskiego?\n2. Jaki jest aktualny status sprawy zwiazanej z ustaleniem zaradcy przydmiotowej obiektu?\n3. Czy zostaly podjete uzgodnienia z Gmina Ozarow Mazowiecki, Powiatem Warszawskim Zachodnim lub innymi podmiotami w celu przykazania obiektu pod zarad m.st. Warszawy?\n4. Czy istnieje harmonogram lub plan dziań prowadzycych do przyȩcia wiaduktu przyez m.st. Warszawe?\n5. Jakie przyszkody formalne lub prawne uniemozliwaj obecnie uregulowanie statusu zaradcy obiektu?\n\n6. Czy po ewentualnym przejęciu wiaduktu planowane jest przeprowadzenie niezbędnych remontów i modernizacji, w szczególności w zakresie barier energochłonnych, nawierzchni, odwodnienia oraz elementów bezpieczeństwa ruchu drogowego?\n7. Czy m.st. Warszawa rozważa zawarcie porozumienia międzygminnego umożliwiającego kompleksowe utrzymanie obiektu niezależnie od przebiegu granic administracyjnych?\n\nMając na uwadze znaczenie wiaduktu w ciągu ul. Gierdziejewskiego dla codziennych podróży mieszkańców Ursusa, Bemowa oraz gmin sąsiednich, proszę o przedstawienie aktualnych informacji dotyczących działań Miasta w tej sprawie.\n\nZ poważaniem,\n\nMagdalena Kurzyńska Radna Dzielnicy Ursus m. st. Warszawy",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.87,
@@ -8919,7 +9298,7 @@
   "lokalizacja_status": "brak",
   "lok_gazetteer": "2026-11-28",
   "msi": [],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "Znak sprawy: UD-XI-WOR.0003. 242.2026.MOC\n\nWarszawa, 24.08.2026 r.\n\nKrzysztof Daukszewicz\nRadny Dzielnicy Ursus\nMiasta Stołecznego Warszawy\npl. Czerwca 1976 r. nr 1\n02-495 Warszawa\n\nPan Bogdan Olesiński\nBurmistrz Dzielnicy Ursus\nm.st. Warszawy\n\nza pośrednictwem\n\nPana Dariusza Pastora\nPrzewodniczącego\nRady Dzielnicy Ursus\nm.st Warszawy\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWY\nSEKRETARIAT W OW.\nDLA DZIELNICY URSZĄC\nWpłynęło dnia 24.08.2026\nL. dz. 235/86 (1)\nPodpis /12-\n\nZAPYTANIE 181\n\nw sprawie: porozumienia ws. terenów GDDKiA\n\nSzanowni Państwo, czy Zarząd Dzielnicy wie może na jakim etapie jest zapowiadane w zeszłym roku porozumienie między m.st. Warszawą a GDDKiA ws. utrzymania terenów wzdłuż dróg ekspresowych?",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.82,
@@ -9053,7 +9432,7 @@
   "msi": [
    "Szamoty"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "Znak sprawy: UD-XI-WOR.0003. 240.2026.MOC\n\nWarszawa, 24.08.2026 r.\n\nKrzysztof Daukszewicz\nRadny Dzielnicy Ursus\nMiasta Stołecznego Warszawy\npl. Czerwca 1976 r. nr 1\n02-495 Warszawa\n\nPan Bogdan Olesiński\nBurmistrz Dzielnicy Ursus\nm.st. Warszawy\n\nza pośrednictwem\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWY\nURZĄD MIASTA STOŁECZNEGO WARSZAWY\nDLA DZIELNICY URSUS\nWpłynęło dnia 24.08.2026\nLid. 255/26 (1)\nPodpis\n\nPana Dariusza Pastora\nPrzewodniczącego\nRady Dzielnicy Ursus\nm.st Warszawy\n\nZAPYTANIE 179\n\nw sprawie: naprawy zniszczonych barierek w ul. Habicha\n\nSzanowni Państwo, podczas wyjazdu z placu budowy Ronson Development kierowca zestawu (numer rejestracyjny SPS 76326) zniszczył nowe barierki w ul. Habicha na wysokości numeru 3. Czy będą one odnawiane przez dewelopera bądź z OC sprawcy?\n\nLink do zdjęć i wideo: https://bit.ly/4iqGMIW\n\nMateriały są hostowane na moim dysku Google i zaświadczam, że nie zawierają żadnych wirusów ani złośliwego oprogramowania. Występnim je Państwu mailem, ale ponieważ Zarząd Dzielnicy nie pozwala (jako jedyny w Polsce, podpierając się opinią prawną o cokolwiek wątpliwej jakości) to niestety jestem zmuszony robić to \"na okrętkę\". Ale gdyby Państwo potrzebowali to proszę pisać, wyślę bez żadnego problemu!",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.87,
@@ -9899,11 +10278,11 @@
   "radny": "Kurzyńska Magdalena",
   "klub": "Koalicja Obywatelska",
   "kadencja": "2024-2029",
-  "status": "nie udzielono",
+  "status": "udzielono",
   "pdf_pismo_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-08-20_602.pdf/4866b3ba-ed49-9622-b31d-8d9c6fe4ecd2?t=1788162347962",
   "pdf_pismo_nazwa": "2026-08-20_602.pdf",
-  "pdf_odpowiedz_url": null,
-  "pdf_odpowiedz_nazwa": null,
+  "pdf_odpowiedz_url": "https://bip.warszawa.pl/documents/49537/91432836/2026-08-20_602a.pdf/dbde985b-167c-c6c9-a8e1-a6f39c376e11?t=1796742323152",
+  "pdf_odpowiedz_nazwa": "2026-08-20_602a.pdf",
   "id": "interpelacja-602",
   "slug": "kurzynska-magdalena-interpelacja-nr-602",
   "url_bip": "https://bip.warszawa.pl/web/ursus/-/kurzynska-magdalena-interpelacja-nr-602",
@@ -9930,14 +10309,17 @@
   "lokalizacja_status": "brak",
   "lok_gazetteer": "2026-11-28",
   "msi": [],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "znak sprawy UD-X1-WOR.0003.228.2026.MOC\n\nWarszawa, 20.08.2026 r.\n\nMagdalena Kurzyńska\n\nRadna Dzielnicy Ursus m. st. Warszawy\n\nPlac Czerwca 1976 nr 1\n\n02-495 Warszawa\n\nwww.twojaradna.pl\n\n![img-0.jpeg](img-0.jpeg)\n\nPan Bogdan Olesiński\n\nBurmistrz Dzielnicy Ursus m. st. Warszawy\n\nZa pośrednictwem\n\nPana Dariusza Pastora\n\nPrzewodniczącego Rady Dzielnicy Ursus m. st. Warszawy\n\nURZĄD MIASTA STOŁECZWO WARSZAWY\nSEKRETARIATY I ZDMI\nDLA DZIELNICZOWE\n\nWpłynęło dnia 20.08.2026\n\nLid. 221/26 (1)\n\nPodpis\n\nInterpelacja 602\n\nW sprawie: rozbieżności pomiędzy odpowiedzią Zarządu Dróg Miejskich na interpelację dotyczącą możliwości montażu gniazdek w latarniach a późniejszymi informacjami ZDM o prowadzonych pracach nad takim rozwiązaniem\n\nZwracam się z prośbą o przekazanie do Zarządu Dróg Miejskich oraz o uzyskanie szczegółowych wyjaśnień dotyczących informacji przekazanych mi w odpowiedzi na interpelację z dnia 23 kwietnia 2026 r., dotyczącą możliwości wykorzystania infrastruktury oświetleniowej do montażu gniazdek umożliwiających ładowanie urządzeń mikromobilności.\n\nW odpowiedzi Zarządu Dróg Miejskich z dnia 2 czerwca 2026 r. poinformowano, że przeprowadzone zostały prace studialne i analizy dotyczące możliwości wykorzystania istniejącej infrastruktury oświetleniowej do celów ładowania urządzeń mikromobilności, takich jak hulajnogi elektryczne czy rowery elektryczne.\n\nJednocześnie ZDM wskazał szereg ograniczeń technicznych, formalnoprawnych i organizacyjnych, a w podsumowaniu stwierdził, że wykorzystanie istniejącej infrastruktury oświetleniowej do realizacji punktów ładowania urządzeń mikromobilności „nie jest obecnie rekomendowane”.\n\nW odpowiedzi wskazano m.in. na brak stałego zasilania latarni w ciągu dnia, brak odpowiednich zabezpieczeń umożliwiających bezpieczne i równoczesne ładowanie wielu urządzeń, kwestie formalnoprawne związane ze sprzedażą energii elektrycznej oraz brak wypracowanego modelu finansowania i eksploatacji takiej infrastruktury.\n\nTymczasem w dniu 5 sierpnia 2026 r. Zarząd Dróg Miejskich opublikował materiał dotyczący wdrażania systemu sterowania oświetleniem ulicznym w Warszawie.\n\nZ informacji opublikowanych przez ZDM wynika, że po wdrożeniu systemu zasilanie latarni będzie mogło być włączone na stałe. ZDM wskazuje również, że wszystkie punkty zasilające oświetlenie zapewniają łącznie 24 MW mocy, podczas gdy po wymianie opraw na energooszczędne wykorzystywane jest około 10 MW, a w ciągu dnia pozostała moc pozostaje niewykorzystana.\n\nCo szczególnie istotne w kontekście mojej wcześniejszej interpelacji, ZDM wskazuje montaż na\n\nlatarniach gniazd umożliwiających ładowanie urządzeń i pojazdów jako jeden z pomysłów na wykorzystanie tej niewykorzystanej mocy.\n\nW opublikowanym materiale ZDM informuje ponadto, że „we współpracy z jedną z polskich firm pracujemy już nad takim rozwiązaniem” oraz że ZDM widział już pierwsze prototypy ładowarek.\n\nPowyższe informacje budzą poważne wątpliwości co do kompletności odpowiedzi udzielonej mi w czerwcu jako radnej Dzielnicy Ursus.\n\nNie kwestionuję faktu, że sytuacja techniczna może się zmieniać wraz z wdrażaniem nowych rozwiązań. Jednak odpowiedź z 2 czerwca przedstawiała możliwość wykorzystania latarni do ładowania urządzeń mikromobilności przede wszystkim jako rozwiązanie obecnie nierekomendowane z uwagi na istniejące ograniczenia. Tymczasem późniejsza publikacja ZDM wskazuje, że już prowadzone były konkretne prace nad takim rozwiązaniem, włącznie z opracowywaniem prototypów.\n\nW związku z powyższym proszę o udzielenie odpowiedzi na następujące pytania:\n\n1. Czy w dniu udzielania odpowiedzi na moją interpelację ZDM posiadał informacje o współpracy z firmą zewnętrzną przy opracowaniu takiego rozwiązania lub o istniejących prototypach ładowarek?\n2. Jeśli odpowiedź na pytanie nr 1 jest twierdząca, dlaczego informacja ta nie została zawarta w odpowiedzi na moją interpelację?\n3. Czy stwierdzenie zawarte w odpowiedzi z dnia 2 czerwca 2026 r., że wykorzystanie istniejącej infrastruktury oświetleniowej do realizacji punktów ładowania urządzeń mikromobilności „nie jest obecnie rekomendowane”, pozostaje aktualne?\n4. Jeżeli tak, proszę wyjaśnić, w jaki sposób należy rozumieć informację opublikowaną 5 sierpnia 2026 r., zgodnie z którą ZDM już pracuje nad takim rozwiązaniem i posiada pierwsze prototypy ładowarek.\n5. Proszę o wskazanie, jakie konkretnie ograniczenia wymienione w odpowiedzi z 2 czerwca 2026 r. zostały już rozwiązane lub mają zostać rozwiązane dzięki wdrażanemu systemowi sterowania oświetleniem.\n6. Czy ZDM przewiduje pilotażowe uruchomienie gniazd ładowania w wybranych lokalizacjach Warszawy? Jeśli tak, proszę o wskazanie planowanego terminu, lokalizacji oraz zasad funkcjonowania takiego rozwiązania.\n7. Proszę o przekazanie informacji, czy w związku z pracami nad systemem sterowania oświetleniem zmieniło się stanowisko ZDM dotyczące możliwości wykorzystania infrastruktury oświetleniowej jako elementu infrastruktury ładowania urządzeń mikromobilności.\n\nOczekuję również wyjaśnienia, czy odpowiedź udzielona na moją wcześniejszą interpelację została przygotowana na podstawie pełnego i aktualnego stanu wiedzy Zarządu Dróg Miejskich w momencie jej udzielania.\n\nJako radna Dzielnicy Ursus występuje w sprawach zgłaszanych przez mieszkańców i potrzebuję rzetelnych informacji, aby móc przedstawiać im rzeczywisty stan działań prowadzonych przez miejskie jednostki. W sytuacji, gdy informacje przekazane w odpowiedzi na interpelację istotnie różnią się od informacji publikowanych później przez tę samą jednostkę, konieczne jest wyjaśnienie przyczyn tej rozbieżności.\n\nProszę o potraktowanie sprawy jako wymagającej szczegółowego wyjaśnienia, a nie jedynie ponownego przedstawienia ogólnych ograniczeń technicznych lub formalnych.\n\nZ poważaniem,\n\nMagdalena Kurzyńska\n\nRadna Dzielnicy Ursus m. st. Warszawy",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.85,
   "tematy_llm_proba": true,
   "podsumowanie_pismo": "Radna pyta o rozbieżności pomiędzy odpowiedzią Zarządu Dróg Miejskich z czerwca 2026 r. dotyczącą braku rekomendacji montażu gniazdek ładowania w latarniach a późniejszymi informacjami ZDM o prowadzonych pracach nad takim rozwiązaniem, w tym współpracy z firmą zewnętrzną i posiadaniu prototypów. Radna wnioskuje o wyjaśnienie, czy ZDM posiadał wówczas te informacje, dlaczego nie zostały uwzględnione w odpowiedzi oraz o aktualność wcześniejszego stanowiska. Pyta także o rozwiązane ograniczenia, plany pilotażu, terminy i lokalizacje oraz zmianę stanowiska ZDM.",
-  "podsumowanie_odpowiedz": "Zarząd Dróg Miejskich przekazuje sprawę do rozpatrzenia przez Zarząd Dzielnicy Ursus.",
-  "podsumowanie_auto": true
+  "podsumowanie_odpowiedz": "Zarząd odpowiada, że odpowiedź z czerwca 2026 r. została przygotowana na podstawie stanu faktycznego istniejącego w chwili jej sporządzenia, gdy infrastruktura oświetleniowa nie była objęta systemem centralnego sterowania. ZDM potwierdza, że w chwili udzielania odpowiedzi posiadał informacje o istnieniu prototypowych rozwiązań, jednak nie oznaczało to możliwości ich zastosowania w istniejącej infrastrukturze. Stanowisko ZDM z czerwca pozostaje aktualne, gdyż nie podjęto decyzji o wdrażaniu punktów ładowania na latarniach. Wdrażany system sterowania oświetleniem może w przyszłości ograniczyć część barier technicznych, jednak nie rozwiązuje kwestii formalnych, finansowych i organizacyjnych. ZDM nie prowadzi obecnie programu pilotażowego w tym zakresie.",
+  "podsumowanie_auto": true,
+  "tresc_odpowiedzi": "Burmistrz Dzielnicy Ursus Miasta Stołecznego Warszawy\n\npl. Czerwca 1976 r. nr 1, 02-495 Warszawa, tel. 22 443 60 60, faks 22 443 60 11\nursus.sekretariat@um.warszawa.pl, um.warszawa.pl, ursus.um.warszawa.pl\n\nWarszawa, 22 października 2026 r.\n\nZnak sprawy: UD-XI-WOR.0003.228.2026.MOC\n\n![img-0.jpeg](img-0.jpeg)\n\nPani Magdalena Kurzyńska\n\nRadna Dzielnicy Ursus m.st. Warszawy\n\nza pośrednictwem\n\nPana Dariusza Pastora\n\nPrzewodniczącego Rady\n\nDzielnicy Ursus m.st. Warszawy\n\nW sprawie: rozbieżności pomiędzy odpowiedzią Zarządu Dróg Miejskich na interpelację dotyczącą możliwości montażu gniazdek w latarniach a późniejszymi informacjami ZDM o prowadzonych pracach nad takim rozwiązaniem\n\nPrzekazuję odpowiedź Zarządu Dróg Miejskich M. St. Warszawy z dnia 15.10.2026 r. na interpelację nr 602 z dnia 20 sierpnia 2026 r. Pani Magdaleny Kurzyńskiej, Radnej Dzielnicy Ursus.\n\n![img-1.jpeg](img-1.jpeg)\n\nOsoba do kontaktu: Artur Bartosiewicz, a.bartosiewicz@um.warszawa.pl, telefon: 22-443-60-55, adres do korespondencji: pl. Czerwca 1976 r. nr 1, 02-495 Warszawa, ADE Urzędu m. st. Warszawy:\n\nZałączniki:\n\n1. Odpowiedź Stoen Operator Sp. z o.o. – 1 egz. (kopia)\n\nDo wiadomości:\n\n1. WOR\n\nZarząd Dróg Miejskich\n\nul. Chmielna 120, 00-801 Warszawa, tel. 22 55 89 000, faks 22 620 06 08\n\nkancelaria@zdm.waw.pl, zdm.waw.pl, facebook.pl/zdm.warszawa\n\nWarszawa, 14 października 2026 r.\n\nZnak sprawy: SKS.053.801.2026.MKW\n\nPan\n\nBogdan Olesiński\n\nBurmistrz Dzielnicy Ursus\n\nPl. Czerwca 1976 r. 1\n\n02-495 Warszawa\n\nW odpowiedzi na interpelację radnej Magdaleny Kurzyńskiej z 20 sierpnia br. (przekazaną pismem o numerze UD-XI-WOR.0003.228.2026.MOC z 8 września br. – data wpływu do ZDM 15 września br.) w sprawie rozbieżności pomiędzy odpowiedzią Zarządu Dróg Miejskich na interpelację dotyczącą możliwości montażu gniazdek w latarniach a późniejszymi informacjami o powadzonych pracach nad takim rozwiązaniem, Zarząd Dróg Miejskich przekazuje następujące informacje.\n\nOdpowiedź na interpelację nr 540 została przygotowana w oparciu o stan faktyczny, techniczny i organizacyjny istniejący w chwili jej sporządzenia. W tym czasie infrastruktura oświetleniowa miasta nie była objęta systemem centralnego sterowania, a możliwość wykorzystania słupów oświetleniowych do ładowania urządzeń mikromobilności wymagała dalszych analiz technicznych, prawnych, organizacyjnych i ekonomicznych. Ocena przedstawiona w odpowiedzi odnosiła się zatem do możliwości wykorzystania istniejącej infrastruktury oświetleniowej pozostającej w zarządzie ZDM. Wychodzimy z założenia, że odpowiedzi na interpelacje powinny się opierać na faktach aktualnych na dzień przygotowania odpowiedzi.\n\nW chwili udzielania odpowiedzi na interpelację posiadaliśmy informacje o rozwiązaniach technicznych prezentowanych i rozwijanych na rynku, w tym o prototypowych rozwiązaniach umożliwiających wykorzystanie słupów oświetleniowych do realizacji dodatkowych funkcji, w tym związanych z ładowaniem urządzeń mikromobilności. Sam fakt istnienia lub prezentowania takich rozwiązań nie oznaczał jednak możliwości ich zastosowania w istniejącej infrastrukturze oświetleniowej pozostającej w zarządzie ZDM.\n\nNa dzień udzielenia odpowiedzi infrastruktura ta nie była przygotowana do realizacji takiej funkcji. Nie była objęta systemem centralnego sterowania, a ewentualne wdrożenie wymagałoby przeprowadzenia dodatkowych analiz technicznych, prawnych, organizacyjnych i ekonomicznych.\n\nOdpowiedź na interpelację nr 540 koncentrowała się na ocenie możliwości wykorzystania istniejącej infrastruktury oświetleniowej Warszawy, a nie na samym fakcie istnienia rozwiązań technologicznych prezentowanych przez podmioty rynkowe.\n\nPrzedmiotem interpelacji była ocena możliwości wykorzystania istniejącej infrastruktury oświetleniowej do ładowania urządzeń mikromobilności. Odpowiedź odnosiła się do warunków faktycznie istniejących w chwili jej sporządzania oraz do możliwości wdrożenia takiego rozwiązania w infrastrukturze pozostającej w zarządzie ZDM. Fakt istnienia na rynku rozwiązań technologicznych lub ich prezentowania przez producentów nie zmieniał oceny dotyczącej możliwości ich zastosowania w istniejącym stanie infrastruktury miejskiej.\n\nStanowisko ZDM przedstawione w odpowiedzi na interpelację nr 540 pozostaje aktualne. ZDM podpisał umowę na wdrożenie systemu sterowania oświetleniem, natomiast nie zostały podjęte decyzje dotyczące wdrażania punktów ładowania urządzeń mikromobilności wykorzystujących słupy oświetleniowe, a możliwość realizacji takich rozwiązań nadal wymaga przeprowadzenia szczegółowych analiz technicznych, prawnych, organizacyjnych i ekonomicznych.\n\nInformacja prasowa opublikowana 5 sierpnia 2026 r. odnosi się do potencjalnego kolejnego etapu rozwoju infrastruktury oświetleniowej Warszawy związanego z wdrażaniem systemu sterowania oświetleniem.\n\nW materiale wskazano możliwości oraz kierunki rozwoju infrastruktury, które mogą być analizowane po stworzeniu nowych warunków technicznych. Wśród nich wymieniono również możliwość wykorzystania słupów oświetleniowych do realizacji dodatkowych funkcji.\n\nNie oznacza to jednak, że rozwiązanie takie zostało wdrożone, ani że istniejąca infrastruktura oświetleniowa była lub jest obecnie przygotowana do pełnienia takiej funkcji. Materiał wskazywał potencjalne kierunki rozwoju infrastruktury po wdrożeniu systemu sterowania, a nie deklarację realizacji konkretnych przedsięwzięć.\n\nWdrażany system sterowania może w przyszłości przyczynić się do ograniczenia części barier technicznych związanych z wykorzystaniem infrastruktury oświetleniowej do dodatkowych funkcji poprzez:\n\n- umozliwienie bardziej elastycznego zaradzania infrastruktura oswietleniowa;\n- zapewnienie zdalnego monitorowania i sterowania jej praca;\n- stworzenia warunków do prowadzenia analiz dotycznych nowych sposobów wykorzystania infrastruktury.\n\nJednocześnie system sterowania nie rozwiązuje automatycznie zagadnień związanych z bezpieczeństwem użytkowników, odpowiedzialnością za eksploatację urządzeń, zasadami udostępniania energii elektrycznej, sposobem finansowania przedsięwzięcia, rozliczeniami oraz utrzymaniem infrastruktury.\n\nZarząd Dróg Miejskich nie prowadzi obecnie programu pilotażowego w zakresie instalowania gniazd ładowania na słupach oświetleniowych. Ewentualne decyzje w tym zakresie będą mogły zostać podjęte po uruchomieniu systemu sterowania oraz przeprowadzeniu szczegółowych analiz technicznych, ekonomicznych i prawnych.\n\nZDM dostrzega potencjał rozwoju infrastruktury oświetleniowej i możliwość realizacji w przyszłości dodatkowych funkcji miejskich, jednak obecnie rozwiązania związane z ładowaniem urządzeń mikromobilności pozostają na etapie analiz i potencjalnych kierunków rozwoju. Nie zostały podjęte decyzje o ich wdrożeniu.\n\nW konsekwencji Zarząd Dróg Miejskich podtrzymuje stanowisko, że odpowiedź na interpelację była zgodna ze stanem faktycznym, technicznym i organizacyjnym istniejącym w chwili jej sporządzenia. Jednocześnie publikacja z sierpnia 2026 r. dotyczyła możliwości rozwoju infrastruktury oświetleniowej związanych z wdrażaniem systemu sterowania oświetleniem i miała na celu uświadomienie opinii publicznej potencjału, jaki niesie wprowadzenie tego systemu.\n\nPodpisano elektronicznie\n\nŁukasz Puchalski\n\nDyrektor\n\nZarząd Dróg Miejskich\n\nDo wiadomości:\n\nIOS ZDM",
+  "ocr_odpowiedz_engine": "mistral-ocr",
+  "ocr_odpowiedz_quality": 0.85
  },
  {
   "typ": "interpelacja",
@@ -10008,7 +10390,7 @@
   "msi": [
    "Niedźwiadek"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "znak sprawy UD-X1-WOR.0003.224.2026.KOC\n\nWarszawa, 20.08.2026 r.\n\nMagdalena Kurzyńska\n\nRadna Dzielnicy Ursus m. st. Warszawy\n\nPlac Czerwca 1976 nr 1\n\n02-495 Warszawa\n\nwww.twojaradna.pl\n\nPan Bogdan Olesiński\n\nBurmistrz Dzielnicy Ursus m. st. Warszawy\n\nZa pośrednictwem\n\nPana Dariusza Pastora\n\nPrzewodniczącego Rady Dzielnicy Ursus m. st. Warszawy\n\nInterpelacja 601\n\nURZĄD MIASTA STOŁECZYCHO WYMIĄJĄCY\nSEKRETARIAT W OTL.\nDLA DZIELNICZNYCH\nWpłynęło dnia 20.08.2026\nLda. 220/26 (7)\nPodpis\n\n**W sprawie: realizacji zaleceń audytu bezpieczeństwa przejścia dla pieszych przy Szkole Podstawowej nr 383 na ulicy Warszawskiej**\n\nw związku z otrzymaną przeze mnie odpowiedzią Biura Zarządzania Ruchem Drogowym m.st. Warszawy, znak sprawy ZR-OR.7226.859.2026.KJA, zwracam się z prośbą o informację dotyczącą realizacji zaleceń wynikających z przeprowadzonego audytu bezpieczeństwa ruchu drogowego dla wskazanego przejścia dla pieszych.\n\nZ odpowiedzi BRZD wynika, że przedmiotowe przejście zostało poddane audytowi bezpieczeństwa ruchu drogowego, a wnioski i zalecenia z tego audytu zostały przekazane do Zarządu Dróg Miejskich. BRZD wskazało, że wśród rekomendowanych działań znajduje się m.in. możliwość zastosowania rozwiązań poprawiających bezpieczeństwo, w tym tymczasowych elementów wpływających na poziom BRD, zgodnych z obowiązującymi przepisami.\n\nCo istotne, BRZD poinformowało, że w maju 2026 r. przekazało ZDM informację o konieczności podjęcia stosownych działań poprawiających bezpieczeństwo na wskazanym przejściu.\n\nW związku z powyższym proszę o odpowiedź:\n\n1. Jakie dokładnie zalecenia i rekomendacje wynikają z przeprowadzonego audytu bezpieczeństwa ruchu drogowego dla tego przejścia?\n2. Które z zaleceń audytu ZDM przyjął do realizacji?\n3. Jakie działania zostały podjęte przez ZDM od momentu otrzymania w maju 2026 r. informacji od BRZD o konieczności poprawy bezpieczeństwa na tym przejściu?\n4. Czy ZDM planuje zastosowanie doraźnych lub tymczasowych rozwiązań poprawiających bezpieczeństwo na tym przejściu dla pieszych? Jeżeli tak, proszę o wskazanie, jakie rozwiązania są rozważane i w jakim terminie mogą zostać zastosowane.\n5. Czy ZDM planuje realizację docelowych zmian wynikających z audytu? Jeżeli tak, proszę o przedstawienie harmonogramu ich realizacji.\n6. Czy w ramach realizacji zaleceń audytu rozważane jest przeniesienie przejścia dla pieszych? Jeżeli tak, proszę o informację, na jakim etapie znajdują się obecnie prace nad tym\n\nrozwiązaniem.\n\n7. Czy na realizację zaleceń audytu zostały zabezpieczone środki finansowe? Jeżeli tak, proszę o wskazanie ich wysokości.\n8. Jeżeli ZDM nie planuje obecnie realizacji któregokolwiek z zaleceń audytu, proszę o wskazanie których zaleceń to dotyczy oraz przyczyn odstąpienia od ich realizacji.\n9. W jakim terminie mieszkańcy mogą spodziewać się konkretnych działań poprawiających bezpieczeństwo na tym przejściu?\n\nSkoro przejście zostało poddane audytowi bezpieczeństwa, a BRZD już w maju przekazało ZDM informację o konieczności podjęcia działań, chciałabym wiedzieć, jakie konkretne działania zostały od tego czasu podjęte oraz kiedy zalecenia audytu zostaną wdrożone w terenie.\n\nProszę o przedstawienie konkretnego harmonogramu działań, zarówno tych doraźnych, jak i docelowych.\n\nZ poważaniem,\n\nMagdalena Kurzyńska\n\nRadna Dzielnicy Ursus m. st. Warszawy",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.84,
@@ -10564,7 +10946,7 @@
   "msi": [
    "Szamoty"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "Znak sprawy: UD-XI-WOR.0003. 219.2026.MOC\n\nWarszawa, 19.08.2026 r.\n\nKrzysztof Daukszewicz\nRadny Dzielnicy Ursus\nMiasta Stołecznego Warszawy\npl. Czerwca 1976 r. nr 1\n02-495 Warszawa\n\nPan Bogdan Olesiński\nBurmistrz Dzielnicy Ursus\nm.st. Warszawy\n\nza pośrednictwem\n\nPana Dariusza Pastora\nPrzewodniczącego\nRady Dzielnicy Ursus\nm.st Warszawy\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWĄ\nSEKRETARIATY\nDLA DZIELNICZNY\nWpłynęło dnia 19.08.2026\nLata 212/26 (3)\n\nZAPYTANIE 168\n\nw sprawie: oświetlenia w alejce za DK Portiernia\n\nSzanowni Państwo, oświetlenie w alejce za DK Portiernia przestało działać. Na 19115 odpowiadają mieszkańcom, że nie ma w planach budowy oświetlenia, a \"kiedyś alejka była oświetlana przez zarządców nieruchomości\".\n\nDodajmy, że zarządców nieruchomości dzielnicowych, bo chodzi o oddział zamiejscowy Przedszkola nr 441. Można wiedzieć, dlaczego zrezygnowano z tego rozwiązania i dlaczego nie ma woli kontynuacji?\n\nKrzysztof Daukszewicz",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.83,
@@ -12635,7 +13017,7 @@
   "msi": [
    "Szamoty"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "znak sprawcy UD-X1-008.0003.193.2026.MOC\n\nWarszawa, 24.07.2026 r.\n\nKarolina Sowińska\n\nRadna Dzielnicy Ursus\n\nMiasta Stołecznego Warszawy\n\nPl. Czerwca 1976r. nr 1\n\n02-495 Warszawa\n\nZanał Dzielni\nUrsus\n28.07.2026\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWY\nWYŻDIAŁ ORGANIZACJI PRAWNE UŻYCH LIPNOŚ\nREFERAT ORGANIZACJI PRAWNE ZARZĄDU\n28. 07. 2026\nBalić załączników ...\nPodpis ...\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWY\nSEKRETARIAT RADY\nDLA DZIELNICY URSUS\n\nWpłynęło dnia 24.07.2026\nL.dz. 186/26 [1]\nPodpis ...\n\nPan\n\nBogdan Olesiński\n\nBurmistrz Dzielnicy Ursus\n\nMiasta Stołecznego Warszawy\n\nza pośrednictwem\n\nPana\n\nDariusza Pastora\n\nPrzewodniczącego Rady\n\nDzielnicy Ursus Miasta Stołecznego Warszawy\n\n# INTERPELACJA 589\n\nw sprawie: zabezpieczenia przejścia chodnikiem przy budowie Ursus Classic przy Herbu Oksza\n\nProszę o zabezpieczenie szerokości przejścia na chodniku przy budowie Ursus Classic. Deweloper najpierw postawił ogrodzenie na chodniku utrudniając komunikację mieszkańcom. Następnie cofnął je trochę tak, że przejście jakieś jest. Niestety są wjazdy na przyszłą nieruchomość, gdzie samochody podjeżdżają dalej głębiej zmniejszając szerokość przejścia. Proszę o zwrócenie się do dewelopera i ustalenie zabezpieczenia tego przejścia, aby przejście z wózkiem po tej stronie nie było utrudnione. Proponuję betonowe bloczki ustawić jako substytut krawężnika. Mieszkańcy skarżą się na utrudnienia na tym odcinku.\n\nKarolina Sowińska\n\nfoto\n\n![img-0.jpeg](img-0.jpeg)\n\n![img-1.jpeg](img-1.jpeg)\n\nC\n\nC\n\nC",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.86,
@@ -14781,7 +15163,7 @@
   "msi": [
    "Niedźwiadek"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "znak sprawy UD-X1-WOR.0003.159.2026.MOC\n\nWarszawa, 18.06.2026 r.\n\n![img-0.jpeg](img-0.jpeg)\n\nMagdalena Kurzyńska\n\nRadna Dzielnicy Ursus m. st. Warszawy\n\nPlac Czerwca 1976 nr 1\n\n02-495 Warszawa\n\nwww.twojaradna.pl\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWY\nPRZESTARCA NA WY\nDLA DZIELNICY URSUS\n\nWpłynęło dnia 18.06.2026\nLid. 152/26 (I)\n\nPołoże\n\nPan Bogdan Olesiński\n\nBurmistrz Dzielnicy Ursus m. st. Warszawy\n\nZa pośrednictwem\n\nPana Dariusza Pastora\n\nPrzewodniczącego Rady Dzielnicy Ursus m. st. Warszawy\n\nZapytanie 131\n\nW sprawie: remontu chodnika prowadzącego do Szkoły Podstawowej nr 11 w rejonie ronda Bogusława Palecznego\n\nZwracam się z uprzejmą prośbą o przeanalizowanie możliwości przeprowadzenia remontu chodnika zlokalizowanego przy rondzie Palecznego, prowadzącego do wejścia do Szkoły Podstawowej nr 11.\n\nPrzedmiotowy ciąg pieszy jest codziennie użytkowany przez uczniów, rodziców oraz mieszkańców okolicy. Jego stan techniczny budzi jednak zastrzeżenia. Nawierzchnia chodnika jest nierówna i miejscami zdegradowana, co utrudnia komfortowe oraz bezpieczne poruszanie się pieszych.\n\nSzczególne znaczenie ma fakt, że jest to jedna z głównych dróg dojścia do szkoły podstawowej. W związku z tym z infrastruktury tej korzystają każdego dnia dzieci, dla których odpowiedni stan chodnika ma bezpośredni wpływ na bezpieczeństwo podczas drogi do i ze szkoły. Problemy mogą również dotyczyć rodziców z wózkami dziecięcymi, osób starszych oraz osób o ograniczonej mobilności.\n\nW związku z licznymi sygnałami od mieszkańców zwracam się z prośbą o dokonanie oceny stanu technicznego przedmiotowego chodnika oraz wskazanie, czy możliwe jest uwzględnienie jego remontu w najbliższych planach inwestycyjnych lub remontowych.\n\nProszę również o informację, czy dla wskazanej lokalizacji były prowadzone analizy dotyczące konieczności wykonania prac naprawczych oraz jaki jest przewidywany harmonogram ewentualnych działań.\n\nZ poważaniem,\n\n![img-1.jpeg](img-1.jpeg)\n\nMagdalena Kurzyńska\n\nRadna Dzielnicy Ursus m. st. Warszawy",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.86,
@@ -15503,7 +15885,7 @@
   "msi": [
    "Gołąbki"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "znak sprawy UD-X1-NOR.0003.160.2026.MOC\n\nWarszawa, 18.06.2026 r.\n\nMagdalena Kurzyńska\n\nRadna Dzielnicy Ursus m. st. Warszawy\n\nPlac Czerwca 1976 nr 1\n\n02-495 Warszawa\n\nwww.twojaradna.pl\n\nZespół Dzielnicy Ursus\n19.06.2026\n\nPan Bogdan Olesiński\n\nBurmistrz Dzielnicy Ursus m. st. Warszawy\n\nZa pośrednictwem\n\nPana Dariusza Pastora\n\nPrzewodniczącego Rady Dzielnicy Ursus m. st. Warszawy\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWY\nSEKRETARIAT RADY\nDLA DZIELNICY URSUS\n\nWpłynęło dnia 19.06.2026\n\nL.dr. 153/26 (T)\n\nPodpis\n\nInterpelacja 541\n\nW sprawie: braku odpowiedzi na interpelację nr 480 dotyczącą przeniesienia słupa telekomunikacyjnego przy przystanku autobusowym Bony 02 oraz poprawy bezpieczeństwa w rejonie zatoki autobusowej\n\nW nawiązaniu do interpelacji złożonej w listopadzie 2025 roku w sprawie przeniesienia słupa telekomunikacyjnego zlokalizowanego przy przystanku autobusowym Bony 02 na ulicy Orłów Piastowskich, zwracam się z uprzejmą prośbą o udzielenie odpowiedzi na przedmiotową interpelację.\n\nPomimo upływu kilku miesięcy do chwili obecnej nie otrzymałam informacji dotyczącej możliwości rozwiązania zgłaszanego problemu ani planowanych działań w tym zakresie.\n\nPragnę przypomnieć, że obecne usytuowanie słupa w obrębie zatoki autobusowej powoduje istotne utrudnienia dla autobusów komunikacji miejskiej. Kierowcy, chcąc prawidłowo wjechać do zatoki, zmuszeni są omijać przeszkodę, co w praktyce prowadzi do najeżdżania na chodnik oraz obszar przejścia dla pieszych. Powoduje to degradację nawierzchni i może stwarzać zagrożenie dla bezpieczeństwa pieszych korzystających z przystanku i pobliskiego przejścia.\n\nW związku z powyższym proszę o informację, czy przeprowadzono analizę możliwości przeniesienia przedmiotowego słupa telekomunikacyjnego oraz jakie są jej wyniki. Jednocześnie zwracam się z prośbą o rozważenie szerszego zakresu działań obejmującego nie tylko zmianę lokalizacji słupa, ale również przebudowę samej zatoki autobusowej.\n\nW mojej ocenie warto przeanalizować, czy istnieje możliwość takiego przeprojektowania zatoki i jej otoczenia, aby zapewnić bardziej komfortowy wjazd autobusów na przystanek, a jednocześnie zwiększyć bezpieczeństwo pieszych poruszających się w jego rejonie. Kompleksowa przebudowa mogłaby wyeliminować obecne problemy infrastrukturalne oraz poprawić funkcjonowanie tego miejsca zarówno dla pasażerów komunikacji miejskiej, jak i pozostałych uczestników ruchu.\n\nZ poważaniem,\n\nMagdalena Kurzyńska Radna Dzielnicy Ursus m. st. Warszawy",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.86,
@@ -18387,7 +18769,7 @@
   "msi": [
    "Niedźwiadek"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "Znak sprawy: UD-XI-WOZ.0003.121.2026.AST\n\nWarszawa, 07.05.2026 r.\n\nMagdalena Kurzyńska\n\nRadna Dzielnicy Ursus m. st. Warszawy\n\nPlac Czerwca 1976 nr 1\n\n02-495 Warszawa\n\nwww.twojaradna.pl\n\nPan Bogdan Olesiński\n\nBurmistrz Dzielnicy Ursus m. st. Warszawy\n\nZa pośrednictwem\n\nPana Dariusza Pastora\n\nPrzewodniczącego Rady Dzielnicy Ursus m. st. Warszawy\n\nURZĄD MIASTA STOLECZNEGO WARSZAWY\nSEKRETARIAT RADY\nDLA DZIELNICY URSUS\nWpłynęło dnia 4.05.2026 r.\nLid. 214/26 (1) 8\nPodpis\n\nZapytanie 102\n\n## W sprawie: poprawy bezpieczeństwa oraz porządku na terenie Parku Hassów\n\nZwracam się z uprzejmą prośbą o podjęcie działań mających na celu poprawę bezpieczeństwa oraz porządku publicznego na terenie Parku Hassów w Ursusie.\n\nOd dłuższego czasu mieszkańcy zgłaszają problem regularnego spożywania alkoholu na terenie parku przez grupy osób, które często zachowują się głośno i wulgarnie. Sytuacja ta powoduje poczucie zagrożenia oraz dyskomfort wśród osób korzystających z parku, szczególnie kobiet, seniorów oraz dzieci wracających z pobliskiej Szkoły Podstawowej nr 11. Mieszkańcy wskazują, że część dzieci unika przechodzenia przez park właśnie ze względu na obawy związane z zachowaniem osób tam przesiadujących.\n\nDodatkowym problemem jest postępujące zaśmiecanie i dewastacja przestrzeni publicznej. Na terenie parku regularnie pozostawiane są potłuczone butelki, kapsle, niedopałki papierosów oraz opakowania po jedzeniu. Dochodzi również do niszczenia elementów małej architektury, takich jak ławki czy kosze na śmieci. Wraz z nadejściem cieplejszych miesięcy problem ten może się dodatkowo nasilać.\n\nW związku z powyższym zwracam się z prośbą zwiększenie patroli Straży Miejskiej oraz Policji na terenie Parku Hassów, w szczególności w godzinach popołudniowych i wieczornych, rozważenie dodatkowych działań poprawiających bezpieczeństwo i komfort mieszkańców korzystających z tego terenu oraz zwiększenie częstotliwości sprzątania oraz kontroli stanu infrastruktury parkowej.\n\nPark Hassów powinien być miejscem bezpiecznym i przyjaznym dla mieszkańców, rodzin z dziećmi oraz uczniów pobliskiej szkoły. Dlatego proszę o podjęcie działań mających na celu poprawę sytuacji i ograniczenie wskazanych problemów.\n\nZ poważaniem,\n\nMagdalena Kurzyńska\n\nRadna Dzielnicy Ursus m. st. Warszawy",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.86,
@@ -22973,7 +23355,7 @@
   "msi": [
    "Szamoty"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "Znak sprawy: UD-XI-WOR.0003. 45 2026. MOC\n\n(wypełnia pracownik Wydziału Obsługi Rady)\n\nMagdalena Kemyńska\n\nRadna / Radny Dzielnicy Ursus\n\nMiasta Stołecznego Warszawy\n\nPl. Czerwca 1976r. nr 1\n\n02-495 Warszawa\n\nZakład Dzielnicza\nU.S.\n12.03.2026 Post.\n\nWarszawa, 10.03.2026 r.\n\nPan\n\nBogdan Olesiński\n\nBurmistrz Dzielnicy Ursus\n\nMiasta Stołecznego Warszawy\n\nza pośrednictwem\n\nPana\n\nDariusza Pastora\n\nPrzewodniczącego Rady\n\nDzielnicy Ursus Miasta Stołecznego Warszawy\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWY\nURZĄD DRÓJĄCA, ALTAWY NA DZIENICY URSUS\nREFERAT ORGANIZACJA I OBSŁUGI ZARZĄDŹ\nSTANULU\n13. 03. 2026\nBrak załączników\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWY\nURZĄD DRÓJĄCA\nWpłynęła 11.05.2026\nLata 34/16 107\nPodpis\n\nZAPYTANIE 40\n\nw sprawie: spalonego koha na śmieci pry wejściu\ndo UDO\n\nUznanie prawa o wymianie koha na śmieci wejściu do UDO\nSprawdź pani o wymianie koha na śmieci wejściu do UDO\nKole jest spalony, śmieci powoło zostało\nwysypane się 1 niego na chwilach jego wygląd\nkontekście 2 obracania Udołu\n\nKemyńska\n\npodpis radnej / radnego",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.84,
@@ -23157,7 +23539,7 @@
   "msi": [
    "Czechowice"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "Znak sprawy: UD-XI-WOR.0003. 48. 2026. 1806\n\n(wypełnia pracownik Wydziału Obsługi Rady)\n\nDariusz Grybał\n\nRadna / Radny Dzielnicy Ursus\n\nMiasta Stołecznego Warszawy\n\nPl. Czerwca 1976r. nr 1\n\n02-495 Warszawa\n\nZakład Dzielnicy Ursus\n12.03.2026\n\nWarszawa, 9.03.2026 r.\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWY\nWYDZIAŁ ORGANIZACJI UŻYTKOWE URSZĄDU\nREPUBJĘT ORGANIZACJI UŻYTKOWE URSZĄDU\nW POLSCE\n13. 03. 2026\n\nPan\n\nBogdan Olesiński\n\nBurmistrz Dzielnicy Ursus\n\nMiasta Stołecznego Warszawy\n\nza pośrednictwem\n\nPana\n\nDariusza Pastora\n\nPrzewodniczącego Rady\n\nDzielnicy Ursus Miasta Stołecznego Warszawy\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWY\n\nSEKRETARIAT RADNY\n\nDLA DZIELNICY URSZĄDU\n\nWpłynęło dnia 10.03.2026\n\nLda. 36/26 (P)\n\nPrzedsiębiorstwem\n\nZAPYTANIE 64\n\nw sprawie:\n\nNAPRAWY OGRÓDZENIA PKP\n\nPRZY UŁ KAJEŻAWSKIEJ\n\nPRZĄG O NAPRAWĄ OGRÓDZENIA UMIĘMIŚCI-\n\nWIAJĄCEGO WEJŚCIE NA TOKĄ KOLEJOWĘ\n\nPRZY UŁ KRAJĘAWSKIEJ\n\nLIWIDSEK PRZĄG SKIEROWA DO PKP\n\npodpis radnej / radnego",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.83,
@@ -27340,7 +27722,7 @@
   "msi": [
    "Gołąbki"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "świat sprawy UD-X1-NOR. 0003.298.2025, NOC\n\nWarszawa, 03.11.2025 r.\n\nMagdalena Kurzyńska\n\nRadna Dzielnicy Ursus m. st. Warszawy\n\nPlac Czerwca 1976 nr 1\n\n02-495 Warszawa\n\nwww.twojaradna.pl\n\nZanad Dzielnicz\nUrsus\n03.10.2015\n\nPan Bogdan Olesiński\n\nBurmistrz Dzielnicy Ursus m. st. Warszawy\n\nZa pośrednictwem\n\nPana Dariusza Pastora\n\nPrzewodniczącego Rady Dzielnicy Ursus m. st.\n\nWarszawy\n\nURZĄD MIASTA STOLECZNEGO WARSZAWY\nSEKRETARIAT RADY\nDLA DZIELNICY URSUS\n\nWpłynęło dnia 03.11.2015\nLdz. 222/25\nPodpis\n\nInterpelacja 480\n\nW sprawie: przeniesienia słupa telekomunikacyjnego zlokalizowanego przy przystanku autobusowym Bony 01 na ulicy Orłów Piastowskich.\n\nNa podstawie §32 Statutu Dzielnicy Ursus m.st. Warszawy, uprzejmie zwracam się z prośbą o udzielenie odpowiedzi w sprawie przeniesienia słupa telekomunikacyjnego zlokalizowanego przy przystanku autobusowym Bony 02 na ulicy Orłów Piastowskich.\n\nObecne usytuowanie słupa w obrębie zatoki autobusowej powoduje poważne utrudnienia w ruchu. Autobusy wjeżdżające w zatokę zmuszone są omijać przeszkodę, w rezultacie czego często najeżdżają na chodnik, w tym na fragment z przejściem dla pieszych. Takie sytuacje prowadzą do uszkodzeń nawierzchni oraz stwarzają realne zagrożenie dla bezpieczeństwa pieszych korzystających z tego przejścia.\n\nBezpieczna i prawidłowa infrastruktura przystankowa jest kluczowa zarówno dla pasażerów komunikacji miejskiej, jak i dla pieszych poruszających się w rejonie przystanku. Obecne położenie słupa stanowi nie tylko utrudnienie dla kierowców autobusów, ale również poważne zagrożenie dla bezpieczeństwa ruchu drogowego.\n\nW związku z powyższym zwracam się z prośbą o przeprowadzenie analizy możliwości technicznych przeniesienia słupa w bezpieczniejsze miejsce, które nie będzie kolidować z ruchem pojazdów komunikacji miejskiej, oraz o wskazanie przewidywanego terminu ewentualnych działań naprawczych lub inwestycyjnych w tym zakresie.\n\nZ poważaniem,\n\nMagdalena Kurzyńska\n\nRadna Dzielnicy Ursus m. st. Warszawy",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.84,
@@ -28512,7 +28894,7 @@
   "msi": [
    "Szamoty"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "znak sprawy UD-X1-WOR.0003.268.2025.MOC\n\nWarszawa, 06.10.2025 r.\n\nMagdalena Kurzyńska\n\nRadna Dzielnicy Ursus m. st. Warszawy\n\nPlac Czerwca 1976 nr 1\n\n02-495 Warszawa\n\nwww.twojaradna.pl\n\nZakład Dzielnicy Ursus\n07.10.2025\n/ 1/2/1\n\nPan Bogdan Olesiński\n\nBurmistrz Dzielnicy Ursus m. st. Warszawy\n\nZa pośrednictwem\n\nPana Dariusza Pastora\n\nPrzewodniczącego Rady Dzielnicy Ursus m. st.\n\nURZĄD MIASTA STOLECZNEGO WARSZAWY\nSEKRETARIAT RADY\nDLA DZIELNICY URSUS\n\nWpłynęło dnia 06.10.2025\n\nLid. 205/2025\n\nPodpis\n\nInterpelacja 468\n\nWarszawy\nURZĄD MIASTA STOLECZNEGO WARSZAWY\nWYŻDNI ORGAN JAKOŚCI DLA DZIELNICY URSUS\nREFERAT ORGANIZACJI I GROSU DRAŻĄDNI\nDZIĘTNEJ\n08. 10. 2025\nRef. załączników\nPodpis\n\n**W sprawie: placówki pocztowej na Szamotach**\n\nNa podstawie §32 Statutu Dzielnicy Ursus m.st. Warszawy, uprzejmie zwracam się z prośbą o udzielenie odpowiedzi w sprawie lokalizacji placówki pocztowej lub innych form obsługi pocztowej na terenie Szamot.\n\nSzamoty to dynamicznie rozwijająca się okolica, w której obecnie brakuje punktu Poczty Polskiej. Mieszkańcy zmuszeni są pokonywać kilka kilometrów na osiedle Niedźwiadek, aby skorzystać z usług pocztowych – wysłać list, paczkę czy odebrać przesyłkę. Sytuacja ta jest szczególnie uciążliwa dla rodzin z dziećmi oraz osób nieposiadających własnego transportu.\n\nNa terenie Szamot dostępnych jest wiele lokali użytkowych do wynajęcia w parterach budynków, które mogłyby zostać przeznaczone na placówkę pocztową. W związku z tym zwracam się z pytaniem, czy istnieje możliwość wystosowania zapytania do Poczty Polskiej w sprawie planów uruchomienia w najbliższym czasie placówki pocztowej, skrzynki pocztowej lub automatu pocztowego na terenie Szamot, a jeśli tak – w jakiej lokalizacji oraz w jakim terminie.\n\nZ poważaniem,\n\nMagdalena Kurzyńska\n\nRadna Dzielnicy Ursus m. st. Warszawy",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.84,
@@ -31186,7 +31568,7 @@
   "msi": [
    "Czechowice"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "znak sprawy UD-X1-NO2.0003.225.2025.MOC\n\nWarszawa, 21 sierpnia 2025 r.\n\n**Piotr Pełka**\n\nRadny Dzielnicy Ursus m.st. Warszawy\n\nPlac Czerwca 1976 r. nr 1\n\n02-495 Warszawa\n\nZakład Dzielnicy Ursus\n21.08.2025\nPiotr\n\n**Pan Bogdan Olesiński**\n\nBurmistrz Dzielnicy Ursus m.st Warszawy\n\nZa pośrednictwem\n\nPana Dariusza Pastora\n\nPrzewodniczącego Rady Dzielnicy Ursus m.st. Warszawy\n\nURZĄD MIASTA STORECHNICZOWA WARSZAWY\nSKRZYŻOWANIA RADNY\n21.08.2025\n170125\nPodpis\n\n**INTERPELACJA** 434\n\n**W sprawie:** budowy ronda na skrzyżowaniu ulic Piastowskiej i Regulskiej.\n\nNa podstawie § 32 Statutu Dzielnicy Ursus m.st. Warszawy zwracam się z prośbą o budowę ronda na skrzyżowaniu ulic Piastowskiej i Regulskiej. Po wybudowaniu dróg dojazdowych do wiaduktu WD-64 na ulicy Piastowskiej pojawi się wzmożony ruch samochodowy. Wyjazd z ulicy Piastowskiej w Regulską będzie utrudniony. Zasadnym rozwiązaniem na tym skrzyżowaniu jest budowa ronda. Pozwoli to na zachowanie płynności ruchu samochodowego. W odpowiedzi na moją poprzednią interpelację wskazaliście Państwo, że budowa sygnalizacji świetlnej nie jest możliwa ze względu na geometrię skrzyżowania. Otrzymałem informację, że budowa ronda jest możliwa, dlatego w mojej opinii najlepszym rozwiązaniem byłoby wytyczenie małego ronda, którego koszt nie byłby znaczący. W dzielnicy Ursus mamy przykłady takich rozwiązań, które nie były trudne i kosztowne w realizacji, choćby rondo na skrzyżowaniu ulic Gierdziejewskiego i Posagu 7 Panien. Ze względu na pilną potrzebę, w przypadku braku posiadanych środków, uprzejmie proszę o przesunięcie z innych zadań, gdyż jest to sprawa, na której bardzo zależy lokalnym mieszkańcom.\n\nProszę o podjęcie stosownych działań w wyżej wymienionym temacie.\n\nPiotr Pełka\n\nRadny Dzielnicy Ursus",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.86,
@@ -33083,7 +33465,7 @@
   ],
   "tematy_zrodlo": "llm",
   "obszary": [
-   "Szamoty"
+   "Skorosze"
   ],
   "lok_wzmianki": [
    {
@@ -33104,16 +33486,14 @@
   "lok_hash": "c465cd47b28b",
   "lokalizacje": [
    {
-    "nazwa": "Posag 7 Panien 26",
-    "lat": 52.204149,
-    "lon": 20.877813,
-    "precyzja": "adres_przyblizony",
-    "zrodlo": "llm"
+    "nazwa": "Bohaterów Warszawy 2",
+    "lat": 52.190176,
+    "lon": 20.898304,
+    "precyzja": "adres",
+    "zrodlo": "reczna"
    }
   ],
-  "lokalizacja_problemy": [
-   "nieznany obiekt: Central Park Skorosze"
-  ],
+  "lokalizacja_problemy": [],
   "lokalizacja_status": "ok",
   "lok_gazetteer": "2026-11-28",
   "msi": [
@@ -43301,7 +43681,7 @@
   "lokalizacja_status": "brak",
   "lok_gazetteer": "2026-11-28",
   "msi": [],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "Znak sprawy: UD-XI-WOR.0003.14.2025.AST\n\nCegiełka Krzysztof\nChmielewski Adam\nDilis Paweł\nKraśniewicz Dariusz\nKrzemień Wiesław\nRadni Dzielnicy Ursus\nMiasta Stołecznego Warszawy\nPl. Czerwca 1976 r. nr 1\n02-495 Warszawa\n\nZanad Dzielnicz\nUrsus\n16.01.2025\n\nWarszawa, 16.01.2025 r.\n\nPan Bogdan Olesiński\nBurmistrz Dzielnicy Ursus\nm.st. Warszawy\n\nza pośrednictwem\n\nPana Dariusza Pastora\nPrzewodniczącego\nRady Dzielnicy Ursus\nm.st Warszawy\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWY\nSEKRETARIAT RADY\nDLA DZIELNICY URSUS\nWpłynęły się 16.01.2025 r.\nLid. 13/2025\n\n# INTERPELACJA 296\n\nw sprawie: remontów dróg powiatowych będących w gestii Zarządu Dróg Miejskich\n\nZwracamy się z uprzejmą prośbą o podjęcie działań mających na celu poprawę stanu dróg w dzielnicy Ursus. W ostatnim czasie w mediach pojawiły się informacje o rekordowo wysokim budżecie Zarządu Dróg Miejskich w Warszawie - 140 milionów złotych w 2025 roku ma zostać przeznaczone na remonty infrastruktury.\n\nMieszkańcy Ursusa od lat zgłaszają liczne problemy związane z jakością nawierzchni. Wiele dróg powiatowych wymaga już nie tylko remontu a przebudowy.\n\nZły stan wpływa negatywnie na bezpieczeństwo i komfort użytkowników dróg.\n\nW związku z powyższym, prosimy o odpowiedź na następujące pytania:\n\nJakie są plany dotyczące remontów dróg w Dzielnicy Ursus na 2025 r.?\n\nCzy przewidziane są środki finansowe na modernizację najbardziej zniszczonych odcinków?\n\nZ wyrazami szacunku",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.82,
@@ -44749,7 +45129,7 @@
   "msi": [
    "Szamoty"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "znaki sprawy UD-X1-WOR.0003.405.2024.MOC\n\nWarszawa, 31.12.2024 r.\n\nMagdalena Kurzyńska\nRadna Dzielnicy Ursus m. st. Warszawy\nPlac Czerwca 1976 nr 1\n02-495 Warszawa\nwww.twojaradna.pl\n\nURZĄD MIASTA STOLECZNEGO WARSZAWY\nSEKRETARIAT RADY\nDLA DZIELNICY URSUS\nWpłynęło dnia 31.12.2024\nLid. 693/26\nPodpis\n\nPan Bogdan Olesiński\nBurmistrz Dzielnicy Ursus m. st. Warszawy\nZa pośrednictwem\nPana Dariusza Pastora\nPrzewodniczącego Rady Dzielnicy Ursus m. st. Warszawy\n\nZapytanie\n\n**W sprawie: terminu przekazania ulicy Herbu Oksza Dzielnicy Ursus**\n\nNa podstawie §32 Statutu Dzielnicy Ursus m. st. Warszawy wnoszę o wyjaśnienie lub/i podjęcie interwencji.\n\nZwracam się z pytaniem, w jakiej perspektywie czasowej zostanie przekazana przez dewelopera ulica Herbu Oksza, odcinek od ulicy Posag 7 Panien do ulicy Kompanii AK Goplana? Czy na tym odcinku drogi są planowane znaki B-36, zakazujące postoj pojazdów na jezdni?\n\nMagdalena Kurzyńska\nRadna Dzielnicy Ursus m. st. Warszawy",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.85,
@@ -49714,7 +50094,7 @@
   "msi": [
    "Gołąbki"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "znak sprawy: UD-X1-WOR.0003.305.2024.MOC\n\nWarszawa, 17 października 2024 r.\n\nRobert Faliszewski\n\nRadny Dzielnicy Ursus m.st. Warszawy\n\nPlac Czerwca 1976 r. Nr 1\n\n02-495 Warszawa\n\nURZĄD MIASTA STOLECZNEGO WARSZAWY\nSEKRETARIAT RADY\nDLA DZIELNICY URSUS\nWpłynęło dnia 17.10.2024\nL.ś.: 528/2024\nPodpis\n\nPan Bogdan Olesiński\n\nBurmistrz Dzielnicy Ursus m.st Warszawy\n\nZa pośrednictwem\n\nPana Dariusza Pastora\n\nPrzewodniczącego Rady Dzielnicy Ursus m.st. Warszawy\n\nINTERPELACJA 220\n\nW sprawie: remontu chodnika w wzdłuż ul. Jesiennej . 2\n\nNa podstawie § 32 Statutu Dzielnicy Ursus m. st. Warszawy zwracam się z prośbą o wdrożenie działań mających na celu poprawę bezpieczeństwa mieszkańców ul. Jesiennej polegającej na wymianie zużytych, popękanych płyt chodnikowych, które swoim stanem powodują zagrożenie dla zdrowia poruszających się tymi chodnikami mieszkańców.\n\nProszę o podjęcie stosownych działań w wyżej wymienionym temacie.\n\nPoniżej dok fotograficzna obecnego stanu.\n\n![img-0.jpeg](img-0.jpeg)\n\nRobert Faliszewski\n\nRadny Dzielnicy Ursus",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.83,
@@ -49779,7 +50159,7 @@
   "msi": [
    "Gołąbki"
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "znak sprawy 110-XI-WOR.0003.304.2024.HOC\n\nWarszawa, 17 października 2024 r.\n\n**Robert Faliszewski**\n\nRadny Dzielnicy Ursus m.st. Warszawy\n\nPlac Czerwca 1976 r. Nr 1\n\n02-495 Warszawa\n\n**Pan Bogdan Olesiński**\n\nBurmistrz Dzielnicy Ursus m.st Warszawy\n\nZa pośrednictwem\n\n**Pana Dariusza Pastora**\n\nPrzewodniczącego Rady Dzielnicy Ursus m.st. Warszawy\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWY\n\nSEKRETARIAT RADY\nDLA DZIELNICY URSUS\n\nWpłynęło dnia 17.10.2024\n\nLid. 526/2024\n\nPodpis HC\n\nINTERPELACJA\n\n219\n\n**W sprawie:** remontu chodnika w wzdłuż ul. Przemysława II .\n\nNa podstawie § 32 Statutu Dzielnicy Ursus m. st. Warszawy zwracam się z prośbą o wdrożenie działań mających na celu poprawę bezpieczeństwa mieszkańców ul. Przemysława II polegającej na wymianie zużytych, popękanych płyt chodnikowych, które swoim stanem powodują zagrożenie dla zdrowia poruszających się tymi chodnikami mieszkańców.\n\nProszę o podjęcie stosownych działań w wyżej wymienionym temacie.\n\nPoniżej dok fotograficzna obecnego stanu.\n\n![img-0.jpeg](img-0.jpeg)\n\nRobert Faliszewski\n\nRadny Dzielnicy Ursus",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.84,
@@ -51997,11 +52377,11 @@
   "lok_hash": "bd42af055b78",
   "lokalizacje": [
    {
-    "nazwa": "Bohaterów Warszawy",
-    "lat": 52.193189,
-    "lon": 20.892534,
-    "precyzja": "ulica",
-    "zrodlo": "llm"
+    "nazwa": "Bohaterów Warszawy 2",
+    "lat": 52.190176,
+    "lon": 20.898304,
+    "precyzja": "adres",
+    "zrodlo": "reczna"
    }
   ],
   "lokalizacja_problemy": [],
@@ -58041,7 +58421,7 @@
   "lokalizacja_status": "nierozpoznane",
   "lok_gazetteer": "2026-11-28",
   "msi": [],
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "tresc": "Znale sprawy: VD-X1-WOR.0003.169.2024.API\n\nWarszawa, 01.07.2024 r.\n\nKrzysztof Daukszewicz\nRadny Dzielnicy Ursus\nMiasta Stołecznego Warszawy\nPl. Czerwca 1976r. nr 1\n02-495 Warszawa\n\nZakład Dzielnicy\nUrsus\n01.07.2024\n\nPan Bogdan Olesiński\n\nBurmistrz Dzielnicy Ursus\nm.st. Warszawy\n\nza pośrednictwem\n\nPana Dariusza Pastora\n\nPrzewodniczącego\n\nRady Dzielnicy Ursus\nm.st Warszawy\n\nURZĄD MIASTA STOŁECZNEGO WARSZAWA\nSEKRETARIAT RADY\nDLA DZIELNICY URSUS\nWpłynęło dnia 01.07.2024r.\nLata 288/24\nPodpis\n\n# INTERPELACJA 114\n\nw sprawie: - Zabezpieczenia chodnika pod Urzędem Dzielnicy przed nieprawidłowym parkowaniem\n\nSzanowni Państwo, zwracam się z interpelacją ws. zabezpieczenia chodnika pod budynkiem Urzędu Dzielnicy. Wcześniej wjazd na chodnik blokowały słupki, obecnie część słupków wyjęto w związku z czym dochodzi do sytuacji jazdy po chodniku co sprawia zagrożenie dla klientów oraz pracowników Urzędu Dzielnicy.\n\nZ wyrazami szacunku,\n\nZał. 1 - Miejsce gdzie auta wjeżdżają pod budynek Urzędu\n\n![img-0.jpeg](img-0.jpeg)\n\nZał. 2 – Nieprawidłowo zaparkowane auto\n\n![img-1.jpeg](img-1.jpeg)",
   "ocr_engine": "mistral-ocr",
   "ocr_quality": 0.85,

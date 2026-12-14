@@ -1,8 +1,8 @@
-# Do sprawdzenia (stan na 2026-12-08)
+# Do sprawdzenia (stan na 2026-12-14)
 
-Dokumentów: 870 · na mapie: 752 · bez miejsca: 69 · nierozpoznane: 49
+Dokumentów: 874 · na mapie: 756 · bez miejsca: 69 · nierozpoznane: 49
 
-Kluby: BiZU 375, KO 315, PiS 98, SOwU 82
+Kluby: BiZU 378, KO 315, PiS 99, SOwU 82
 
 Poprawki wpisuj w `overrides.yml` (pole `lokalizacje`) albo dopisz miejsce do `config/miejsca.yml`.
 
@@ -104,7 +104,6 @@ Poprawki wpisuj w `overrides.yml` (pole `lokalizacje`) albo dopisz miejsce do `c
 - [interpelacja-442](https://bip.warszawa.pl/web/ursus/-/bakowski-karol-interpelacja-nr-442) — nieznana ulica (spoza Ursusa?): wiadukt WD-64
 - [interpelacja-429](https://bip.warszawa.pl/web/ursus/-/sowinska-karolina-interpelacja-nr-429) — brak skrzyżowania Aleja 4 Czerwca 1989 r. / Świerszcza; brak skrzyżowania Traktorzystów / Świerszcza
 - [interpelacja-426](https://bip.warszawa.pl/web/ursus/-/bakowski-karol-interpelacja-nr-426) — nieznany obiekt: osiedle Jaz-Bud; nieznany obiekt: OSiR
-- [interpelacja-410](https://bip.warszawa.pl/web/ursus/-/bakowski-karol-interpelacja-nr-410) — nieznany obiekt: Central Park Skorosze
 - [interpelacja-406](https://bip.warszawa.pl/web/ursus/-/laczykowska-magdalena-interpelacja-nr-406) — nieznany obiekt: Galeria Gawra
 - [interpelacja-404](https://bip.warszawa.pl/web/ursus/-/kurzynska-magdalena-interpelacja-nr-404) — nieznany obszar: okolice wiaduktu na ulicy Gierdziejewskiego
 - [interpelacja-390](https://bip.warszawa.pl/web/ursus/-/smereczynski-pawel-interpelacja-nr-390) — brak skrzyżowania Tadeusza Kościuszki / Dzieci Warszawy
