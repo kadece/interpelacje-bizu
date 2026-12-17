@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Praga WWW",
-    "version": "3.0",
-    "description": "WordPress REST API dlapragi.org (Stowarzyszenie Porozumienie dla Pragi). Wersja 3.0: uploadMedia wymaga naglowka Content-Disposition, a body to surowe bajty pliku (bez kodowania base64 - poprawka bledu rest_upload_sideload_error)."
+    "version": "3.1",
+    "description": "WordPress REST API dlapragi.org (Stowarzyszenie Porozumienie dla Pragi). Wersja 3.1: dodaje uploadMediaB64 (POST /vibe/v1/media, wtyczka Vibe Media Base64) - wgrywanie zdjec jako base64 w JSON, zwraca id do featured_media; klasyczny uploadMedia binarny nie dziala przez ograniczenie platformy Mistral."
   },
   "servers": [
     {
@@ -139,6 +139,7 @@
         "requestBody": {
           "required": false,
           "content": {
+
             "application/json": {
           
     "schema": {
@@ -205,8 +206,7 @@
             "in": "query",
             "description": "true = usun trwale, bez kosza",
             "schema": {
-              "t
-ype": "boolean",
+              "type": "boolean",
               "default": false
             }
           }
@@ -280,7 +280,8 @@ ype": "boolean",
           }
         ],
         "requestBody": {
-          "required": true,
+        
+  "required": true,
           "content": {
     
         "application/octet-stream": {
@@ -294,6 +295,55 @@ ype": "boolean",
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "201": {
+            "description": "Utworzono"
+          }
+        }
+      }
+    },
+    "/vibe/v1/media": {
+      "post": {
+        "operationId": "uploadMediaB64",
+        "summary": "Uploadmediab64",
+        "description": "Wgrywa zdjecie do biblioteki mediow jako base64 w JSON (wymaga wtyczki Vibe Media Base64); zwraca {id, url}, gdzie id sluzy jako featured_media",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["filename", "base64"],
+                "properties": {
+                  "filename": {
+                    "type": "string",
+                    "description": "Nazwa pliku, np. neon-praga.jpg"
+                  },
+                  "mime": {
+                    "type": "string",
+                    "description": "Typ MIME: image/jpeg, image/png lub image/webp"
+                  },
+                  "base64": {
+                    "type": "string",
+                    "maxLength": 8257536,
+                    "description": "Zawartosc pliku zakodowana base64 (bez prefiksu data:)"
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "Tytul zalacznika (opcjonalny)"
+                  },
+                  "alt_text": {
+                    "type": "string",
+                    "description": "Tekst alternatywny (opcjonalny)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK - {id, url}"
           },
           "201": {
             "description": "Utworzono"
